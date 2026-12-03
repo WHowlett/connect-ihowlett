@@ -17,6 +17,8 @@ export default function ConnectChat() {
   const [input, setInput] = useState("");
   const [pending, setPending] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const [motion, setMotion] = useState(true);
+  function toggleMotion() { const next = !motion; setMotion(next); document.documentElement.dataset.connectMotion = next ? "on" : "off"; }
   const [error, setError] = useState("");
   const log = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
@@ -40,13 +42,14 @@ export default function ConnectChat() {
   }
   function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); void send(input); }
   return (
-    <section aria-labelledby="connect-ai-heading" className="relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-teal-300/25 bg-[#0d1524]/95 shadow-2xl shadow-teal-950/30">
+    <section aria-labelledby="connect-ai-heading" className="connect-chat-panel relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-teal-300/25 bg-[#0d1524]/95 shadow-2xl shadow-teal-950/30">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-5">
         <div className="flex items-center gap-3">
-          <span aria-hidden="true" className="grid h-11 w-11 place-items-center rounded-xl border border-teal-300/30 bg-teal-400/10 text-2xl text-teal-300">✦</span>
+          <span aria-hidden="true" className="connect-ai-mark grid h-11 w-11 place-items-center rounded-xl border border-teal-300/30 bg-teal-400/10 text-2xl text-teal-300">✦</span>
           <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">Professional AI assistant · Preview</p></div>
         </div>
-        <div className="flex gap-3 text-xs">
+        <div className="flex flex-wrap gap-3 text-xs">
+          <button type="button" aria-pressed={motion} onClick={toggleMotion} className="min-h-11 text-slate-300 hover:text-white">Ambient motion: {motion ? "On" : "Off"}</button>
           <button type="button" disabled={pending} onClick={() => {setMessages([]);setError("");setInput("");}} className="min-h-11 text-slate-300 hover:text-white disabled:opacity-50">New chat</button>
           <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="min-h-11 text-teal-200">{expanded ? "Compact" : "Expand"}</button>
         </div>
@@ -56,7 +59,7 @@ export default function ConnectChat() {
           <p className="mb-2 text-lg font-semibold text-white">Welcome to Connect! <span aria-hidden="true">👋</span></p>
           {welcome}
         </div>
-        {!messages.length && <div className="grid gap-2 sm:grid-cols-2">{prompts.map(([label, question]) => <button key={label} type="button" onClick={() => void send(question)} className="min-h-12 rounded-xl border border-teal-300/20 bg-teal-400/5 px-3 py-3 text-left text-sm font-medium text-teal-100 hover:border-teal-300/70 hover:bg-teal-400/10">{label} <span aria-hidden="true">↗</span></button>)}</div>}
+        {!messages.length && <div className="grid gap-2 sm:grid-cols-2">{prompts.map(([label, question]) => <button key={label} type="button" onClick={() => void send(question)} className="connect-quick-action min-h-12 rounded-xl border border-teal-300/20 bg-teal-400/5 px-3 py-3 text-left text-sm font-medium text-teal-100 hover:border-teal-300/70 hover:bg-teal-400/10">{label} <span aria-hidden="true">↗</span></button>)}</div>}
         {messages.map((message, i) => <div key={i} className={`max-w-[95%] whitespace-pre-wrap break-words rounded-2xl p-4 text-sm leading-6 ${message.role === "user" ? "self-end bg-teal-300 text-slate-950" : "self-start border border-white/10 bg-white/5 text-slate-200"}`}><span className="sr-only">{message.role === "user" ? "You: " : "Connect AI: "}</span>{message.text}</div>)}
         {pending && <p role="status" className="text-sm text-teal-200">Connect AI is responding…</p>}
         {error && <p role="alert" className="rounded-xl border border-amber-400/30 p-3 text-sm text-amber-100">{error}</p>}
