@@ -27,9 +27,11 @@ async function load() {
 }
 export async function retrieveKnowledge(question:string) {
   const passages=await load();
-  const terms=[...new Set(question.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(x=>!["what","about","does","tell","wayne","howlett","the","and","for","can","you","que","sobre"].includes(x));
-  const ranked=passages.map(p=>({p,score:terms.reduce((n,t)=>n+(p.text.toLowerCase().includes(t)?1:0)+(p.url.includes(t)?2:0),0)})).sort((a,b)=>b.score-a.score);
-  const selected=ranked.filter(x=>x.score>0).slice(0,4).map(x=>x.p);
+  const terms=[...new Set(question.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu)||[])].filter(x=>!["what","about","does","tell","wayne","howlett","the","and","for","can","you","que","sobre","design","understand","have","with","experience","work","his","skills","project","projects"].includes(x));
+  const ranked=passages.map(p=>({p,score:terms.reduce((n,t)=>n+(p.text.toLowerCase().includes(t)?2:0)+(p.url.toLowerCase().includes(t)?5:0),0)})).sort((a,b)=>b.score-a.score);
+  const best=ranked[0]?.score || 0;
+  const selected: Passage[]=[];
+  for(const item of ranked){if(item.score<=0 || item.score<best*.4 || selected.length>=4)break;if(selected.filter(p=>p.url===item.p.url).length<2)selected.push(item.p);}
   if(!selected.length){for(const url of urls.slice(0,2)){const p=passages.find(x=>x.url===url);if(p)selected.push(p);}}
   return {context:selected.map((p,i)=>"Source "+(i+1)+": "+p.url+"\n"+p.text).join("\n\n"),sources:[...new Set(selected.map(p=>p.url))]};
 }
