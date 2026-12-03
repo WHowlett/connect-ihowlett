@@ -76,9 +76,8 @@ export default function ConnectChat() {
           <span aria-hidden="true" className="connect-ai-mark grid h-11 w-11 place-items-center rounded-xl border border-teal-300/30 bg-teal-400/10 text-2xl text-teal-300">✦</span>
           <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">Professional AI assistant · Preview</p></div>
         </div>
-        <div className="flex flex-wrap gap-3 text-xs">
-          <button type="button" aria-pressed={motion} onClick={toggleMotion} className="min-h-11 text-slate-300 hover:text-white">Ambient motion: {motion ? "On" : "Off"}</button>
-          <button type="button" disabled={pending} onClick={() => {setMessages([]);setError("");setInput("");}} className="min-h-11 text-slate-300 hover:text-white disabled:opacity-50">New chat</button>
+        <div className="flex flex-wrap gap-3 text-sm">
+          <button type="button" disabled={pending} onClick={() => {setMessages([]);setError("");setInput("");setNotice("");follow.current=true;}} className="min-h-11 text-slate-300 hover:text-white disabled:opacity-50">New chat</button>
           <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="min-h-11 text-teal-200">{expanded ? "Compact" : "Expand"}</button>
         </div>
       </header>
@@ -92,7 +91,7 @@ export default function ConnectChat() {
         {pending && <><p role="status" className="text-sm text-teal-200">{draft ? "Connect AI is writing…" : "Connect AI is thinking…"}</p>{draft && <div aria-hidden="true" className="shrink-0 max-w-[95%] whitespace-pre-wrap break-words rounded-2xl border border-white/10 bg-white/5 p-4 text-sm leading-6">{draft}</div>}</>}
         {error && <p role="alert" className="rounded-xl border border-amber-400/30 p-3 text-sm text-amber-100">{error}</p>}
       </div>
-      <span role="status" className="sr-only">{notice}</span><form onSubmit={submit} className="mt-auto border-t border-white/10 p-4">
+      <span role="status" className="px-4 text-xs text-slate-400">{notice}</span><form onSubmit={submit} className="mt-auto border-t border-white/10 p-4">
         <label htmlFor="connect-question" className="sr-only">Ask Connect AI a question</label>
         <div className="flex gap-2 rounded-xl border border-white/15 bg-slate-950/80 p-2 focus-within:border-teal-300">
           <input id="connect-question" value={input} onChange={(e) => setInput(e.target.value)} maxLength={1000} placeholder="Ask about Wayne…" className="min-w-0 flex-1 bg-transparent px-2 text-base text-white outline-none placeholder:text-slate-400" disabled={pending || messages.length >= 20}/>
