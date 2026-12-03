@@ -597,10 +597,10 @@ function Hero() {
         </div>
         <p className="mt-6 text-2xl font-semibold tracking-tight text-white">Beyond the résumé.</p>
         <p className="mt-3 text-sm leading-6 text-slate-300">IT support, cybersecurity, software development, networking and cloud infrastructure.</p>
-        <div className="mt-4 flex flex-wrap gap-2">{identityAreas.map(area => <span key={area} className="rounded-full border border-teal-300/20 px-3 py-1 text-xs text-teal-100">{area}</span>)}</div>
+
         <div id="communication-accessibility" className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> Communication accessibility</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-200">My spoken language is English. This website and its AI assistant may communicate in other languages. I have hearing loss and require communication accommodations. Email, text messaging and written chat are strongly preferred. Phone calls are possible but not recommended. Please contact me in advance to arrange interview or meeting accommodations.</p>
+          <p className="mt-2 text-sm leading-6 text-slate-200">English-speaking · Hard of hearing. Written communication strongly preferred; calls are possible but not recommended. Please arrange interview accommodations in advance.</p>
           <div className="mt-4 grid gap-2">
             <a href={`mailto:${emailAddress}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Mail className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span className="min-w-0"><span className="block font-semibold">Email Wayne</span><span className="block break-all text-xs text-slate-300">{emailAddress}</span></span></a>
             <a href={smsHref} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Smartphone className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span><span className="block font-semibold">Text Wayne</span><span className="block text-xs text-slate-300">{textDisplay}</span></span></a>
@@ -634,7 +634,7 @@ function ViewSwitcher({
             !recruiterMode ? "bg-cyan-200 text-slate-950 shadow-lg shadow-cyan-950/25" : "text-slate-300 hover:bg-cyan-200/10 hover:text-cyan-100"
           }`}
         >
-          Standard View
+          Explore
         </button>
         <button
           type="button"
@@ -644,7 +644,7 @@ function ViewSwitcher({
             recruiterMode ? "bg-cyan-200 text-slate-950 shadow-lg shadow-cyan-950/25" : "text-slate-300 hover:bg-cyan-200/10 hover:text-cyan-100"
           }`}
         >
-          Recruiter View
+          For recruiters
         </button>
       </div>
     </div>
@@ -654,12 +654,14 @@ function ViewSwitcher({
 function SiteHeader({
   recruiterMode,
   setRecruiterMode,
+  children,
 }: {
   recruiterMode: boolean;
   setRecruiterMode: (value: boolean) => void;
+  children: ReactNode;
 }) {
   return (
-    <header className="reveal-up flex min-w-0 flex-col gap-3 py-4 min-[390px]:gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <header className="connect-header flex min-w-0 flex-wrap items-center justify-between gap-3 py-4">
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cyan-200 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-950">
         Skip to content
       </a>
@@ -672,40 +674,32 @@ function SiteHeader({
           <p className="break-words text-xs text-slate-400">Support & Cybersecurity Professional</p>
         </div>
       </div>
-      <div className="w-full min-w-0 sm:w-auto sm:min-w-80">
-        <ViewSwitcher recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} />
-      </div>
+      <div className="connect-nav"><ViewSwitcher recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} /></div>
+      <div className="connect-settings">{children}</div>
     </header>
   );
 }
 
-function StandardView({
-  onShare,
-  shareMessage,
-}: {
-  onShare: () => void;
-  shareMessage: string;
-}) {
-  return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)]">
-      <div className="grid gap-6">
-        <PrimaryActions />
-        <ScrollReveal>
-          <section aria-labelledby="work-with">
-            <SectionHeading id="work-with" eyebrow="What I work with" title="Broad technical support, systems, and security capability">
-              A concise view for networking and quick sharing. Recruiter View expands the proof and professional experience signal.
-            </SectionHeading>
-            <CapabilityCards items={capabilitySummary} />
-          </section>
-        </ScrollReveal>
-      </div>
-      <div className="grid content-start gap-6">
-        <ContactPreference />
-        <SocialLinks />
-        <ShareAndSave onShare={onShare} shareMessage={shareMessage} />
-      </div>
-    </div>
-  );
+function StandardView({onShare,shareMessage}:{onShare:()=>void;shareMessage:string}) {
+ return <section className="connect-links" aria-label="Explore professional links">
+   <div><h2 className="text-lg font-semibold">More ways to connect</h2><p className="text-sm text-slate-400">Explore my work or save this page for later.</p></div>
+   <div className="flex flex-wrap gap-2">
+    {[{title:"Portfolio",href:portfolioUrl},{title:"Projects",href:projectsUrl},...socialLinks].map(link=><a key={link.title} href={link.href} className="connect-link">{link.title}<span aria-hidden="true">↗</span></a>)}
+    <button type="button" className="connect-link" onClick={onShare}>Share link <Share2 className="h-4 w-4" aria-hidden="true"/></button>
+    <a className="connect-link" href={resumeUrl}>Résumé <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+   </div>
+   <p role="status" className="text-sm text-slate-400">{shareMessage}</p>
+ </section>;
+}
+
+function RecruiterIntro() {
+ return <section className="surface-card rounded-2xl border border-white/10 bg-slate-900/80 p-6 sm:p-9">
+ <p className="text-sm font-semibold text-teal-300">Hiring & professional opportunities</p>
+ <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Wayne Howlett</h1>
+ <p className="mt-3 max-w-2xl text-slate-300">Explore technical capabilities, professional experience, education and hands-on project evidence.</p>
+ <div className="mt-5 flex flex-wrap gap-3"><a className="connect-link bg-teal-300 font-bold text-slate-950" href={resumeUrl}>View résumé ↗</a><a className="connect-link" href={`mailto:${emailAddress}`}>Email for hiring inquiries</a><a className="connect-link" href={smsHref}>Text Wayne</a></div>
+ <p id="communication-accessibility" className="mt-4 max-w-2xl text-sm text-slate-300">English-speaking · Hard of hearing. Written communication preferred; phone calls are possible but not recommended. Please arrange interview accommodations in advance.</p>
+ </section>;
 }
 
 function RecruiterSnapshot() {
@@ -1071,16 +1065,13 @@ export default function Home() {
     <main data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell bg-slate-950 text-white">
       <div className="site-backdrop" aria-hidden="true" />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[390px]:px-4 sm:px-6 lg:px-8">
-        <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} />
-        <AccessibilitySettings />
-        <div className="flex flex-wrap items-center justify-end gap-2 text-sm" role="group" aria-label="Appearance"><span className="text-slate-400">Appearance</span>{(["light", "dark", "system"] as const).map(mode => <button key={mode} type="button" aria-pressed={theme === mode} onClick={() => setTheme(mode)} className={`min-h-11 rounded-full border px-4 capitalize ${theme === mode ? "border-teal-300/40 bg-teal-300 text-slate-950 font-semibold" : "border-white/15 bg-slate-900/70 text-slate-300"}`}>{mode}</button>)}</div>
-        <div id="content" className="grid gap-6">
-          <Hero />
-          {recruiterMode ? (
-            <RecruiterView onShare={handleShare} shareMessage={shareMessage} />
-          ) : (
-            <StandardView onShare={handleShare} shareMessage={shareMessage} />
-          )}
+        <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode}>
+          <label className="connect-theme"><span className="sr-only">Appearance</span><select aria-label="Appearance" value={theme} onChange={e=>setTheme(e.target.value as typeof theme)}><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+          <AccessibilitySettings />
+        </SiteHeader>
+        <div id="content" className="grid gap-6" tabIndex={-1}>
+          {!recruiterMode && <div className="grid gap-6"><Hero /><StandardView onShare={handleShare} shareMessage={shareMessage} /></div>}
+          {recruiterMode && <><RecruiterIntro /><RecruiterView onShare={handleShare} shareMessage={shareMessage}/><details className="connect-links"><summary className="cursor-pointer font-semibold">Ask Connect AI about Wayne</summary><div className="mt-4"><ConnectChat /></div></details></>}
           <Footer />
         </div>
       </div>
