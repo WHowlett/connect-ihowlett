@@ -13,13 +13,17 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://connect.ihowlett.com";
-const ogImageUrl = `${siteUrl}/wh-logo.png`;
+const ogImageUrl = `${siteUrl}/share-card?v=1`;
+const isPublicProduction = process.env.VERCEL_ENV === "production";
+const title = "Wayne Howlett | Connect AI & Professional Profile";
+const description = "Meet Wayne Howlett, explore his IT support, cybersecurity and software experience, chat with Connect AI, view his résumé, and get in touch.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Wayne Howlett | Support, Cybersecurity & Technology",
-  description:
-    "Connect with Wayne Howlett for technical support, networking, cybersecurity and security monitoring, cloud/systems, current resume, portfolio, and email/text contact.",
+  title,
+  description,
+  alternates: { canonical: siteUrl + "/" },
+  robots: { index: isPublicProduction, follow: isPublicProduction },
   keywords: [
     "Wayne Howlett",
     "technical support",
@@ -39,17 +43,17 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    url: siteUrl,
-    title: "Wayne Howlett | Support, Cybersecurity & Technology",
-    description:
-      "Technical support, networking, security monitoring, cloud/systems, current resume, portfolio, and email/text contact for Wayne Howlett.",
+    url: siteUrl + "/",
+    locale: "en_US",
+    title,
+    description,
     siteName: "Wayne Howlett | Connect",
     images: [
       {
         url: ogImageUrl,
         secureUrl: ogImageUrl,
-        width: 1536,
-        height: 1024,
+        width: 1200,
+        height: 630,
         alt: "Wayne Howlett support and cybersecurity professional profile",
         type: "image/png",
       },
@@ -57,9 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Wayne Howlett | Support, Cybersecurity & Technology",
-    description:
-      "Technical support, networking, cybersecurity, cloud/systems, current resume, portfolio, and email/text contact for Wayne Howlett.",
+    title,
+    description,
     images: [ogImageUrl],
   },
 };

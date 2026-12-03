@@ -41,9 +41,8 @@ const contactUrl = "https://www.ihowlett.com/contact";
 const emailAddress = "wayne@ihowlett.com";
 const textDisplay = "(983) 217-6195";
 const smsHref = "sms:+19832176195";
-const shareTitle = "Wayne Howlett | Support & Cybersecurity Professional";
-const shareText =
-  "Connect with Wayne Howlett for technical support, networking, security monitoring, cloud/systems, current resume, and email/text contact.";
+const shareTitle = "Wayne Howlett | Connect AI & Professional Profile";
+const shareText = "Meet Wayne Howlett, explore his IT support, cybersecurity and software experience, chat with Connect AI, view his résumé, and get in touch.";
 
 type IconType = LucideIcon;
 
