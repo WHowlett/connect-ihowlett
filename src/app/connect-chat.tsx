@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import type { FormEvent } from "react";
 
@@ -77,8 +78,8 @@ export default function ConnectChat() {
     <section aria-labelledby="connect-ai-heading" className={`connect-chat-panel relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-teal-300/25 bg-[#0d1524]/95 shadow-2xl shadow-teal-950/30 ${expanded ? "connect-chat-expanded" : ""}`}>
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-5">
         <div className="flex items-center gap-3">
-          <span aria-hidden="true" className="connect-ai-mark grid h-11 w-11 place-items-center rounded-xl border border-teal-300/30 bg-teal-400/10 text-2xl text-teal-300">✦</span>
-          <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">Professional AI assistant · Preview</p></div>
+          <span className="relative block h-11 w-16 shrink-0"><Image src="/wh-logo.png" alt="" fill sizes="64px" className="object-contain" /></span>
+          <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">Professional AI assistant</p></div>
         </div>
         <div className="flex flex-wrap gap-3 text-sm">
           <button type="button" disabled={pending} onClick={() => {setMessages([]);setError("");setInput("");setNotice("");setFeedback({});setAtBottom(true);follow.current=true;}} className="min-h-11 text-slate-300 hover:text-white disabled:opacity-50">New chat</button>
