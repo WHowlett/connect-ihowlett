@@ -10,7 +10,7 @@ const prompts = [
   ["Explore his work", "What technical projects has Wayne worked on?"],
   ["Get in touch", "How can I contact Wayne?"],
 ];
-const welcome = "Hi! I'm Connect AI, Wayne's professional assistant. I'm here to help you explore his experience, technical skills and projects, or find the best way to get in touch. What brings you here today?";
+const welcome = "I was hiding in the code, but you found me! I'm Connect AI, Wayne's professional assistant. Let's get to know one another. Curious about his work, looking to hire, or just stopping by? I'm happy to help.";
 
 export default function ConnectChat() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -55,8 +55,8 @@ export default function ConnectChat() {
         </div>
       </header>
       <div ref={log} role="log" aria-label="Conversation" aria-live="polite" className={`flex flex-col gap-4 overflow-y-auto p-5 ${expanded ? "h-[65vh]" : "h-[350px] sm:h-[430px]"}`}>
-        <div className="max-w-[95%] rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 text-sm leading-6 text-slate-200">
-          <p className="mb-2 text-lg font-semibold text-white">Welcome to Connect! <span aria-hidden="true">👋</span></p>
+        <div className="connect-welcome max-w-[95%] rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 text-sm leading-6 text-slate-200">
+          <p className="mb-2 text-lg font-semibold text-white">Hey, you found me! <span aria-hidden="true">👋</span></p>
           {welcome}
         </div>
         {!messages.length && <div className="grid gap-2 sm:grid-cols-2">{prompts.map(([label, question]) => <button key={label} type="button" onClick={() => void send(question)} className="connect-quick-action min-h-12 rounded-xl border border-teal-300/20 bg-teal-400/5 px-3 py-3 text-left text-sm font-medium text-teal-100 hover:border-teal-300/70 hover:bg-teal-400/10">{label} <span aria-hidden="true">↗</span></button>)}</div>}
