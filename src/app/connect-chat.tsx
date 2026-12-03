@@ -30,7 +30,12 @@ export default function ConnectChat() {
   const [error, setError] = useState("");
   const log = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
-  useEffect(() => { if (log.current && follow.current) log.current.scrollTop = log.current.scrollHeight; }, [messages, pending, error, draft, expanded]);
+  useEffect(() => {
+    const el = log.current;
+    if (!el) return;
+    if (!messages.length && !pending) { el.scrollTop = 0; follow.current = true; return; }
+    if (follow.current) el.scrollTop = el.scrollHeight;
+  }, [messages, pending, error, draft, expanded]);
   async function send(value: string) {
     const text = value.trim();
     if (!text || busy.current || messages.length >= 20) return;
@@ -76,7 +81,7 @@ export default function ConnectChat() {
   function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); void send(input); }
   return (
     <section aria-labelledby="connect-ai-heading" className={`connect-chat-panel relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-teal-300/25 bg-[#0d1524]/95 shadow-2xl shadow-teal-950/30 ${expanded ? "connect-chat-expanded" : ""}`}>
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 p-5">
+      <header className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 p-3 sm:gap-3 sm:p-5">
         <div className="flex items-center gap-3">
           <span className="relative block h-11 w-16 shrink-0"><Image src="/wh-logo.png" alt="" fill sizes="64px" className="object-contain" /></span>
           <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">Professional AI assistant</p></div>
@@ -86,8 +91,8 @@ export default function ConnectChat() {
           <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="min-h-11 text-teal-200">{expanded ? "Compact" : "Expand"}</button>
         </div>
       </header>
-      <div ref={log} role="log" aria-label="Conversation" aria-live="polite" onScroll={()=>{const el=log.current;if(el){follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<100;setAtBottom(follow.current);}}} className={`flex flex-col gap-4 overflow-y-auto p-5 ${expanded ? "h-[65vh]" : "h-[350px] sm:h-[430px]"}`}>
-        <div className="connect-welcome max-w-[95%] rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 text-sm leading-6 text-slate-200">
+      <div ref={log} role="log" aria-label="Conversation" aria-live="polite" onScroll={()=>{const el=log.current;if(el && (messages.length || pending)){follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<100;setAtBottom(follow.current);}}} className={`flex flex-col gap-3 overflow-y-auto p-3 sm:gap-4 sm:p-5 ${!messages.length && !pending ? "h-auto" : expanded ? "h-[65dvh] min-h-[280px]" : "h-[clamp(340px,55dvh,520px)] sm:h-[430px]"}`}>
+        <div className="connect-welcome shrink-0 max-w-full sm:max-w-[95%] rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 p-4 text-sm leading-6 text-slate-200">
           <p className="mb-2 text-lg font-semibold text-white">Hey, you found me! <span aria-hidden="true">👋</span></p>
           {welcome}
         </div>
@@ -96,7 +101,7 @@ export default function ConnectChat() {
         {pending && <><p role="status" className="text-sm text-teal-200">{draft ? "Connect AI is writing…" : "Connect AI is thinking…"}</p>{draft && <div aria-hidden="true" className="shrink-0 max-w-[95%] whitespace-pre-wrap break-words rounded-2xl border border-white/10 bg-white/5 p-4 text-sm leading-6">{draft}</div>}</>}
         {error && <p role="alert" className="rounded-xl border border-amber-400/30 p-3 text-sm text-amber-100">{error}</p>}
       </div>
-      {!atBottom && <button type="button" onClick={jumpToLatest} className="mx-auto mb-2 min-h-11 rounded-full border border-current/20 px-4 text-sm font-medium">Jump to latest ↓</button>}<span role="status" className="px-4 text-xs text-slate-400">{notice}</span><form onSubmit={submit} className="mt-auto border-t border-white/10 p-4">
+      {!atBottom && (messages.length > 0 || pending) && <button type="button" onClick={jumpToLatest} className="mx-auto mb-2 min-h-11 rounded-full border border-current/20 px-4 text-sm font-medium">Jump to latest ↓</button>}<span role="status" className="px-4 text-xs text-slate-400">{notice}</span><form onSubmit={submit} className="mt-auto border-t border-white/10 p-3 sm:p-4">
         <label htmlFor="connect-question" className="sr-only">Ask Connect AI a question</label>
         <div className="flex gap-2 rounded-xl border border-white/15 bg-slate-950/80 p-2 focus-within:border-teal-300">
           <input id="connect-question" value={input} onChange={(e) => setInput(e.target.value)} maxLength={1000} placeholder="Ask about Wayne…" className="min-w-0 flex-1 bg-transparent px-2 text-base text-white outline-none placeholder:text-slate-400" disabled={pending || messages.length >= 20}/>
