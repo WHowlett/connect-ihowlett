@@ -466,7 +466,7 @@ function ContactPreference({ compact = false }: { compact?: boolean }) {
               Email, text, or chat preferred
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-300">
-              Hard of hearing - email, text, or chat preferred. Written communication is preferred over phone calls.
+              I communicate in English and require hearing loss accommodations. Email, text or written chat are preferred. Phone calls are possible but not recommended.
             </p>
             <div className="mt-4 grid gap-2">
               <a
@@ -600,7 +600,7 @@ function Hero() {
         <div className="mt-4 flex flex-wrap gap-2">{identityAreas.map(area => <span key={area} className="rounded-full border border-teal-300/20 px-3 py-1 text-xs text-teal-100">{area}</span>)}</div>
         <div id="communication-accessibility" className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> Communication accessibility</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-200">I have hearing loss and prefer email, text messaging or written chat over phone calls. Please contact me in advance about interview accommodations.</p>
+          <p className="mt-2 text-sm leading-6 text-slate-200">My spoken language is English. This website and its AI assistant may communicate in other languages. I have hearing loss and require communication accommodations. Email, text messaging and written chat are strongly preferred. Phone calls are possible but not recommended. Please contact me in advance to arrange interview or meeting accommodations.</p>
           <div className="mt-4 grid gap-2">
             <a href={`mailto:${emailAddress}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Mail className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span className="min-w-0"><span className="block font-semibold">Email Wayne</span><span className="block break-all text-xs text-slate-300">{emailAddress}</span></span></a>
             <a href={smsHref} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Smartphone className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span><span className="block font-semibold">Text Wayne</span><span className="block text-xs text-slate-300">{textDisplay}</span></span></a>
