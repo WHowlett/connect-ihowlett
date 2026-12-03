@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://connect.ihowlett.com";
-const ogImageUrl = `${siteUrl}/og-image.png?v=3`;
+const ogImageUrl = `${siteUrl}/wh-logo.png`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -33,9 +33,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Wayne Howlett", url: "https://www.ihowlett.com" }],
   creator: "Wayne Howlett",
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+    icon: "/wh-logo.png",
+    shortcut: "/wh-logo.png",
+    apple: "/wh-logo.png",
   },
   openGraph: {
     type: "website",
@@ -48,8 +48,8 @@ export const metadata: Metadata = {
       {
         url: ogImageUrl,
         secureUrl: ogImageUrl,
-        width: 1200,
-        height: 630,
+        width: 1536,
+        height: 1024,
         alt: "Wayne Howlett support and cybersecurity professional profile",
         type: "image/png",
       },
