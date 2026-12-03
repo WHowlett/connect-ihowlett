@@ -381,3 +381,61 @@ html[data-a11y-contrast="true"] :is(.surface-card,.surface-hero,.connect-chat-pa
 .connect-chat-panel [role="log"] { overscroll-behavior:contain; }
 .connect-chat-panel [role="log"] > * { flex-shrink:0; }
 .connect-chat-panel a:focus-visible,.connect-chat-panel button:focus-visible { outline-offset:2px; }
+
+/* Voice orb: layered, fluid energy with speech-like modulation. */
+.connect-voice-orb {background:radial-gradient(ellipse at 50% 45%,#e2f5f6,#dbe8f4 56%,#edf5fc);perspective:850px;}
+.connect-voice-orb::before {content:"";position:absolute;inset:9%;background:radial-gradient(ellipse,#38bdf83b,transparent 68%);filter:blur(12px);}
+.connect-voice-orb div {width:77%;height:42%;border:1px solid #0891b260;border-radius:50%;opacity:.8;box-shadow:0 0 10px #2dd4bf44;animation:connect-voice-orbit-a 11s linear infinite;}
+.connect-voice-orb div:nth-child(2){width:77%;height:42%;animation:connect-voice-orbit-b 15s linear infinite;border-color:#2563eb70;}
+.connect-voice-orb div:nth-child(3){width:77%;height:42%;animation:connect-voice-orbit-c 19s linear infinite;border-color:#0d948880;}
+.connect-voice-orb div::after{content:"";position:absolute;top:50%;left:-3px;width:6px;height:6px;border-radius:50%;background:#c8fffd;box-shadow:0 0 10px 3px #0ea5e9;}
+.connect-voice-orb span{position:relative;isolation:isolate;overflow:hidden;width:48%;height:auto;aspect-ratio:1;border-radius:50%;font-size:0;z-index:1;background:radial-gradient(ellipse at 28% 20%,#c9fff7 0%,#2dd4bf 19%,#137ba3 44%,#172b65 82%);box-shadow:inset -8px -12px 28px #14225699,inset 5px 5px 18px #e4ffff88,0 0 40px #0891b255;animation:connect-voice-breathe 3.7s ease-in-out infinite;}
+.connect-voice-orb span::before,.connect-voice-orb span::after{content:"";position:absolute;width:155%;height:155%;left:-28%;top:-92%;border-radius:43% 57% 48% 52%;background:linear-gradient(150deg,#e0fffd99,#22d3ee66 60%,#7dd3fcbb);box-shadow:0 0 22px #baffff88;mix-blend-mode:screen;animation:connect-voice-fluid 7s linear infinite;}
+.connect-voice-orb span::after{top:42%;left:-22%;background:linear-gradient(40deg,#1e3a8a99,#2dd4bf77,#67e8f9aa);animation:connect-voice-fluid 5s linear infinite reverse;border-radius:56% 44% 53% 47%;}
+@keyframes connect-voice-fluid{to{transform:rotate(360deg);}}
+@keyframes connect-voice-breathe{0%,100%{transform:scale(.96);}22%{transform:scale(1.035);}36%{transform:scale(.98);}55%{transform:scale(1.055);}71%{transform:scale(1);}}
+@keyframes connect-voice-orbit-a{from{transform:rotateZ(25deg) rotateX(28deg);}to{transform:rotateZ(385deg) rotateX(28deg);}}
+@keyframes connect-voice-orbit-b{from{transform:rotateZ(85deg) rotateX(42deg);}to{transform:rotateZ(-275deg) rotateX(42deg);}}
+@keyframes connect-voice-orbit-c{from{transform:rotateZ(145deg) rotateX(32deg);}to{transform:rotateZ(505deg) rotateX(32deg);}}
+[data-theme="dark"] .connect-voice-orb{background:radial-gradient(ellipse,#153e54,#102238 65%,#0b192b);}
+@media(prefers-reduced-motion:reduce){.connect-voice-orb *, .connect-voice-orb *::before,.connect-voice-orb *::after{animation:none!important;}}
+html[data-a11y-contrast="true"] .connect-voice-orb *,html[data-a11y-contrast="true"] .connect-voice-orb *::before,html[data-a11y-contrast="true"] .connect-voice-orb *::after{animation:none!important;}
+
+
+/* Turbulent plasma surface: independent layers of irregular fractal filaments. */
+.connect-voice-orb span {
+  background:radial-gradient(ellipse at 30% 25%,#81f8f6 0%,#159cba 30%,#135999 58%,#102654 89%);
+  box-shadow:inset -10px -14px 30px #10264caa,inset 3px 3px 12px #d4ffff55,0 0 25px #22d3ee88,0 0 54px #2563eb33;
+}
+.connect-voice-orb span::before,.connect-voice-orb span::after{
+  width:145%;height:145%;left:-22.5%;top:-22.5%;border-radius:0;box-shadow:none;
+  background-repeat:repeat;background-size:76% 76%;pointer-events:none;
+}
+.connect-voice-orb span::before {
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.019%20.028%22%20numOctaves%3D%224%22%20seed%3D%2217%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200.65%200%200%200%200%200.98%200%200%200%200%201%201%200%200%200%200%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22table%22%20tableValues%3D%220%200%200%200%20.04%20.92%20.06%200%200%200%200%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22320%22%20height%3D%22320%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+  opacity:.96;mix-blend-mode:screen;
+  animation:connect-voice-plasma-drift 12s ease-in-out infinite alternate;
+}
+.connect-voice-orb span::after {
+  background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22320%22%20height%3D%22320%22%20viewBox%3D%220%200%20320%20320%22%3E%3Cfilter%20id%3D%22p%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.039%20.032%22%20numOctaves%3D%224%22%20seed%3D%2231%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220%200%200%200%200.12%200%200%200%200%200.65%200%200%200%200%201%201%200%200%200%200%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22table%22%20tableValues%3D%220%200%20.02%20.18%20.72%20.1%20.55%20.12%200%200%200%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22320%22%20height%3D%22320%22%20filter%3D%22url(%23p)%22%2F%3E%3C%2Fsvg%3E");
+  background-size:58% 58%;opacity:.78;mix-blend-mode:screen;
+  animation:connect-voice-plasma-drift 17s ease-in-out infinite alternate-reverse;
+  mask-image:radial-gradient(ellipse,#000 16%,#000b 66%,transparent 100%);
+}
+@keyframes connect-voice-plasma-drift {
+  0%{transform:rotate(-18deg) scale(1.06);background-position:0 0;}
+  45%{transform:rotate(18deg) scale(.94,1.13);background-position:14% 9%;}
+  100%{transform:rotate(48deg) scale(1.14,.96);background-position:32% 25%;}
+}
+html[data-a11y-motion="true"] .connect-voice-orb *,html[data-a11y-motion="true"] .connect-voice-orb *::before,html[data-a11y-motion="true"] .connect-voice-orb *::after{animation:none!important;}
+
+/* Compact avatar: same procedural plasma and orbital movement as the portfolio. */
+.connect-voice-orb {position:relative;display:grid;place-items:center;isolation:isolate;width:44px;height:44px;flex:0 0 44px;overflow:hidden;border-radius:50%;background:transparent!important;perspective:160px;}
+.connect-voice-orb::before {inset:2%;filter:blur(4px);}
+.connect-voice-orb div,.connect-voice-orb div:nth-child(2),.connect-voice-orb div:nth-child(3){position:absolute;width:92%;height:46%;box-shadow:0 0 3px #2dd4bf55;border-width:1px;}
+.connect-voice-orb div{transform:rotate(25deg);}
+.connect-voice-orb div:nth-child(2){transform:rotate(85deg);}
+.connect-voice-orb div:nth-child(3){transform:rotate(145deg);}
+.connect-voice-orb div::after{width:3px;height:3px;left:-1px;box-shadow:0 0 4px 1px #0ea5e9;}
+.connect-voice-orb span{display:block;width:64%;box-shadow:inset -2px -3px 7px #10264caa,inset 1px 1px 3px #d4ffff55,0 0 7px #22d3ee88;}
+.connect-voice-orb[data-active="true"] span{animation-duration:1.8s;}
