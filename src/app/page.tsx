@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ConnectChat from "./connect-chat";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -581,130 +582,35 @@ function ShareAndSave({
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="grid gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:items-stretch">
-      <div className="surface-hero reveal-up min-w-0 rounded-lg border border-white/10 bg-slate-900/72 p-4 shadow-2xl shadow-black/25 min-[390px]:p-5 sm:p-8 lg:p-10">
-        <div className="flex flex-wrap gap-2">
-          <span className="rounded-md border border-cyan-200/25 bg-cyan-200/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100">
-            Connect Hub
-          </span>
-          <span className="rounded-md border border-emerald-200/25 bg-emerald-200/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-100">
-            Open to technical opportunities
-          </span>
-        </div>
-
-        <div className="mt-6 flex min-w-0 items-center gap-3 lg:hidden">
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-cyan-200/30 bg-slate-950 shadow-lg shadow-black/25">
-            <Image
-              src="/profiletemp.jpeg"
-              alt="Portrait of Wayne Howlett"
-              fill
-              priority
-              sizes="80px"
-              className="object-cover"
-            />
+    <section aria-labelledby="hero-title" className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
+      <div className="surface-hero min-w-0 rounded-2xl border border-white/10 bg-[#0d1524]/95 p-5 shadow-2xl sm:p-7">
+        <div className="flex items-center gap-4">
+          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-teal-300/30">
+            <Image src="/profiletemp.jpeg" alt="Portrait of Wayne Howlett" fill priority sizes="96px" className="object-cover"/>
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white">Wayne Howlett</p>
-            <p className="mt-1 text-sm leading-5 text-slate-300">
-              Technical support, systems, and security operations.
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-teal-300">iHowlett / Connect</p>
+            <h1 id="hero-title" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Wayne Howlett</h1>
+            <p className="mt-2 text-xs font-medium text-emerald-300">● Open to technical opportunities</p>
           </div>
         </div>
-
-        <div className="mt-7 max-w-4xl min-[390px]:mt-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">Wayne Howlett</p>
-          <h1 id="hero-title" className="mt-3 break-words text-3xl font-bold leading-[1.08] tracking-tight text-white min-[390px]:text-4xl sm:text-5xl lg:text-6xl">
-            Support & Cybersecurity Professional
-          </h1>
-          <p className="mt-4 text-base font-semibold leading-7 text-cyan-100 sm:text-lg">
-            {identityAreas.join(" | ")}
-          </p>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg">
-            IT and cybersecurity professional combining technical support, software development, networking, cloud infrastructure,
-            systems, security operations, troubleshooting, and documentation.
-          </p>
+        <p className="mt-6 text-2xl font-semibold tracking-tight text-white">Beyond the résumé.</p>
+        <p className="mt-3 text-sm leading-6 text-slate-300">IT support, cybersecurity, software development, networking and cloud infrastructure.</p>
+        <div className="mt-4 flex flex-wrap gap-2">{identityAreas.map(area => <span key={area} className="rounded-full border border-teal-300/20 px-3 py-1 text-xs text-teal-100">{area}</span>)}</div>
+        <div className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> Communication accessibility</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-200">I have hearing loss and prefer email, text messaging or written chat over phone calls. Please contact me in advance about interview accommodations.</p>
+          <div className="mt-4 grid gap-2">
+            <a href={`mailto:${emailAddress}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Mail className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span className="min-w-0"><span className="block font-semibold">Email Wayne</span><span className="block break-all text-xs text-slate-300">{emailAddress}</span></span></a>
+            <a href={smsHref} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Smartphone className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span><span className="block font-semibold">Text Wayne</span><span className="block text-xs text-slate-300">{textDisplay}</span></span></a>
+          </div>
         </div>
-
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a
-            href={resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-link="hero-resume"
-            className="tap-lift light-sweep inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-cyan-200 px-4 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-cyan-100"
-          >
-            View Resume
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={`mailto:${emailAddress}`}
-            data-link="hero-email"
-            className="tap-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-cyan-200/45 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-200/10"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Email Wayne
-          </a>
-          <a
-            href={smsHref}
-            data-link="hero-text"
-            className="tap-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-cyan-200/45 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-200/10"
-          >
-            <Smartphone className="h-4 w-4" aria-hidden="true" />
-            Text Wayne
-          </a>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <a href={resumeUrl} className="flex min-h-12 items-center justify-center rounded-xl bg-teal-300 p-3 text-sm font-bold text-slate-950 hover:bg-teal-200">View résumé ↗</a>
+          <a href={portfolioUrl} className="flex min-h-12 items-center justify-center rounded-xl border border-white/15 p-3 text-sm font-semibold hover:border-teal-300">Portfolio ↗</a>
         </div>
       </div>
-
-      <aside className="surface-profile reveal-up delay-2 hidden min-w-0 rounded-lg border border-white/10 bg-slate-900/78 p-5 shadow-2xl shadow-black/25 sm:p-6 lg:block">
-        <div className="flex items-center justify-between gap-4">
-          <div className="relative h-14 w-24 shrink-0">
-            <Image
-              src="/icon.png"
-              alt="Wayne Howlett personal WH logo"
-              fill
-              priority
-              sizes="96px"
-              className="object-contain"
-            />
-          </div>
-          <div className="rounded-md border border-cyan-200/20 bg-cyan-200/8 px-3 py-2 text-right text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100">
-            Professional Profile
-          </div>
-        </div>
-
-        <div className="mt-5 grid gap-5 sm:grid-cols-[160px_1fr] lg:grid-cols-1">
-          <div className="relative mx-auto aspect-[3/4] w-40 overflow-hidden rounded-lg border border-cyan-200/30 bg-slate-950 shadow-xl shadow-black/30 sm:mx-0 lg:mx-auto lg:w-52">
-            <Image
-              src="/profiletemp.jpeg"
-              alt="Portrait of Wayne Howlett"
-              fill
-              priority
-              sizes="(min-width: 1024px) 208px, 160px"
-              className="object-cover"
-            />
-          </div>
-          <div className="grid content-center gap-3">
-            <div className="flex min-w-0 items-start gap-3 rounded-lg border border-white/10 bg-slate-950/45 p-3">
-              <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
-              <p className="break-words text-sm leading-6 text-slate-200">
-                Flatiron School Cybersecurity Engineering completed in 2026.
-              </p>
-            </div>
-            <div className="flex min-w-0 items-start gap-3 rounded-lg border border-white/10 bg-slate-950/45 p-3">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
-              <p className="break-words text-sm leading-6 text-slate-200">
-                CompTIA CySA+ is the current certification focus, with exam upcoming.
-              </p>
-            </div>
-            <div className="flex min-w-0 items-start gap-3 rounded-lg border border-white/10 bg-slate-950/45 p-3">
-              <MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
-              <p className="break-words text-sm leading-6 text-slate-200">
-                Preferred communication: email, text, or chat. Text: {textDisplay}.
-              </p>
-            </div>
-          </div>
-        </div>
-      </aside>
+      <ConnectChat />
     </section>
   );
 }
