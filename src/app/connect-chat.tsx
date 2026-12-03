@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import type { FormEvent } from "react";
 
-type Message = { role: "user" | "assistant"; text: string };
+type Message = { role: "user" | "assistant"; text: string; sources?: string[] };
 const prompts = [
   ["Meet Wayne", "Tell me about Wayne's professional background."],
   ["Recruiting & hiring", "What roles and qualifications does Wayne have?"],
@@ -30,12 +30,12 @@ export default function ConnectChat() {
     const next: Message[] = [...messages, { role: "user", text }];
     setMessages(next); setInput(""); setPending(true); setError("");
     try {
-      const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next, language: navigator.languages?.[0] || navigator.language || "en" }) });
+      const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.map(({role,text})=>({role,text})), language: navigator.languages?.[0] || navigator.language || "en" }) });
       if (response.status === 429) throw new Error("Rate limit");
       if (!response.ok) throw new Error("Unavailable");
       const data = await response.json();
       if (typeof data.text !== "string") throw new Error("Invalid response");
-      setMessages([...next, { role: "assistant", text: data.text }]);
+      setMessages([...next, { role: "assistant", text: data.text, sources: Array.isArray(data.sources) ? data.sources.filter((url: unknown): url is string => typeof url === "string" && url.startsWith("https://www.ihowlett.com/")) : [] }]);
     } catch {
       setError("Live AI is unavailable right now. You can still explore Wayne's work or reach him directly using the contact links.");
       setMessages(messages); setInput(text);
@@ -61,7 +61,7 @@ export default function ConnectChat() {
           {welcome}
         </div>
         {!messages.length && <div className="grid gap-2 sm:grid-cols-2">{prompts.map(([label, question]) => <button key={label} type="button" onClick={() => void send(question)} className="connect-quick-action min-h-12 rounded-xl border border-teal-300/20 bg-teal-400/5 px-3 py-3 text-left text-sm font-medium text-teal-100 hover:border-teal-300/70 hover:bg-teal-400/10">{label} <span aria-hidden="true">↗</span></button>)}</div>}
-        {messages.map((message, i) => <div key={i} className={`max-w-[95%] whitespace-pre-wrap break-words rounded-2xl p-4 text-sm leading-6 ${message.role === "user" ? "self-end bg-teal-300 text-slate-950" : "self-start border border-white/10 bg-white/5 text-slate-200"}`}><span className="sr-only">{message.role === "user" ? "You: " : "Connect AI: "}</span>{message.text}</div>)}
+        {messages.map((message, i) => <div key={i} className={`max-w-[95%] whitespace-pre-wrap break-words rounded-2xl p-4 text-sm leading-6 ${message.role === "user" ? "self-end bg-teal-300 text-slate-950" : "self-start border border-white/10 bg-white/5 text-slate-200"}`}><span className="sr-only">{message.role === "user" ? "You: " : "Connect AI: "}</span>{message.text}{message.sources?.length ? <div className="mt-3 border-t border-current/15 pt-2 text-xs"><p className="font-semibold">Portfolio sources consulted</p><ul className="mt-1 grid gap-1">{message.sources.map(url=><li key={url}><a href={url} target="_blank" rel="noopener noreferrer" className="break-all underline">{url.replace("https://www.ihowlett.com","ihowlett.com")} <span aria-hidden="true">↗</span></a></li>)}</ul></div>:null}</div>)}
         {pending && <p role="status" className="text-sm text-teal-200">Connect AI is responding…</p>}
         {error && <p role="alert" className="rounded-xl border border-amber-400/30 p-3 text-sm text-amber-100">{error}</p>}
       </div>
