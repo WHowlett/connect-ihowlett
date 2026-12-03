@@ -374,3 +374,10 @@ html[data-a11y-contrast="true"] .site-shell[data-theme="dark"] { background:#000
 html[data-a11y-contrast="true"] [data-theme="light"] :is(p,li,h1,h2,h3,.text-slate-300,.text-slate-400,.text-slate-500) { color:#111827; }
 html[data-a11y-contrast="true"] [data-theme="dark"] :is(p,li,h1,h2,h3,.text-slate-300,.text-slate-400,.text-slate-500) { color:#f8fafc; }
 html[data-a11y-contrast="true"] :is(.surface-card,.surface-hero,.connect-chat-panel,.connect-link,.a11y-trigger) { border-color:currentColor; }
+
+/* Expanded chat stays in document flow and preserves keyboard access. */
+.connect-chat-expanded { grid-column:1 / -1; }
+.connect-chat-expanded [role="log"] { min-height: min(65vh, 720px); }
+.connect-chat-panel [role="log"] { overscroll-behavior:contain; }
+.connect-chat-panel [role="log"] > * { flex-shrink:0; }
+.connect-chat-panel a:focus-visible,.connect-chat-panel button:focus-visible { outline-offset:2px; }
