@@ -667,7 +667,7 @@ function SiteHeader({
       </a>
       <div className="flex min-w-0 items-center gap-3">
         <div className="relative h-10 w-16 shrink-0">
-          <Image src="/icon.png" alt="" fill sizes="64px" className="object-contain" />
+          <Image src="/wh-logo.png" alt="" fill sizes="64px" className="object-contain" />
         </div>
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-white">Wayne Howlett</p>
