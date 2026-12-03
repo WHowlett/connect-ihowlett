@@ -11,8 +11,8 @@ type Msg = { role: "user" | "assistant"; text: string };
 const buckets = new Map<string, { count: number; until: number }>();
 function fail(status: number, error: string) { return NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } }); }
 export async function POST(request: Request) {
-  // Preview only until distributed rate limiting and a hard spending guard exist.
-  if (process.env.VERCEL_ENV !== "preview" || process.env.CONNECT_AI_ENABLED !== "true" || !process.env.OPENAI_API_KEY || !process.env.OPENAI_MODEL) return fail(503, "Assistant unavailable");
+  // Explicit environment-level enablement; provider budget controls are managed separately.
+  if (process.env.CONNECT_AI_ENABLED !== "true" || !process.env.OPENAI_API_KEY || !process.env.OPENAI_MODEL) return fail(503, "Assistant unavailable");
   const origin = request.headers.get("origin");
   if (!origin || origin !== new URL(request.url).origin) return fail(403, "Forbidden");
   const rawLength = Number(request.headers.get("content-length") || "0");
