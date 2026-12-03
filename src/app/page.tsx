@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import ConnectChat from "./connect-chat";
+import AccessibilitySettings from "./accessibility-settings";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -597,7 +598,7 @@ function Hero() {
         <p className="mt-6 text-2xl font-semibold tracking-tight text-white">Beyond the résumé.</p>
         <p className="mt-3 text-sm leading-6 text-slate-300">IT support, cybersecurity, software development, networking and cloud infrastructure.</p>
         <div className="mt-4 flex flex-wrap gap-2">{identityAreas.map(area => <span key={area} className="rounded-full border border-teal-300/20 px-3 py-1 text-xs text-teal-100">{area}</span>)}</div>
-        <div className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
+        <div id="communication-accessibility" className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> Communication accessibility</h2>
           <p className="mt-2 text-sm leading-6 text-slate-200">I have hearing loss and prefer email, text messaging or written chat over phone calls. Please contact me in advance about interview accommodations.</p>
           <div className="mt-4 grid gap-2">
@@ -1071,6 +1072,7 @@ export default function Home() {
       <div className="site-backdrop" aria-hidden="true" />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[390px]:px-4 sm:px-6 lg:px-8">
         <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} />
+        <AccessibilitySettings />
         <div className="flex flex-wrap items-center justify-end gap-2 text-sm" role="group" aria-label="Appearance"><span className="text-slate-400">Appearance</span>{(["light", "dark", "system"] as const).map(mode => <button key={mode} type="button" aria-pressed={theme === mode} onClick={() => setTheme(mode)} className={`min-h-11 rounded-full border px-4 capitalize ${theme === mode ? "border-teal-300/40 bg-teal-300 text-slate-950 font-semibold" : "border-white/15 bg-slate-900/70 text-slate-300"}`}>{mode}</button>)}</div>
         <div id="content" className="grid gap-6">
           <Hero />
