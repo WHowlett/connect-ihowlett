@@ -988,6 +988,9 @@ function Footer() {
 export default function Home() {
   const [shareMessage, setShareMessage] = useState("");
   const [recruiterMode, setRecruiterMode] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
+  const [systemDark, setSystemDark] = useState(false);
+  useEffect(() => { const media = window.matchMedia("(prefers-color-scheme: dark)"); const sync = () => setSystemDark(media.matches); sync(); media.addEventListener("change", sync); return () => media.removeEventListener("change", sync); }, []);
   const shareTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1064,10 +1067,11 @@ export default function Home() {
   };
 
   return (
-    <main className="site-shell bg-slate-950 text-white">
+    <main data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell bg-slate-950 text-white">
       <div className="site-backdrop" aria-hidden="true" />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[390px]:px-4 sm:px-6 lg:px-8">
         <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} />
+        <div className="flex flex-wrap items-center justify-end gap-2 text-sm" role="group" aria-label="Appearance"><span className="text-slate-400">Appearance</span>{(["light", "dark", "system"] as const).map(mode => <button key={mode} type="button" aria-pressed={theme === mode} onClick={() => setTheme(mode)} className={`min-h-11 rounded-full border px-4 capitalize ${theme === mode ? "border-teal-300/40 bg-teal-300 text-slate-950 font-semibold" : "border-white/15 bg-slate-900/70 text-slate-300"}`}>{mode}</button>)}</div>
         <div id="content" className="grid gap-6">
           <Hero />
           {recruiterMode ? (
