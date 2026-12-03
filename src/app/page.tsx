@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import ConnectChat from "./connect-chat";
+import AccessibilitySettings from "./accessibility-settings";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -464,7 +466,7 @@ function ContactPreference({ compact = false }: { compact?: boolean }) {
               Email, text, or chat preferred
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-300">
-              Hard of hearing - email, text, or chat preferred. Written communication is preferred over phone calls.
+              I communicate in English and require hearing loss accommodations. Email, text or written chat are preferred. Phone calls are possible but not recommended.
             </p>
             <div className="mt-4 grid gap-2">
               <a
@@ -581,130 +583,35 @@ function ShareAndSave({
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="grid gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:items-stretch">
-      <div className="surface-hero reveal-up min-w-0 rounded-lg border border-white/10 bg-slate-900/72 p-4 shadow-2xl shadow-black/25 min-[390px]:p-5 sm:p-8 lg:p-10">
-        <div className="flex flex-wrap gap-2">
-          <span className="rounded-md border border-cyan-200/25 bg-cyan-200/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100">
-            Connect Hub
-          </span>
-          <span className="rounded-md border border-emerald-200/25 bg-emerald-200/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-100">
-            Open to technical opportunities
-          </span>
-        </div>
-
-        <div className="mt-6 flex min-w-0 items-center gap-3 lg:hidden">
-          <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-lg border border-cyan-200/30 bg-slate-950 shadow-lg shadow-black/25">
-            <Image
-              src="/profiletemp.jpeg"
-              alt="Portrait of Wayne Howlett"
-              fill
-              priority
-              sizes="80px"
-              className="object-cover"
-            />
+    <section aria-labelledby="hero-title" className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
+      <div className="surface-hero min-w-0 rounded-2xl border border-white/10 bg-[#0d1524]/95 p-5 shadow-2xl sm:p-7">
+        <div className="flex items-center gap-4">
+          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-teal-300/30">
+            <Image src="/profiletemp.jpeg" alt="Portrait of Wayne Howlett" fill priority sizes="96px" className="object-cover"/>
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-semibold text-white">Wayne Howlett</p>
-            <p className="mt-1 text-sm leading-5 text-slate-300">
-              Technical support, systems, and security operations.
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-widest text-teal-300">iHowlett / Connect</p>
+            <h1 id="hero-title" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Wayne Howlett</h1>
+            <p className="mt-2 text-xs font-medium text-emerald-300">● Open to technical opportunities</p>
           </div>
         </div>
+        <p className="mt-6 text-2xl font-semibold tracking-tight text-white">Beyond the résumé.</p>
+        <p className="mt-3 text-sm leading-6 text-slate-300">IT support, cybersecurity, software development, networking and cloud infrastructure.</p>
 
-        <div className="mt-7 max-w-4xl min-[390px]:mt-8">
-          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">Wayne Howlett</p>
-          <h1 id="hero-title" className="mt-3 break-words text-3xl font-bold leading-[1.08] tracking-tight text-white min-[390px]:text-4xl sm:text-5xl lg:text-6xl">
-            Support & Cybersecurity Professional
-          </h1>
-          <p className="mt-4 text-base font-semibold leading-7 text-cyan-100 sm:text-lg">
-            {identityAreas.join(" | ")}
-          </p>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg">
-            IT and cybersecurity professional combining technical support, software development, networking, cloud infrastructure,
-            systems, security operations, troubleshooting, and documentation.
-          </p>
+        <div id="communication-accessibility" className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> Communication accessibility</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-200">English-speaking · Hard of hearing. Written communication strongly preferred; calls are possible but not recommended. Please arrange interview accommodations in advance.</p>
+          <div className="mt-4 grid gap-2">
+            <a href={`mailto:${emailAddress}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Mail className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span className="min-w-0"><span className="block font-semibold">Email Wayne</span><span className="block break-all text-xs text-slate-300">{emailAddress}</span></span></a>
+            <a href={smsHref} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Smartphone className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span><span className="block font-semibold">Text Wayne</span><span className="block text-xs text-slate-300">{textDisplay}</span></span></a>
+          </div>
         </div>
-
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <a
-            href={resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-link="hero-resume"
-            className="tap-lift light-sweep inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-cyan-200 px-4 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-cyan-100"
-          >
-            View Resume
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
-          <a
-            href={`mailto:${emailAddress}`}
-            data-link="hero-email"
-            className="tap-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-cyan-200/45 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-200/10"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            Email Wayne
-          </a>
-          <a
-            href={smsHref}
-            data-link="hero-text"
-            className="tap-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-cyan-200/45 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-200/10"
-          >
-            <Smartphone className="h-4 w-4" aria-hidden="true" />
-            Text Wayne
-          </a>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <a href={resumeUrl} className="flex min-h-12 items-center justify-center rounded-xl bg-teal-300 p-3 text-sm font-bold text-slate-950 hover:bg-teal-200">View résumé ↗</a>
+          <a href={portfolioUrl} className="flex min-h-12 items-center justify-center rounded-xl border border-white/15 p-3 text-sm font-semibold hover:border-teal-300">Portfolio ↗</a>
         </div>
       </div>
-
-      <aside className="surface-profile reveal-up delay-2 hidden min-w-0 rounded-lg border border-white/10 bg-slate-900/78 p-5 shadow-2xl shadow-black/25 sm:p-6 lg:block">
-        <div className="flex items-center justify-between gap-4">
-          <div className="relative h-14 w-24 shrink-0">
-            <Image
-              src="/icon.png"
-              alt="Wayne Howlett personal WH logo"
-              fill
-              priority
-              sizes="96px"
-              className="object-contain"
-            />
-          </div>
-          <div className="rounded-md border border-cyan-200/20 bg-cyan-200/8 px-3 py-2 text-right text-xs font-semibold uppercase tracking-[0.16em] text-cyan-100">
-            Professional Profile
-          </div>
-        </div>
-
-        <div className="mt-5 grid gap-5 sm:grid-cols-[160px_1fr] lg:grid-cols-1">
-          <div className="relative mx-auto aspect-[3/4] w-40 overflow-hidden rounded-lg border border-cyan-200/30 bg-slate-950 shadow-xl shadow-black/30 sm:mx-0 lg:mx-auto lg:w-52">
-            <Image
-              src="/profiletemp.jpeg"
-              alt="Portrait of Wayne Howlett"
-              fill
-              priority
-              sizes="(min-width: 1024px) 208px, 160px"
-              className="object-cover"
-            />
-          </div>
-          <div className="grid content-center gap-3">
-            <div className="flex min-w-0 items-start gap-3 rounded-lg border border-white/10 bg-slate-950/45 p-3">
-              <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
-              <p className="break-words text-sm leading-6 text-slate-200">
-                Flatiron School Cybersecurity Engineering completed in 2026.
-              </p>
-            </div>
-            <div className="flex min-w-0 items-start gap-3 rounded-lg border border-white/10 bg-slate-950/45 p-3">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
-              <p className="break-words text-sm leading-6 text-slate-200">
-                CompTIA CySA+ is the current certification focus, with exam upcoming.
-              </p>
-            </div>
-            <div className="flex min-w-0 items-start gap-3 rounded-lg border border-white/10 bg-slate-950/45 p-3">
-              <MessageSquare className="mt-0.5 h-5 w-5 shrink-0 text-cyan-200" aria-hidden="true" />
-              <p className="break-words text-sm leading-6 text-slate-200">
-                Preferred communication: email, text, or chat. Text: {textDisplay}.
-              </p>
-            </div>
-          </div>
-        </div>
-      </aside>
+      <ConnectChat />
     </section>
   );
 }
@@ -727,7 +634,7 @@ function ViewSwitcher({
             !recruiterMode ? "bg-cyan-200 text-slate-950 shadow-lg shadow-cyan-950/25" : "text-slate-300 hover:bg-cyan-200/10 hover:text-cyan-100"
           }`}
         >
-          Standard View
+          Explore
         </button>
         <button
           type="button"
@@ -737,7 +644,7 @@ function ViewSwitcher({
             recruiterMode ? "bg-cyan-200 text-slate-950 shadow-lg shadow-cyan-950/25" : "text-slate-300 hover:bg-cyan-200/10 hover:text-cyan-100"
           }`}
         >
-          Recruiter View
+          For recruiters
         </button>
       </div>
     </div>
@@ -747,12 +654,14 @@ function ViewSwitcher({
 function SiteHeader({
   recruiterMode,
   setRecruiterMode,
+  children,
 }: {
   recruiterMode: boolean;
   setRecruiterMode: (value: boolean) => void;
+  children: ReactNode;
 }) {
   return (
-    <header className="reveal-up flex min-w-0 flex-col gap-3 py-4 min-[390px]:gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <header className="connect-header flex min-w-0 flex-wrap items-center justify-between gap-3 py-4">
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cyan-200 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-950">
         Skip to content
       </a>
@@ -765,40 +674,32 @@ function SiteHeader({
           <p className="break-words text-xs text-slate-400">Support & Cybersecurity Professional</p>
         </div>
       </div>
-      <div className="w-full min-w-0 sm:w-auto sm:min-w-80">
-        <ViewSwitcher recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} />
-      </div>
+      <div className="connect-nav"><ViewSwitcher recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} /></div>
+      <div className="connect-settings">{children}</div>
     </header>
   );
 }
 
-function StandardView({
-  onShare,
-  shareMessage,
-}: {
-  onShare: () => void;
-  shareMessage: string;
-}) {
-  return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.42fr)]">
-      <div className="grid gap-6">
-        <PrimaryActions />
-        <ScrollReveal>
-          <section aria-labelledby="work-with">
-            <SectionHeading id="work-with" eyebrow="What I work with" title="Broad technical support, systems, and security capability">
-              A concise view for networking and quick sharing. Recruiter View expands the proof and professional experience signal.
-            </SectionHeading>
-            <CapabilityCards items={capabilitySummary} />
-          </section>
-        </ScrollReveal>
-      </div>
-      <div className="grid content-start gap-6">
-        <ContactPreference />
-        <SocialLinks />
-        <ShareAndSave onShare={onShare} shareMessage={shareMessage} />
-      </div>
-    </div>
-  );
+function StandardView({onShare,shareMessage}:{onShare:()=>void;shareMessage:string}) {
+ return <section className="connect-links" aria-label="Explore professional links">
+   <div><h2 className="text-lg font-semibold">More ways to connect</h2><p className="text-sm text-slate-400">Explore my work or save this page for later.</p></div>
+   <div className="flex flex-wrap gap-2">
+    {[{title:"Portfolio",href:portfolioUrl},{title:"Projects",href:projectsUrl},...socialLinks].map(link=><a key={link.title} href={link.href} className="connect-link">{link.title}<span aria-hidden="true">↗</span></a>)}
+    <button type="button" className="connect-link" onClick={onShare}>Share link <Share2 className="h-4 w-4" aria-hidden="true"/></button>
+    <a className="connect-link" href={resumeUrl}>Résumé <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+   </div>
+   <p role="status" className="text-sm text-slate-400">{shareMessage}</p>
+ </section>;
+}
+
+function RecruiterIntro() {
+ return <section className="surface-card rounded-2xl border border-white/10 bg-slate-900/80 p-6 sm:p-9">
+ <p className="text-sm font-semibold text-teal-300">Hiring & professional opportunities</p>
+ <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Wayne Howlett</h1>
+ <p className="mt-3 max-w-2xl text-slate-300">Explore technical capabilities, professional experience, education and hands-on project evidence.</p>
+ <div className="mt-5 flex flex-wrap gap-3"><a className="connect-link bg-teal-300 font-bold text-slate-950" href={resumeUrl}>View résumé ↗</a><a className="connect-link" href={`mailto:${emailAddress}`}>Email for hiring inquiries</a><a className="connect-link" href={smsHref}>Text Wayne</a></div>
+ <p id="communication-accessibility" className="mt-4 max-w-2xl text-sm text-slate-300">English-speaking · Hard of hearing. Written communication preferred; phone calls are possible but not recommended. Please arrange interview accommodations in advance.</p>
+ </section>;
 }
 
 function RecruiterSnapshot() {
@@ -1082,6 +983,9 @@ function Footer() {
 export default function Home() {
   const [shareMessage, setShareMessage] = useState("");
   const [recruiterMode, setRecruiterMode] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
+  const [systemDark, setSystemDark] = useState(false);
+  useEffect(() => { const media = window.matchMedia("(prefers-color-scheme: dark)"); const sync = () => setSystemDark(media.matches); sync(); media.addEventListener("change", sync); return () => media.removeEventListener("change", sync); }, []);
   const shareTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1158,17 +1062,16 @@ export default function Home() {
   };
 
   return (
-    <main className="site-shell bg-slate-950 text-white">
+    <main data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell bg-slate-950 text-white">
       <div className="site-backdrop" aria-hidden="true" />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[390px]:px-4 sm:px-6 lg:px-8">
-        <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} />
-        <div id="content" className="grid gap-6">
-          <Hero />
-          {recruiterMode ? (
-            <RecruiterView onShare={handleShare} shareMessage={shareMessage} />
-          ) : (
-            <StandardView onShare={handleShare} shareMessage={shareMessage} />
-          )}
+        <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode}>
+          <label className="connect-theme"><span className="sr-only">Appearance</span><select aria-label="Appearance" value={theme} onChange={e=>setTheme(e.target.value as typeof theme)}><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+          <AccessibilitySettings />
+        </SiteHeader>
+        <div id="content" className="grid gap-6" tabIndex={-1}>
+          {!recruiterMode && <div className="grid gap-6"><Hero /><StandardView onShare={handleShare} shareMessage={shareMessage} /></div>}
+          {recruiterMode && <><RecruiterIntro /><RecruiterView onShare={handleShare} shareMessage={shareMessage}/><details className="connect-links"><summary className="cursor-pointer font-semibold">Ask Connect AI about Wayne</summary><div className="mt-4"><ConnectChat /></div></details></>}
           <Footer />
         </div>
       </div>
