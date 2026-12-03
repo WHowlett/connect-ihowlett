@@ -30,7 +30,8 @@ export default function ConnectChat() {
     const next: Message[] = [...messages, { role: "user", text }];
     setMessages(next); setInput(""); setPending(true); setError("");
     try {
-      const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next }) });
+      const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next, language: navigator.languages?.[0] || navigator.language || "en" }) });
+      if (response.status === 429) throw new Error("Rate limit");
       if (!response.ok) throw new Error("Unavailable");
       const data = await response.json();
       if (typeof data.text !== "string") throw new Error("Invalid response");
