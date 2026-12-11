@@ -28,7 +28,7 @@ const spanish: Record<string,string> = {"Too many requests. Please try again sho
 function sourceTitle(url:string) { const path = new URL(url).pathname.replace(/\/$/,""); if(!path)return "iHowlett portfolio"; const slug=path.split("/").pop() || ""; return slug.split("-").map(w=>(({wazuh:"Wazuh",ssh:"SSH",api:"API",hss:"HSS"} as Record<string,string>)[w] || w.charAt(0).toUpperCase()+w.slice(1))).join(" "); }
 function LinkedText({text}:{text:string}) { return <>{text.split(/(https:\/\/[^\s<>]+)/g).map((part,i)=>{if(!part.startsWith("https://"))return part;const clean=part.replace(/[.,;)\]]+$/,"");try {const url=new URL(clean);if(!["www.ihowlett.com","ihowlett.com","connect.ihowlett.com","github.com","www.linkedin.com"].includes(url.hostname))return part;return <span key={i}><a href={url.href} target="_blank" rel="noopener noreferrer" className="break-all underline">{clean}</a>{part.slice(clean.length)}</span>;}catch{return part;}})}</>; }
 export default function ConnectChat() {
-  const {locale, choice: languageChoice, setChoice: changeLanguage} = useLocale();
+  const {locale, choice: languageChoice} = useLocale();
   const isPortuguese = locale === "pt-BR";
   const tr = (english: string, portuguese: string) => isPortuguese ? portuguese : locale === "es" ? (spanish[english] || english) : english;
   const [messages, setMessages] = useState<Message[]>([]);
@@ -100,7 +100,7 @@ export default function ConnectChat() {
           <div className="connect-voice-orb" aria-hidden="true" data-active={pending ? "true" : "false"}><div/><div/><div/><span/></div>
           <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">{tr("Professional AI assistant", "Assistente profissional de IA")}</p></div>
         </div>
-        <div className="flex flex-wrap items-center gap-3 text-sm"><label className="sr-only" htmlFor="connect-language">{tr("Chat language", "Idioma do chat")}</label><select id="connect-language" value={languageChoice} disabled={pending} onChange={e=>changeLanguage(e.target.value as "auto" | "en" | "pt-BR" | "es")} className="min-h-11 rounded-lg border border-white/20 bg-slate-950 px-2 text-sm text-slate-200"><option value="auto">{tr("Auto (device)", "Automático (dispositivo)")}</option><option value="en">English</option><option value="pt-BR">Português (Brasil)</option><option value="es">Español</option></select>
+        <div className="flex flex-wrap items-center gap-3 text-sm">
           <button type="button" disabled={pending} onClick={() => {setMessages([]);setError("");setInput("");setNotice("");setFeedback({});setAtBottom(true);follow.current=true;}} className="min-h-11 text-slate-300 hover:text-white disabled:opacity-50">{tr("New chat", "Nova conversa")}</button>
           <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="min-h-11 text-teal-200">{expanded ? tr("Compact", "Reduzir") : tr("Expand", "Expandir")}</button>
         </div>
