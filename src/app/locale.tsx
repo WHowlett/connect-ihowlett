@@ -36,5 +36,8 @@ export function Localized({en,pt,es}:{en:string;pt:string;es:string}) {
 export function LanguageSelector(){
   const {locale,choice,setChoice}=useLocale();
   const label=locale==="pt-BR"?"Idioma":locale==="es"?"Idioma":"Language";
-  return <label className="inline-flex items-center gap-2 text-sm"><span className="sr-only">{label}</span><select aria-label={label} value={choice} onChange={e=>setChoice(e.target.value as LocaleChoice)} className="min-h-10 max-w-full rounded-lg border border-slate-500 bg-slate-950 px-2 text-sm text-white"><option value="auto">{locale==="en"?"Auto (device)":locale==="es"?"Automático (dispositivo)":"Automático (dispositivo)"}</option><option value="en">English</option><option value="pt-BR">Português (Brasil)</option><option value="es">Español</option></select></label>;
+  return <label className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-current transition hover:bg-slate-500/15 focus-within:ring-2 focus-within:ring-cyan-400" title={label}>
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
+    <select aria-label={label} value={choice} onChange={e=>setChoice(e.target.value as LocaleChoice)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0"><option value="auto">{locale==="en"?"Auto (device)":"Automático (dispositivo)"}</option><option value="en">English</option><option value="pt-BR">Português (Brasil)</option><option value="es">Español</option></select>
+  </label>;
 }
