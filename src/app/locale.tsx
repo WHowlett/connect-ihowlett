@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useRef, type ReactNode } from "react";
 export type LocaleChoice = "auto" | "en" | "pt-BR" | "es";
 export type Locale = Exclude<LocaleChoice, "auto">;
 const key = "ihowlett_locale";
@@ -35,9 +35,28 @@ export function Localized({en,pt,es}:{en:string;pt:string;es:string}) {
 }
 export function LanguageSelector(){
   const {locale,choice,setChoice}=useLocale();
-  const label=locale==="pt-BR"?"Idioma":locale==="es"?"Idioma":"Language";
-  return <label className="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-current transition hover:bg-slate-500/15 focus-within:ring-2 focus-within:ring-cyan-400" title={label}>
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
-    <select aria-label={label} value={choice} onChange={e=>setChoice(e.target.value as LocaleChoice)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0"><option value="auto">{locale==="en"?"Auto (device)":"Automático (dispositivo)"}</option><option value="en">English</option><option value="pt-BR">Português (Brasil)</option><option value="es">Español</option></select>
-  </label>;
+  const [open,setOpen]=useState(false);
+  const root=useRef<HTMLDivElement>(null);
+  const trigger=useRef<HTMLButtonElement>(null);
+  const label=locale==="en"?"Language":"Idioma";
+  const choices: {value:LocaleChoice; text:string}[]=[
+    {value:"auto",text:locale==="en"?"Automatic (device)":"Automático (dispositivo)"},
+    {value:"en",text:"English"},{value:"pt-BR",text:"Português (Brasil)"},{value:"es",text:"Español"}
+  ];
+  useEffect(()=>{
+    if(!open)return;
+    const outside=(e:PointerEvent)=>{if(!root.current?.contains(e.target as Node))setOpen(false);};
+    const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"){setOpen(false);trigger.current?.focus();}};
+    document.addEventListener("pointerdown",outside);document.addEventListener("keydown",escape);
+    return ()=>{document.removeEventListener("pointerdown",outside);document.removeEventListener("keydown",escape);};
+  },[open]);
+  return <div className="relative shrink-0" ref={root}>
+    <button ref={trigger} type="button" className="connect-icon-control" title={label} aria-label={label} aria-expanded={open} aria-controls="connect-locale-options" onClick={()=>setOpen(v=>!v)}>
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
+    </button>
+    {open && <div id="connect-locale-options" role="group" aria-label={label} className="connect-locale-menu">
+      <p className="px-3 py-2 text-xs font-semibold opacity-75">{label}</p>
+      {choices.map(item=><button key={item.value} type="button" aria-pressed={choice===item.value} className="flex min-h-11 w-full items-center justify-between gap-3 rounded-lg px-3 text-left text-sm hover:bg-slate-500/15 focus-visible:ring-2 focus-visible:ring-teal-500" onClick={()=>{setChoice(item.value);setOpen(false);trigger.current?.focus();}}>{item.text}{choice===item.value&&<span aria-hidden="true">✓</span>}</button>)}
+    </div>}
+  </div>;
 }
