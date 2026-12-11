@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import ConnectChat from "./connect-chat";
+import { Localized, LanguageSelector, useLocale } from "./locale";
 import AccessibilitySettings from "./accessibility-settings";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
@@ -460,12 +461,12 @@ function ContactPreference({ compact = false }: { compact?: boolean }) {
             <MessageSquare className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Preferred communication</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300"><Localized en={"Preferred communication"} pt={"Comunicação preferida"} es={"Comunicación preferida"} /></p>
             <h2 id={compact ? "recruiter-contact" : "contact-preference"} className="mt-2 text-lg font-semibold text-white">
-              Email, text, or chat preferred
+              <Localized en={"Email, text, or chat preferred"} pt={"Preferência por e-mail, SMS ou chat"} es={"Preferencia por correo, SMS o chat"} />
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-300">
-              I communicate in English and require hearing loss accommodations. Email, text or written chat are preferred. Phone calls are possible but not recommended.
+              <Localized en={"I communicate in English and require hearing loss accommodations. Email, text or written chat are preferred. Phone calls are possible but not recommended."} pt={"Comunico-me em inglês e preciso de adaptações devido à deficiência auditiva. Prefiro e-mail, SMS ou chat escrito. Chamadas são possíveis, mas não recomendadas."} es={"Me comunico en inglés y necesito adaptaciones por discapacidad auditiva. Prefiero correo, SMS o chat escrito. Las llamadas son posibles, pero no recomendadas."} />
             </p>
             <div className="mt-4 grid gap-2">
               <a
@@ -476,7 +477,7 @@ function ContactPreference({ compact = false }: { compact?: boolean }) {
               >
                 <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0">
-                  <span className="block text-white">Email Wayne</span>
+                  <span className="block text-white"><Localized en={"Email Wayne"} pt={"Enviar e-mail ao Wayne"} es={"Enviar correo a Wayne"} /></span>
                   <span className="block break-all text-xs font-medium text-cyan-100/85">{emailAddress}</span>
                 </span>
               </a>
@@ -488,7 +489,7 @@ function ContactPreference({ compact = false }: { compact?: boolean }) {
               >
                 <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0">
-                  <span className="block text-white">Text Wayne</span>
+                  <span className="block text-white"><Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} /></span>
                   <span className="block break-words text-xs font-medium text-cyan-100/85">{textDisplay}</span>
                 </span>
               </a>
@@ -547,9 +548,9 @@ function ShareAndSave({
   return (
     <ScrollReveal>
       <section aria-labelledby="share-save" className="rounded-lg border border-white/10 bg-slate-900/70 p-4 shadow-lg shadow-black/15">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Share</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300"><Localized en={"Share"} pt={"Compartilhar"} es={"Compartir"} /></p>
         <h2 id="share-save" className="mt-2 text-lg font-semibold text-white">
-          QR-friendly contact actions
+          <Localized en={"QR-friendly contact actions"} pt={"Ações de contato via QR code"} es={"Acciones de contacto mediante QR"} />
         </h2>
         <div className="mt-4 grid grid-cols-1 gap-3 min-[390px]:grid-cols-2">
           <button
@@ -560,7 +561,7 @@ function ShareAndSave({
             className="tap-lift light-sweep flex min-h-12 items-center justify-center gap-2 rounded-lg bg-cyan-200 px-3 py-2 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-cyan-100"
           >
             <Share2 className="h-4 w-4" aria-hidden="true" />
-            Share
+            <Localized en={"Share"} pt={"Compartilhar"} es={"Compartir"} />
           </button>
           <a
             href="/wayne-howlett.vcf"
@@ -569,7 +570,7 @@ function ShareAndSave({
             className="tap-lift light-sweep flex min-h-12 items-center justify-center gap-2 rounded-lg border border-cyan-200/45 px-3 py-2 text-center text-sm font-bold text-cyan-100 shadow-lg shadow-black/15 transition hover:border-cyan-200 hover:bg-cyan-200/10"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            Save Contact
+            <Localized en={"Save Contact"} pt={"Salvar contato"} es={"Guardar contacto"} />
           </a>
         </div>
         <p id="share-status" role="status" aria-live="polite" aria-atomic="true" className="mt-3 min-h-5 text-sm font-medium text-cyan-100">
@@ -591,23 +592,23 @@ function Hero() {
           <div className="min-w-0">
             <p className="text-xs font-semibold uppercase tracking-widest text-teal-300">iHowlett / Connect</p>
             <h1 id="hero-title" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Wayne Howlett</h1>
-            <p className="mt-2 text-xs font-medium text-emerald-300">● Open to technical opportunities</p>
+            <p className="mt-2 text-xs font-medium text-emerald-300"><Localized en={"● Open to technical opportunities"} pt={"● Aberto a oportunidades na área de tecnologia"} es={"● Abierto a oportunidades tecnológicas"} /></p>
           </div>
         </div>
-        <p className="mt-6 text-2xl font-semibold tracking-tight text-white">Beyond the résumé.</p>
-        <p className="mt-3 text-sm leading-6 text-slate-300">IT support, cybersecurity, software development, networking and cloud infrastructure.</p>
+        <p className="mt-6 text-2xl font-semibold tracking-tight text-white"><Localized en={"Beyond the résumé."} pt={"Além do currículo."} es={"Más allá del currículum."} /></p>
+        <p className="mt-3 text-sm leading-6 text-slate-300"><Localized en={"IT support, cybersecurity, software development, networking and cloud infrastructure."} pt={"Suporte de TI, cibersegurança, desenvolvimento de software, redes e infraestrutura em nuvem."} es={"Soporte de TI, ciberseguridad, desarrollo de software, redes e infraestructura en la nube."} /></p>
 
         <div id="communication-accessibility" className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> Communication accessibility</h2>
-          <p className="mt-2 text-sm leading-6 text-slate-200">English-speaking · Hard of hearing. Written communication strongly preferred; calls are possible but not recommended. Please arrange interview accommodations in advance.</p>
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> <Localized en={"Communication accessibility"} pt={"Acessibilidade na comunicação"} es={"Accesibilidad en la comunicación"} /></h2>
+          <p className="mt-2 text-sm leading-6 text-slate-200"><Localized en={"English-speaking · Hard of hearing. Written communication strongly preferred; calls are possible but not recommended. Please arrange interview accommodations in advance."} pt={"Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência."} es={"Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación."} /></p>
           <div className="mt-4 grid gap-2">
-            <a href={`mailto:${emailAddress}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Mail className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span className="min-w-0"><span className="block font-semibold">Email Wayne</span><span className="block break-all text-xs text-slate-300">{emailAddress}</span></span></a>
-            <a href={smsHref} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Smartphone className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span><span className="block font-semibold">Text Wayne</span><span className="block text-xs text-slate-300">{textDisplay}</span></span></a>
+            <a href={`mailto:${emailAddress}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Mail className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span className="min-w-0"><span className="block font-semibold"><Localized en={"Email Wayne"} pt={"Enviar e-mail ao Wayne"} es={"Enviar correo a Wayne"} /></span><span className="block break-all text-xs text-slate-300">{emailAddress}</span></span></a>
+            <a href={smsHref} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Smartphone className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span><span className="block font-semibold"><Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} /></span><span className="block text-xs text-slate-300">{textDisplay}</span></span></a>
           </div>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2">
-          <a href={resumeUrl} className="flex min-h-12 items-center justify-center rounded-xl bg-teal-300 p-3 text-sm font-bold text-slate-950 hover:bg-teal-200">View résumé ↗</a>
-          <a href={portfolioUrl} className="flex min-h-12 items-center justify-center rounded-xl border border-white/15 p-3 text-sm font-semibold hover:border-teal-300">Portfolio ↗</a>
+          <a href={resumeUrl} className="flex min-h-12 items-center justify-center rounded-xl bg-teal-300 p-3 text-sm font-bold text-slate-950 hover:bg-teal-200"><Localized en={"View résumé ↗"} pt={"Ver currículo ↗"} es={"Ver currículum ↗"} /></a>
+          <a href={portfolioUrl} className="flex min-h-12 items-center justify-center rounded-xl border border-white/15 p-3 text-sm font-semibold hover:border-teal-300"><Localized en={"Portfolio ↗"} pt={"Portfólio ↗"} es={"Portafolio ↗"} /></a>
         </div>
       </div>
       <ConnectChat />
@@ -633,7 +634,7 @@ function ViewSwitcher({
             !recruiterMode ? "bg-cyan-200 text-slate-950 shadow-lg shadow-cyan-950/25" : "text-slate-300 hover:bg-cyan-200/10 hover:text-cyan-100"
           }`}
         >
-          Explore
+          <Localized en={"Explore"} pt={"Explorar"} es={"Explorar"} />
         </button>
         <button
           type="button"
@@ -643,7 +644,7 @@ function ViewSwitcher({
             recruiterMode ? "bg-cyan-200 text-slate-950 shadow-lg shadow-cyan-950/25" : "text-slate-300 hover:bg-cyan-200/10 hover:text-cyan-100"
           }`}
         >
-          For recruiters
+          <Localized en={"For recruiters"} pt={"Para recrutadores"} es={"Para reclutadores"} />
         </button>
       </div>
     </div>
@@ -662,7 +663,7 @@ function SiteHeader({
   return (
     <header className="connect-header flex min-w-0 flex-wrap items-center justify-between gap-3 py-4">
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cyan-200 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-950">
-        Skip to content
+        <Localized en={"Skip to content"} pt={"Pular para o conteúdo"} es={"Saltar al contenido"} />
       </a>
       <div className="flex min-w-0 items-center gap-3">
         <div className="relative h-10 w-16 shrink-0">
@@ -670,7 +671,7 @@ function SiteHeader({
         </div>
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-white">Wayne Howlett</p>
-          <p className="break-words text-xs text-slate-400">Support & Cybersecurity Professional</p>
+          <p className="break-words text-xs text-slate-400"><Localized en={"Support & Cybersecurity Professional"} pt={"Profissional de suporte e cibersegurança"} es={"Profesional de soporte y ciberseguridad"} /></p>
         </div>
       </div>
       <div className="connect-nav"><ViewSwitcher recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} /></div>
@@ -681,11 +682,11 @@ function SiteHeader({
 
 function StandardView({onShare,shareMessage}:{onShare:()=>void;shareMessage:string}) {
  return <section className="connect-links" aria-label="Explore professional links">
-   <div><h2 className="text-lg font-semibold">More ways to connect</h2><p className="text-sm text-slate-400">Explore my work or save this page for later.</p></div>
+   <div><h2 className="text-lg font-semibold"><Localized en={"More ways to connect"} pt={"Mais formas de entrar em contato"} es={"Más formas de conectar"} /></h2><p className="text-sm text-slate-400"><Localized en={"Explore my work or save this page for later."} pt={"Explore meu trabalho ou salve esta página para depois."} es={"Explora mi trabajo o guarda esta página para más tarde."} /></p></div>
    <div className="flex flex-wrap gap-2">
-    {[{title:"Portfolio",href:portfolioUrl},{title:"Projects",href:projectsUrl},...socialLinks].map(link=><a key={link.title} href={link.href} className="connect-link">{link.title}<span aria-hidden="true">↗</span></a>)}
-    <button type="button" className="connect-link" onClick={onShare}>Share link <Share2 className="h-4 w-4" aria-hidden="true"/></button>
-    <a className="connect-link" href={resumeUrl}>Résumé <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+    {[{title:"Portfolio",href:portfolioUrl},{title:"Projects",href:projectsUrl},...socialLinks].map(link=><a key={link.title} href={link.href} className="connect-link">{link.title === "Portfolio" ? <Localized en={"Portfolio"} pt={"Portfólio"} es={"Portafolio"} /> : link.title === "Projects" ? <Localized en={"Projects"} pt={"Projetos"} es={"Proyectos"} /> : link.title}<span aria-hidden="true">↗</span></a>)}
+    <button type="button" className="connect-link" onClick={onShare}><Localized en={"Share link"} pt={"Compartilhar link"} es={"Compartir enlace"} /> <Share2 className="h-4 w-4" aria-hidden="true"/></button>
+    <a className="connect-link" href={resumeUrl}><Localized en={"Résumé"} pt={"Currículo"} es={"Currículum"} /> <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
    </div>
    <p role="status" className="text-sm text-slate-400">{shareMessage}</p>
  </section>;
@@ -693,11 +694,11 @@ function StandardView({onShare,shareMessage}:{onShare:()=>void;shareMessage:stri
 
 function RecruiterIntro() {
  return <section className="surface-card rounded-2xl border border-white/10 bg-slate-900/80 p-6 sm:p-9">
- <p className="text-sm font-semibold text-teal-300">Hiring & professional opportunities</p>
+ <p className="text-sm font-semibold text-teal-300"><Localized en={"Hiring & professional opportunities"} pt={"Recrutamento e oportunidades profissionais"} es={"Contratación y oportunidades profesionales"} /></p>
  <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Wayne Howlett</h1>
- <p className="mt-3 max-w-2xl text-slate-300">Explore technical capabilities, professional experience, education and hands-on project evidence.</p>
- <div className="mt-5 flex flex-wrap gap-3"><a className="connect-link bg-teal-300 font-bold text-slate-950" href={resumeUrl}>View résumé ↗</a><a className="connect-link" href={`mailto:${emailAddress}`}>Email for hiring inquiries</a><a className="connect-link" href={smsHref}>Text Wayne</a></div>
- <p id="communication-accessibility" className="mt-4 max-w-2xl text-sm text-slate-300">English-speaking · Hard of hearing. Written communication preferred; phone calls are possible but not recommended. Please arrange interview accommodations in advance.</p>
+ <p className="mt-3 max-w-2xl text-slate-300"><Localized en={"Explore technical capabilities, professional experience, education and hands-on project evidence."} pt={"Explore competências técnicas, experiência profissional, formação e evidências de projetos práticos."} es={"Explora capacidades técnicas, experiencia profesional, formación y evidencias de proyectos prácticos."} /></p>
+ <div className="mt-5 flex flex-wrap gap-3"><a className="connect-link bg-teal-300 font-bold text-slate-950" href={resumeUrl}><Localized en={"View résumé ↗"} pt={"Ver currículo ↗"} es={"Ver currículum ↗"} /></a><a className="connect-link" href={`mailto:${emailAddress}`}><Localized en={"Email for hiring inquiries"} pt={"E-mail para recrutamento"} es={"Correo para consultas de contratación"} /></a><a className="connect-link" href={smsHref}><Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} /></a></div>
+ <p id="communication-accessibility" className="mt-4 max-w-2xl text-sm text-slate-300"><Localized en={"English-speaking · Hard of hearing. Written communication preferred; phone calls are possible but not recommended. Please arrange interview accommodations in advance."} pt={"Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência."} es={"Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación."} /></p>
  </section>;
 }
 
@@ -716,9 +717,9 @@ function RecruiterSnapshot() {
             <UserRoundCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Recruiter snapshot</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300"><Localized en={"Recruiter snapshot"} pt={"Resumo para recrutadores"} es={"Resumen para reclutadores"} /></p>
             <h2 id="recruiter-snapshot" className="mt-2 text-2xl font-semibold tracking-tight text-white">
-              Professional technology experience plus current security infrastructure work
+              <Localized en={"Professional technology experience plus current security infrastructure work"} pt={"Experiência profissional em tecnologia e trabalho atual em infraestrutura de segurança"} es={"Experiencia profesional en tecnología y trabajo actual en infraestructura de seguridad"} />
             </h2>
             <p className="mt-3 text-sm leading-6 text-slate-300">
               Wayne brings prior professional technical roles together with active hands-on security operations, networking,
@@ -816,7 +817,7 @@ function ExperienceSignal() {
               <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                 {item.technology ? (
                   <span className="rounded-md border border-cyan-200/20 bg-cyan-200/10 px-2 py-1 text-xs font-semibold text-cyan-100">
-                    Technology
+                    <Localized en={"Technology"} pt={"Tecnologia"} es={"Tecnología"} />
                   </span>
                 ) : null}
                 <span className="text-sm text-slate-400">{item.dates}</span>
@@ -838,9 +839,9 @@ function CurrentFocus() {
             <BadgeCheck className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Current focus</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300"><Localized en={"Current focus"} pt={"Foco atual"} es={"Enfoque actual"} /></p>
             <h2 id="current-focus" className="mt-2 text-lg font-semibold text-white">
-              Certification and practical technical work
+              <Localized en={"Certification and practical technical work"} pt={"Certificação e trabalho técnico prático"} es={"Certificación y trabajo técnico práctico"} />
             </h2>
           </div>
         </div>
@@ -866,9 +867,9 @@ function Education() {
             <GraduationCap className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Education</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300"><Localized en={"Education"} pt={"Formação"} es={"Formación"} /></p>
             <h2 id="education" className="mt-2 text-lg font-semibold text-white">
-              Current verified education
+              <Localized en={"Current verified education"} pt={"Formação verificada atual"} es={"Formación verificada actual"} />
             </h2>
           </div>
         </div>
@@ -889,9 +890,9 @@ function FastRecruiterPath() {
   return (
     <ScrollReveal>
       <section aria-labelledby="fast-recruiter-path" className="rounded-lg border border-cyan-200/22 bg-cyan-200/8 p-5 shadow-lg shadow-black/15">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300">Fast recruiter path</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300"><Localized en={"Fast recruiter path"} pt={"Atalhos para recrutadores"} es={"Accesos para reclutadores"} /></p>
         <h2 id="fast-recruiter-path" className="mt-2 text-lg font-semibold text-white">
-          Resume, portfolio, contact
+          <Localized en={"Resume, portfolio, contact"} pt={"Currículo, portfólio, contato"} es={"Currículum, portafolio, contacto"} />
         </h2>
         <div className="mt-4 grid gap-3">
           <a
@@ -901,7 +902,7 @@ function FastRecruiterPath() {
             data-link="recruiter-resume"
             className="tap-lift light-sweep inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-cyan-200 px-4 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-cyan-100"
           >
-            View Resume
+            <Localized en={"View Resume"} pt={"Ver currículo"} es={"Ver currículum"} />
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
@@ -911,7 +912,7 @@ function FastRecruiterPath() {
             data-link="recruiter-portfolio"
             className="tap-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-cyan-200/45 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-200/10"
           >
-            View Portfolio
+            <Localized en={"View Portfolio"} pt={"Ver portfólio"} es={"Ver portafolio"} />
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
@@ -920,7 +921,7 @@ function FastRecruiterPath() {
             className="tap-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/15 px-4 py-3 text-sm font-bold text-slate-100 transition hover:border-cyan-200/70 hover:bg-slate-900"
           >
             <Smartphone className="h-4 w-4" aria-hidden="true" />
-            Text Wayne
+            <Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} />
           </a>
         </div>
       </section>
@@ -970,7 +971,7 @@ function Footer() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="min-w-0">
             <p className="break-words font-semibold text-slate-200">Wayne Howlett</p>
-            <p className="mt-1 break-words">Support & Cybersecurity Professional | Technical Support | Networking | Security Monitoring | Cloud & Systems</p>
+            <p className="mt-1 break-words"><Localized en={"Support & Cybersecurity Professional | Technical Support | Networking | Security Monitoring | Cloud & Systems"} pt={"Profissional de suporte e cibersegurança | Suporte técnico | Redes | Monitoramento de segurança | Nuvem e sistemas"} es={"Profesional de soporte y ciberseguridad | Soporte técnico | Redes | Monitorización de seguridad | Nube y sistemas"} /></p>
           </div>
           <p className="text-xs text-slate-500">&copy; 2026 Wayne Howlett</p>
         </div>
@@ -980,6 +981,8 @@ function Footer() {
 }
 
 export default function Home() {
+  const { locale } = useLocale();
+  const appearance = locale === "en" ? "Appearance" : locale === "es" ? "Apariencia" : "Aparência";
   const [shareMessage, setShareMessage] = useState("");
   const [recruiterMode, setRecruiterMode] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
@@ -1065,12 +1068,13 @@ export default function Home() {
       <div className="site-backdrop" aria-hidden="true" />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[390px]:px-4 sm:px-6 lg:px-8">
         <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode}>
-          <label className="connect-theme"><span className="sr-only">Appearance</span><select aria-label="Appearance" value={theme} onChange={e=>setTheme(e.target.value as typeof theme)}><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+          <label className="connect-theme"><span className="sr-only">Appearance</span><select aria-label={appearance} value={theme} onChange={e=>setTheme(e.target.value as typeof theme)}><option value="light">{locale === "en" ? "Light" : "Claro"}</option><option value="dark">{locale === "en" ? "Dark" : "Escuro".replace("Escuro", locale === "es" ? "Oscuro" : "Escuro")}</option><option value="system">{locale === "en" ? "System" : "Sistema"}</option></select></label>
+          <LanguageSelector />
           <AccessibilitySettings />
         </SiteHeader>
         <div id="content" className="grid gap-6" tabIndex={-1}>
           {!recruiterMode && <div className="grid gap-6"><Hero /><StandardView onShare={handleShare} shareMessage={shareMessage} /></div>}
-          {recruiterMode && <><RecruiterIntro /><RecruiterView onShare={handleShare} shareMessage={shareMessage}/><details className="connect-links"><summary className="cursor-pointer font-semibold">Ask Connect AI about Wayne</summary><div className="mt-4"><ConnectChat /></div></details></>}
+          {recruiterMode && <><RecruiterIntro /><RecruiterView onShare={handleShare} shareMessage={shareMessage}/><details className="connect-links"><summary className="cursor-pointer font-semibold"><Localized en={"Ask Connect AI about Wayne"} pt={"Pergunte ao Connect AI sobre Wayne"} es={"Pregunta a Connect AI sobre Wayne"} /></summary><div className="mt-4"><ConnectChat /></div></details></>}
           <Footer />
         </div>
       </div>
