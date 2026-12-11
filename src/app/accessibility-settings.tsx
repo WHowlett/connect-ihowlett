@@ -28,9 +28,9 @@ export default function AccessibilitySettings() {
     try { localStorage.setItem("connect-accessibility", JSON.stringify(next)); } catch {}
   }
   return <section className="a11y-settings" aria-label="Accessibility preferences">
-    <button type="button" className="a11y-trigger" aria-expanded={open} aria-controls="a11y-options" onClick={() => setOpen(!open)}>
+    <button type="button" className="a11y-trigger" title="Accessibility" aria-label="Accessibility" aria-expanded={open} aria-controls="a11y-options" onClick={() => setOpen(!open)}>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5m0 0-4 6m4-6 4 6"/></svg>
-      Accessibility
+      <span className="sr-only">Accessibility</span>
     </button>
     <div id="a11y-options" hidden={!open} className="a11y-options">
       <h2>Make Connect work for you</h2>
