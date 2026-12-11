@@ -29,13 +29,15 @@ export default function ConnectChat() {
   const [browserLanguage, setBrowserLanguage] = useState("en");
   useEffect(() => {
     const detect = () => setBrowserLanguage(navigator.languages?.[0] || navigator.language || "en");
-    detect();
-    try {
-      const stored = localStorage.getItem("connect-language");
-      if (stored === "en" || stored === "pt-BR") setLanguageChoice(stored);
-    } catch {}
+    const frame = requestAnimationFrame(() => {
+      detect();
+      try {
+        const stored = localStorage.getItem("connect-language");
+        if (stored === "en" || stored === "pt-BR") setLanguageChoice(stored);
+      } catch {}
+    });
     window.addEventListener("languagechange", detect);
-    return () => window.removeEventListener("languagechange", detect);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("languagechange", detect); };
   }, []);
   const language = languageChoice === "auto" ? browserLanguage : languageChoice;
   const isPortuguese = /^pt(?:-|$)/i.test(language);
