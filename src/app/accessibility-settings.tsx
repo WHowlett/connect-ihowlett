@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 type Preferences = { size: "default" | "large" | "extra"; contrast: boolean; motion: boolean; focus: boolean; spacing: boolean };
 const defaults: Preferences = { size: "default", contrast: false, motion: false, focus: false, spacing: false };
 function apply(p: Preferences) {
@@ -13,6 +13,16 @@ function apply(p: Preferences) {
 export default function AccessibilitySettings() {
   const [p,setP] = useState<Preferences>(defaults);
   const [open,setOpen] = useState(false);
+  const root = useRef<HTMLElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const escape = (e: KeyboardEvent) => { if(e.key === "Escape") { setOpen(false); trigger.current?.focus(); } };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => { document.removeEventListener("pointerdown", outside); document.removeEventListener("keydown", escape); };
+  }, [open]);
   useEffect(() => {
     let next = defaults;
     try {
@@ -27,12 +37,11 @@ export default function AccessibilitySettings() {
     setP(next); apply(next);
     try { localStorage.setItem("connect-accessibility", JSON.stringify(next)); } catch {}
   }
-  return <section className="a11y-settings" aria-label="Accessibility preferences">
-    <button type="button" className="a11y-trigger" title="Accessibility" aria-label="Accessibility" aria-expanded={open} aria-controls="a11y-options" onClick={() => setOpen(!open)}>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 8l8 2 8-2M12 10v5m0 0-4 6m4-6 4 6"/></svg>
-      <span className="sr-only">Accessibility</span>
+  return <section ref={root} className="a11y-settings shrink-0" aria-label="Accessibility preferences">
+    <button ref={trigger} type="button" className="connect-icon-control" title="Accessibility" aria-label="Accessibility" aria-expanded={open} aria-controls="a11y-options" onClick={() => setOpen(v=>!v)} style={{display:"grid",placeItems:"center",width:44,height:44,flexShrink:0,padding:0,touchAction:"manipulation"}}>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false" style={{display:"block",width:24,height:24,minWidth:24,maxWidth:"none",flexShrink:0,pointerEvents:"none"}}><circle cx="12" cy="12" r="10"/><circle cx="12" cy="6" r="1.3" fill="currentColor" stroke="none"/><path d="M6.5 9.5h11M12 9.5v4M12 13.5l-3.5 4M12 13.5l3.5 4"/></svg>
     </button>
-    <div id="a11y-options" hidden={!open} className="a11y-options">
+    <div id="a11y-options" hidden={!open} className="a11y-options" style={{zIndex:60,maxHeight:"min(65dvh, 480px)",overflowY:"auto",overscrollBehavior:"contain"}}>
       <h2>Make Connect work for you</h2>
       <p>Preferences stay on this device. Your system accessibility settings are respected.</p>
       <label className="a11y-row" htmlFor="a11y-text">Text size <select id="a11y-text" value={p.size} onChange={e => update({...p,size:e.target.value as Preferences["size"]})}><option value="default">Default</option><option value="large">Large</option><option value="extra">Extra large</option></select></label>
