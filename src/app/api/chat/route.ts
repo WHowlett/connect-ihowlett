@@ -30,8 +30,8 @@ export async function POST(request: Request) {
   if (bucket.count >= 5) return fail(429,"Try again later");
   bucket.count++; buckets.set(ip,bucket);
   const language = typeof body.language === "string" && /^[a-zA-Z0-9-]{2,35}$/.test(body.language) ? body.language : "en";
-  const explicit = body.languageExplicit === true && (language === "en" || language === "pt-BR");
-  const preferredLanguage = /^pt(?:-|$)/i.test(language) ? "Brazilian Portuguese (pt-BR)" : /^en(?:-|$)/i.test(language) ? "English" : language;
+  const explicit = body.languageExplicit === true && (language === "en" || language === "pt-BR" || language === "es");
+  const preferredLanguage = /^pt(?:-|$)/i.test(language) ? "Brazilian Portuguese (pt-BR)" : /^en(?:-|$)/i.test(language) ? "English" : /^es(?:-|$)/i.test(language) ? "Spanish" : language;
   const languagePolicy = explicit
     ? "The visitor explicitly selected " + preferredLanguage + ". Write the complete response in that language, even if the question or sources are in another language, unless the visitor specifically requests a translation into another language."
     : "The visitor's device language is " + preferredLanguage + ". Default to that language, especially for greetings, ambiguous messages, and suggested questions. If the visitor clearly writes in another language, respond in that language. Translate English source material naturally rather than copying English prose.";
