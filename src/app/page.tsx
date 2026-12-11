@@ -1068,7 +1068,10 @@ export default function Home() {
       <div className="site-backdrop" aria-hidden="true" />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[390px]:px-4 sm:px-6 lg:px-8">
         <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode}>
-          <label className="connect-theme"><span className="sr-only">Appearance</span><select aria-label={appearance} value={theme} onChange={e=>setTheme(e.target.value as typeof theme)}><option value="light">{locale === "en" ? "Light" : "Claro"}</option><option value="dark">{locale === "en" ? "Dark" : "Escuro".replace("Escuro", locale === "es" ? "Oscuro" : "Escuro")}</option><option value="system">{locale === "en" ? "System" : "Sistema"}</option></select></label>
+          <label className="connect-icon-control" title={appearance}>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+            <select aria-label={appearance} value={theme} onChange={e=>setTheme(e.target.value as typeof theme)}><option value="light">{locale === "en" ? "Light" : "Claro"}</option><option value="dark">{locale === "en" ? "Dark" : locale === "es" ? "Oscuro" : "Escuro"}</option><option value="system">{locale === "en" ? "System" : "Sistema"}</option></select>
+          </label>
           <LanguageSelector />
           <AccessibilitySettings />
         </SiteHeader>
