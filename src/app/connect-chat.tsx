@@ -43,7 +43,7 @@ function LinkedText({ text }: { text: string }) {
     } catch { return part; }
   })}</>;
 }
-export default function ConnectChat() {
+export default function ConnectChat({ immersive = false }: { immersive?: boolean }) {
   const {locale, choice: languageChoice} = useLocale();
   const isPortuguese = locale === "pt-BR";
   const tr = (english: string, portuguese: string) => isPortuguese ? portuguese : locale === "es" ? (spanish[english] || english) : english;
@@ -115,7 +115,7 @@ export default function ConnectChat() {
     <section aria-labelledby="connect-ai-heading" lang={locale} className={`connect-chat-panel relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-teal-300/25 bg-[#0d1524]/95 shadow-2xl shadow-teal-950/30 ${expanded ? "connect-chat-expanded" : ""}`}>
       <header className="connect-chat-header flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          {!emptyConversation && <PlasmaStar className="connect-chat-star" active={pending} compact />}
+          {(!emptyConversation || immersive) && <PlasmaStar className="connect-chat-star" active={pending} compact />}
           <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">{tr("Professional AI assistant", "Assistente profissional de IA")}</p></div>
         </div>
         <div className="connect-chat-actions flex flex-wrap items-center gap-3 text-sm">
@@ -125,7 +125,7 @@ export default function ConnectChat() {
       </header>
       <div ref={log} role="log" aria-label={tr("Conversation", "Conversa")} aria-live="polite" onScroll={()=>{const el=log.current;if(el && (messages.length || pending)){follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<100;setAtBottom(follow.current);}}} className={`connect-chat-conversation flex flex-col gap-3 overflow-y-auto sm:gap-4 ${!messages.length && !pending ? "h-auto" : expanded ? "h-[65dvh] min-h-[280px]" : "h-[clamp(340px,55dvh,520px)] sm:h-[430px]"}`}>
         <div className={`connect-welcome ${emptyConversation ? "connect-welcome-empty" : "connect-welcome-history"}`}>
-          {emptyConversation && (
+          {emptyConversation && !immersive && (
             <div className="connect-observatory" aria-hidden="true">
               <PlasmaStar className="connect-orb-stage" />
             </div>

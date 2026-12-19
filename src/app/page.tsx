@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ProfessionalPortrait } from "./professional-portrait";
 import ConnectChat from "./connect-chat";
+import { PlasmaStar } from "./plasma-star";
 import { Localized, LanguageSelector, useLocale } from "./locale";
 import AccessibilitySettings from "./accessibility-settings";
 import { ReactNode, useEffect, useRef, useState } from "react";
@@ -486,11 +487,50 @@ function ResumeChoices() {
   );
 }
 
-function Hero() {
+function Hero({ children }: { children: ReactNode }) {
+  const voyage = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = voyage.current;
+    if (!node) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = node.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - window.innerHeight)));
+      node.style.setProperty("--voyage-progress", progress.toFixed(4));
+    };
+    const schedule = () => { if (!raf) raf = window.requestAnimationFrame(update); };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    schedule();
+    return () => { window.removeEventListener("scroll", schedule); window.removeEventListener("resize", schedule); cancelAnimationFrame(raf); };
+  }, []);
   return (
-    <>
-      <section aria-labelledby="hero-title" className="connect-stage">
-        <div className="connect-intro min-w-0">
+    <div className="connect-voyage" ref={voyage}>
+      <div className="connect-voyage-backdrop" aria-hidden="true"><div className="connect-voyage-camera" /></div>
+      <section className="connect-voyage-entry" aria-labelledby="voyage-title">
+        <div className="connect-entry-star" aria-hidden="true"><PlasmaStar className="connect-voyage-star" /></div>
+        <div className="connect-entry-identity">
+          <ProfessionalPortrait featured />
+          <div className="min-w-0">
+            <p className="connect-entry-name">Wayne Howlett</p>
+            <p className="connect-entry-role"><Localized en="IT · Cybersecurity · Software" pt="TI · Cibersegurança · Software" es="TI · Ciberseguridad · Software" /></p>
+            <a className="connect-entry-profile-link" href="#meet-wayne"><Localized en="Meet Wayne" pt="Conheça Wayne" es="Conoce a Wayne" /> →</a>
+          </div>
+        </div>
+        <div className="connect-entry-copy">
+          <h1 id="voyage-title"><Localized en="Technology connects." pt="A tecnologia conecta." es="La tecnología conecta." /> <span><Localized en="So do I." pt="Eu também." es="Yo también." /></span></h1>
+          <p><Localized en="Meet Connect AI, my professional assistant. Explore my work, experience and how I think." pt="Conheça o Connect AI, meu assistente profissional. Explore meu trabalho, experiência e como penso." es="Conoce a Connect AI, mi asistente profesional. Explora mi trabajo, experiencia y cómo pienso." /></p>
+          <a href="#connect-conversation" className="connect-entry-primary"><MessageSquare className="size-5" aria-hidden="true" /><Localized en="Meet Connect AI" pt="Conheça o Connect AI" es="Conoce a Connect AI" /> →</a>
+        </div>
+        <nav className="connect-entry-route" aria-label="Journey navigation">
+          <a href="#connect-conversation"><Localized en="AI assistant" pt="Assistente de IA" es="Asistente de IA" /></a>
+          <a href="#meet-wayne"><Localized en="Profile" pt="Perfil" es="Perfil" /></a>
+          <a href="#voyage-links"><Localized en="Links & résumés" pt="Links e currículos" es="Enlaces y currículos" /></a>
+        </nav>
+      </section>
+      <section aria-labelledby="hero-title" className="connect-stage connect-voyage-deck">
+        <div className="connect-intro min-w-0" id="meet-wayne">
           <div className="connect-identity">
             <ProfessionalPortrait />
             <div className="min-w-0">
@@ -499,9 +539,9 @@ function Hero() {
               <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium connect-availability"><span aria-hidden="true" className="connect-status-dot" /><Localized en="Open to technical opportunities" pt="Aberto a oportunidades em tecnologia" es="Abierto a oportunidades tecnológicas" /></p>
             </div>
           </div>
-          <h1 id="hero-title" className="connect-intro-title">
-            <Localized en="Technology connects." pt="A tecnologia conecta." es="La tecnología conecta." /> <span className="connect-title-accent"><Localized en="So do I." pt="Eu também." es="Yo también." /></span>
-          </h1>
+          <h2 id="hero-title" className="connect-intro-title">
+            <Localized en="Meet Wayne." pt="Conheça Wayne." es="Conoce a Wayne." />
+          </h2>
           <p className="connect-intro-copy">
             <Localized en="I enjoy understanding how things fit together and why they fail. My background spans IT, cybersecurity, networking, software, cloud infrastructure and applied AI—with people and accessibility at the center." pt="Gosto de entender como as coisas se conectam e por que falham. Minha trajetória abrange TI, cibersegurança, redes, software, infraestrutura em nuvem e IA aplicada, com foco nas pessoas e na acessibilidade." es="Me gusta entender cómo encajan las cosas y por qué fallan. Mi trayectoria abarca TI, ciberseguridad, redes, software, infraestructura en la nube e IA aplicada, con las personas y la accesibilidad en el centro." />
           </p>
@@ -518,13 +558,16 @@ function Hero() {
             <p className="mt-3 text-xs leading-relaxed connect-muted"><Localized en="English-speaking · Hard of hearing. Written communication strongly preferred; calls are possible but not recommended. Please arrange interview accommodations in advance." pt="Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência." es="Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación." /></p>
           </div>
         </div>
-        <ConnectChat />
+        <div className="min-w-0" id="connect-conversation"><ConnectChat immersive /></div>
       </section>
-      <div className="connect-feature-row">
-        <FeaturedCore />
-        <div className="connect-resume-surface" id="resumes"><ResumeChoices /></div>
-      </div>
-    </>
+      <section className="connect-voyage-links" id="voyage-links" aria-label="Professional resources">
+        <div className="connect-feature-row">
+          <FeaturedCore />
+          <div className="connect-resume-surface" id="resumes"><ResumeChoices /></div>
+        </div>
+        {children}
+      </section>
+    </div>
   );
 }
 
@@ -623,7 +666,7 @@ function RecruiterIntro() {
     <section className="connect-recruiter-intro" aria-labelledby="recruiter-title">
       <div className="min-w-0">
         <div className="connect-identity">
-          <ProfessionalPortrait />
+          <ProfessionalPortrait featured />
           <div className="min-w-0"><p className="connect-small-label"><Localized en="For recruiters" pt="Para recrutadores" es="Para reclutadores" /></p><p className="font-semibold text-xl">Wayne Howlett</p><p className="text-sm connect-availability"><Localized en="Open to technical opportunities" pt="Aberto a oportunidades em tecnologia" es="Abierto a oportunidades tecnológicas" /></p></div>
         </div>
         <h1 id="recruiter-title" className="connect-recruiter-title"><Localized en="See how I fit your team." pt="Veja como posso contribuir com sua equipe." es="Descubre cómo puedo contribuir a tu equipo." /></h1>
@@ -1033,7 +1076,7 @@ export default function Home() {
           <AccessibilitySettings />
         </SiteHeader>
         <div id="content" className="grid gap-6" tabIndex={-1}>
-          {!recruiterMode && <div className="grid gap-6"><Hero /><StandardView onShare={handleShare} shareMessage={shareMessage} /></div>}
+          {!recruiterMode && <Hero><StandardView onShare={handleShare} shareMessage={shareMessage} /></Hero>}
           {recruiterMode && <><RecruiterIntro /><details className="connect-recruiter-ai"><summary className="cursor-pointer font-semibold"><span className="inline-flex items-center gap-2"><MessageSquare className="size-5 connect-accent" aria-hidden="true" /><Localized en="Ask Connect AI about a role or job description" pt="Pergunte ao Connect AI sobre uma vaga ou descrição de trabalho" es="Pregunta a Connect AI sobre un puesto o una oferta de empleo" /></span></summary><div className="mt-4"><ConnectChat /></div></details><RecruiterView onShare={handleShare} shareMessage={shareMessage}/></>}
           <Footer />
         </div>

@@ -566,3 +566,59 @@ html[data-a11y-contrast="true"] .connect-redesign[data-theme="light"] {
   .connect-redesign .connect-observatory .connect-orb-stage { width:47%; }
 }
 html[data-a11y-contrast="true"] .connect-observatory { border:2px solid var(--connect-text); }
+
+/* Full-width observatory journey, carried through the chat and contact deck. */
+.connect-redesign { overflow-x:clip; }
+.connect-voyage { --voyage-progress:0; position:relative; isolation:isolate; width:100vw; margin-inline:calc(50% - 50vw); display:flow-root; background:#041321; }
+.connect-voyage-backdrop { position:sticky; inset-block-start:0; height:100svh; margin-bottom:-100svh; overflow:hidden; z-index:-1; pointer-events:none; }
+.connect-voyage-camera { position:absolute; inset:-4%; background:#031124 url("/journey/connect-observatory.webp") center/cover no-repeat; transform:translate3d(calc(var(--voyage-progress) * -9%),0,0) scale(calc(1 + var(--voyage-progress) * .36)); transform-origin:56% 52%; will-change:transform; }
+.connect-voyage-backdrop::after { position:absolute; inset:0; content:""; background:linear-gradient(180deg,#010d1899,transparent 23%,transparent 54%,#02101cb3 85%,#02101cdd),linear-gradient(90deg,#010d18ae,transparent 40%); }
+.connect-voyage-entry { position:relative; isolation:isolate; min-height:max(640px,calc(100svh - 105px)); color:#f1fbff; overflow:hidden; }
+.connect-entry-star { position:absolute; width:clamp(240px,34vw,500px); left:50%; top:47%; transform:translate(-50%,-50%); pointer-events:none; z-index:-1; }
+.connect-voyage-star { width:100%; filter:drop-shadow(0 0 18px #3b9cec5e); }
+.connect-entry-identity { position:absolute; inset:auto auto auto 0; top:clamp(1.3rem,4vh,2.6rem); left:max(1.3rem,calc((100% - 1152px)/2)); display:flex; align-items:center; gap:1rem; max-width:calc(100% - 2.6rem); padding-right:.5rem; text-shadow:0 2px 12px #00101b; }
+.connect-entry-name { font-size:clamp(1.15rem,2.1vw,1.6rem); font-weight:700; color:#f0fbff; }
+.connect-entry-role { color:#c6e4ef; font-size:clamp(.8rem,1.2vw,.95rem); }
+.connect-entry-profile-link { display:inline-flex; min-height:44px; align-items:center; color:#b1ffed; font-weight:650; font-size:.9rem; text-decoration:underline; text-underline-offset:3px; }
+.connect-redesign .connect-portrait-featured { width:clamp(118px,12vw,158px); height:auto; aspect-ratio:4/5; border-color:#9cc6c8; border-radius:.7rem; box-shadow:0 6px 24px #00101c66; }
+.connect-portrait-silhouette { width:46%; height:auto; transform:translateY(-8%); opacity:.9; }
+.connect-portrait-placeholder .connect-portrait-caption { position:absolute; inset:auto 3px 7px; text-align:center; font-size:.55rem; font-weight:600; letter-spacing:normal; line-height:1.1; text-shadow:none; }
+.connect-portrait-featured .connect-portrait-caption { font-size:clamp(.67rem,1vw,.83rem); bottom:10px; }
+.connect-entry-copy { position:absolute; bottom:7.5rem; left:max(1.3rem,calc((100% - 1152px)/2)); width:min(46rem,calc(100% - 2.6rem)); }
+.connect-entry-copy h1 { font-size:clamp(2.7rem,5.8vw,5.5rem); letter-spacing:-.055em; line-height:1.01; font-weight:690; text-shadow:0 3px 32px #001019; }
+.connect-entry-copy h1 span { color:#b1f9ee; }
+.connect-entry-copy p { max-width:30rem; margin-top:1rem; font-size:clamp(.9rem,1.45vw,1.08rem); line-height:1.5; color:#deeef3; text-shadow:0 2px 10px #00101b; }
+.connect-entry-primary { display:inline-flex; align-items:center; gap:.65rem; min-height:48px; margin-top:1.1rem; padding:.7rem 1rem; border-radius:.6rem; background:#8eece1; color:#052c36; font-weight:700; }
+.connect-entry-primary:hover { background:#c8fff7; }
+.connect-entry-route { position:absolute; bottom:1.2rem; left:max(1.3rem,calc((100% - 1152px)/2)); right:max(1.3rem,calc((100% - 1152px)/2)); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8rem; }
+.connect-entry-route a { display:flex; align-items:center; min-height:44px; padding:.6rem 0; border-top:2px solid #84d6d180; color:#d5f8f6; font-size:.89rem; font-weight:600; }
+.connect-entry-route a:hover { border-color:#b6fff5; color:white; }
+.connect-voyage-deck,.connect-voyage-links { position:relative; width:min(100%,1240px); padding:clamp(1.4rem,4vw,3rem) clamp(1rem,3.5vw,2.75rem); margin-inline:auto; color:var(--connect-text); }
+.connect-voyage-deck { min-height:min(90svh,720px); align-items:start; padding-block:clamp(1.5rem,5vw,4.5rem); }
+.connect-voyage-deck .connect-intro { background:var(--connect-panel); border:1px solid var(--connect-line); border-radius:.85rem; padding:clamp(1rem,2.5vw,1.7rem); }
+.connect-voyage-links { padding-top:1.2rem; padding-bottom:3rem; display:grid; gap:1.25rem; }
+.connect-voyage-links .connect-professional-links { background:var(--connect-panel); border:1px solid var(--connect-line); border-radius:.85rem; padding:clamp(1rem,2.4vw,1.5rem); }
+#connect-conversation,#meet-wayne,#voyage-links { scroll-margin-top:1rem; }
+.connect-voyage :is(a,button):focus-visible { outline:3px solid #acfff1; outline-offset:3px; }
+@media(max-width:950px) {
+  .connect-voyage-deck { display:flex; flex-direction:column; }
+  .connect-voyage-deck #connect-conversation { order:-1; width:100%; }
+  .connect-voyage-deck .connect-intro { width:100%; }
+}
+@media(max-width:640px) {
+  .connect-voyage-entry { min-height:max(660px,calc(100svh - 145px)); }
+  .connect-entry-identity { top:1rem; gap:.7rem; left:1rem; }
+  .connect-redesign .connect-portrait-featured { width:100px; }
+  .connect-entry-star { top:42%; width:clamp(215px,60vw,285px); }
+  .connect-entry-copy { left:1rem; width:calc(100% - 2rem); bottom:5.4rem; }
+  .connect-entry-copy h1 { font-size:clamp(2.5rem,10vw,3.7rem); }
+  .connect-entry-copy p { font-size:.86rem; margin-top:.55rem; max-width:24rem; }
+  .connect-entry-primary { margin-top:.7rem; }
+  .connect-entry-route { left:1rem; right:1rem; bottom:.65rem; gap:.5rem; }
+  .connect-entry-route a { font-size:.72rem; overflow-wrap:anywhere; }
+  .connect-voyage-backdrop::after { background:linear-gradient(180deg,#03111eba 0%,transparent 33%,transparent 46%,#02101ccc 77%,#02101cdd); }
+}
+@media(max-width:355px) { .connect-voyage-entry { min-height:700px; } }
+@media(prefers-reduced-motion:reduce) { .connect-voyage-camera { transform:none; will-change:auto; } }
+html[data-a11y-motion=true] .connect-voyage-camera { transform:none; will-change:auto; }
+html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background:#06101caa; }
