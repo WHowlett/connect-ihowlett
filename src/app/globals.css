@@ -544,3 +544,25 @@ html[data-a11y-contrast="true"] .connect-redesign[data-theme="light"] {
   .connect-welcome-empty > .min-w-0 { text-align: center; }
   .connect-redesign .connect-chat-star { width: 62px; flex-basis: 62px; }
 }
+
+/* Immersive observatory preview. The live AI and existing controls are kept
+   separate from this purely decorative environment. */
+.connect-redesign .connect-professional-portrait { width:96px; height:96px; border-radius:1rem; border:1px solid var(--connect-line); background:#0d3d44; }
+.connect-portrait-placeholder { position:absolute; inset:0; display:grid; place-items:center; color:#ecfffa; background:radial-gradient(ellipse at 32% 12%,#76c9bf,#267875 45%,#122e3a 100%); }
+.connect-portrait-placeholder span { font-size:clamp(1.65rem,4vw,2.45rem); font-weight:650; letter-spacing:-.075em; text-shadow:0 2px 14px #002d32; }
+.connect-observatory {
+  position:relative; width:100%; aspect-ratio:2/1; isolation:isolate; overflow:hidden;
+  border-radius:.9rem; border:1px solid #3a657b;
+  background:#031124 url("/journey/connect-observatory.webp") center/cover no-repeat;
+}
+.connect-redesign .connect-welcome-empty { grid-template-columns:minmax(0,1fr); gap:.85rem; padding-top:0; }
+.connect-redesign .connect-welcome-empty > .min-w-0 { text-align:left; }
+.connect-redesign .connect-observatory .connect-orb-stage {
+  position:absolute; inset:auto; top:47%; left:50%; transform:translate(-50%,-50%);
+  width:43%; max-width:260px; margin:0; z-index:1; justify-self:auto; filter:drop-shadow(0 0 12px #39a8ff60);
+}
+@media(max-width:480px){
+  .connect-redesign .connect-professional-portrait { width:80px;height:80px; }
+  .connect-redesign .connect-observatory .connect-orb-stage { width:47%; }
+}
+html[data-a11y-contrast="true"] .connect-observatory { border:2px solid var(--connect-text); }

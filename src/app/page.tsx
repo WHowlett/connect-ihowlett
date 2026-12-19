@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ProfessionalPortrait } from "./professional-portrait";
 import ConnectChat from "./connect-chat";
 import { Localized, LanguageSelector, useLocale } from "./locale";
 import AccessibilitySettings from "./accessibility-settings";
@@ -491,9 +492,7 @@ function Hero() {
       <section aria-labelledby="hero-title" className="connect-stage">
         <div className="connect-intro min-w-0">
           <div className="connect-identity">
-            <div className="connect-portrait relative shrink-0 overflow-hidden">
-              <Image src="/profiletemp.jpeg" alt="Portrait of Wayne Howlett" fill priority sizes="72px" className="object-cover"/>
-            </div>
+            <ProfessionalPortrait />
             <div className="min-w-0">
               <p className="font-semibold text-lg">Wayne Howlett</p>
               <p className="connect-muted text-sm"><Localized en="IT · Security · Software" pt="TI · Segurança · Software" es="TI · Seguridad · Software" /></p>
@@ -624,7 +623,7 @@ function RecruiterIntro() {
     <section className="connect-recruiter-intro" aria-labelledby="recruiter-title">
       <div className="min-w-0">
         <div className="connect-identity">
-          <div className="connect-portrait relative shrink-0 overflow-hidden"><Image src="/profiletemp.jpeg" alt="Portrait of Wayne Howlett" fill sizes="72px" className="object-cover"/></div>
+          <ProfessionalPortrait />
           <div className="min-w-0"><p className="connect-small-label"><Localized en="For recruiters" pt="Para recrutadores" es="Para reclutadores" /></p><p className="font-semibold text-xl">Wayne Howlett</p><p className="text-sm connect-availability"><Localized en="Open to technical opportunities" pt="Aberto a oportunidades em tecnologia" es="Abierto a oportunidades tecnológicas" /></p></div>
         </div>
         <h1 id="recruiter-title" className="connect-recruiter-title"><Localized en="See how I fit your team." pt="Veja como posso contribuir com sua equipe." es="Descubre cómo puedo contribuir a tu equipo." /></h1>

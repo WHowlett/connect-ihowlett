@@ -125,7 +125,11 @@ export default function ConnectChat() {
       </header>
       <div ref={log} role="log" aria-label={tr("Conversation", "Conversa")} aria-live="polite" onScroll={()=>{const el=log.current;if(el && (messages.length || pending)){follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<100;setAtBottom(follow.current);}}} className={`connect-chat-conversation flex flex-col gap-3 overflow-y-auto sm:gap-4 ${!messages.length && !pending ? "h-auto" : expanded ? "h-[65dvh] min-h-[280px]" : "h-[clamp(340px,55dvh,520px)] sm:h-[430px]"}`}>
         <div className={`connect-welcome ${emptyConversation ? "connect-welcome-empty" : "connect-welcome-history"}`}>
-          {emptyConversation && <PlasmaStar className="connect-orb-stage" />}
+          {emptyConversation && (
+            <div className="connect-observatory" aria-hidden="true">
+              <PlasmaStar className="connect-orb-stage" />
+            </div>
+          )}
           <div className="min-w-0"><p className="connect-welcome-title">{tr("Hey, you found me!", "Olá, você me encontrou!")}</p>
           <p className="connect-muted text-sm leading-relaxed">{isPortuguese ? portugueseWelcome : locale === "es" ? spanishWelcome : welcome}</p></div>
         </div>
