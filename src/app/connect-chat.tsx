@@ -28,7 +28,20 @@ const spanishPrompts = [["Conoce a Wayne","Cuéntame sobre la trayectoria profes
 const spanishWelcome = "¡Estaba escondido en el código, pero me encontraste! Soy Connect AI, el asistente profesional de Wayne. ¿Quieres conocer su trabajo, contratarlo o simplemente saludar? Estoy aquí para ayudarte.";
 const spanish: Record<string,string> = {"Too many requests. Please try again shortly.":"Demasiadas solicitudes. Inténtalo de nuevo en breve.","Connect AI could not complete the response. Please retry or use the contact links.":"Connect AI no pudo completar la respuesta. Inténtalo de nuevo o usa los enlaces de contacto.","Response copied.":"Respuesta copiada.","Copy unavailable. Select the response text to copy it manually.":"No se pudo copiar. Selecciona el texto para copiarlo manualmente.","Professional AI assistant":"Asistente profesional de IA","Chat language":"Idioma del chat","Auto (device)":"Automático (dispositivo)","New chat":"Nueva conversación","Compact":"Reducir","Expand":"Ampliar","Conversation":"Conversación","Hey, you found me!":"¡Hola, me encontraste!","You: ":"Tú: ","Portfolio sources consulted":"Fuentes del portafolio consultadas","Copy response":"Copiar respuesta","Feedback marked in this session only.":"Valoración guardada solo en esta sesión.","Helpful":"Útil","Not helpful":"No fue útil","Connect AI is writing…":"Connect AI está escribiendo…","Connect AI is thinking…":"Connect AI está pensando…","Jump to latest ↓":"Ir al último mensaje ↓","Ask Connect AI a question":"Haz una pregunta a Connect AI","Ask about Wayne…":"Pregunta sobre Wayne…","Send":"Enviar","Conversation limit reached. Start a new chat to continue.":"Límite de conversación alcanzado. Inicia una nueva conversación para continuar.","AI may make mistakes. Please avoid sharing sensitive information.":"La IA puede cometer errores. Evita compartir información confidencial."};
 function sourceTitle(url:string) { const path = new URL(url).pathname.replace(/\/$/,""); if(!path)return "iHowlett portfolio"; if(path.endsWith("/projects/ihowlett-core"))return "iHowlett Core (iCore)"; if(path==="/architecture")return "Engineering mindset & architecture"; if(path==="/resume")return "Role-specific résumés"; const slug=path.split("/").pop() || ""; return slug.split("-").map(w=>(({wazuh:"Wazuh",ssh:"SSH",api:"API",hss:"HSS"} as Record<string,string>)[w] || w.charAt(0).toUpperCase()+w.slice(1))).join(" "); }
-function LinkedText({text}:{text:string}) { return <>{text.split(/(https:\/\/[^\s<>]+)/g).map((part,i)=>{if(!part.startsWith("https://"))return part;const clean=part.replace(/[.,;)\]]+$/,"");try {const url=new URL(clean);if(!["www.ihowlett.com","ihowlett.com","connect.ihowlett.com","github.com","www.linkedin.com"].includes(url.hostname))return part;return <span key={i}><a href={url.href} target="_blank" rel="noopener noreferrer" className="break-all underline">{clean}</a>{part.slice(clean.length)}</span>;}catch{return part;}})}</>; }
+function LinkedText({ text }: { text: string }) {
+  const allowedHosts = new Set(["www.ihowlett.com", "ihowlett.com", "connect.ihowlett.com", "github.com", "www.linkedin.com"]);
+  return <>{text.split(/(\[[^\]\n]+\]\(https:\/\/[^\s<>()]+\)|https:\/\/[^\s<>]+)/g).map((part, i) => {
+    const markdown = part.match(/^\[([^\]\n]+)\]\((https:\/\/[^\s<>()]+)\)$/);
+    if (!markdown && !part.startsWith("https://")) return part;
+    const clean = markdown ? markdown[2] : part.replace(/[.,;)\]]+$/, "");
+    const label = markdown ? markdown[1] : clean;
+    try {
+      const url = new URL(clean);
+      if (!allowedHosts.has(url.hostname) || url.username || url.password) return part;
+      return <span key={i}><a href={url.href} target="_blank" rel="noopener noreferrer" className="break-words underline">{label}</a>{markdown ? "" : part.slice(clean.length)}</span>;
+    } catch { return part; }
+  })}</>;
+}
 export default function ConnectChat() {
   const {locale, choice: languageChoice} = useLocale();
   const isPortuguese = locale === "pt-BR";
