@@ -114,7 +114,7 @@ export default function ConnectChat() {
     <section aria-labelledby="connect-ai-heading" lang={locale} className={`connect-chat-panel relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-teal-300/25 bg-[#0d1524]/95 shadow-2xl shadow-teal-950/30 ${expanded ? "connect-chat-expanded" : ""}`}>
       <header className="connect-chat-header flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          {!emptyConversation && <div className="connect-voice-orb" aria-hidden="true" data-active={pending ? "true" : "false"}><div/><div/><div/><span/></div>}
+          {!emptyConversation && <div className="connect-voice-orb" aria-hidden="true" data-active={pending ? "true" : "false"}><span/></div>}
           <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">{tr("Professional AI assistant", "Assistente profissional de IA")}</p></div>
         </div>
         <div className="connect-chat-actions flex flex-wrap items-center gap-3 text-sm">
@@ -124,7 +124,7 @@ export default function ConnectChat() {
       </header>
       <div ref={log} role="log" aria-label={tr("Conversation", "Conversa")} aria-live="polite" onScroll={()=>{const el=log.current;if(el && (messages.length || pending)){follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<100;setAtBottom(follow.current);}}} className={`connect-chat-conversation flex flex-col gap-3 overflow-y-auto sm:gap-4 ${!messages.length && !pending ? "h-auto" : expanded ? "h-[65dvh] min-h-[280px]" : "h-[clamp(340px,55dvh,520px)] sm:h-[430px]"}`}>
         <div className={`connect-welcome ${emptyConversation ? "connect-welcome-empty" : "connect-welcome-history"}`}>
-          {emptyConversation && <div className="connect-voice-orb connect-orb-stage" aria-hidden="true"><div/><div/><div/><span/></div>}
+          {emptyConversation && <div className="connect-voice-orb connect-orb-stage" aria-hidden="true"><span/></div>}
           <div className="min-w-0"><p className="connect-welcome-title">{tr("Hey, you found me!", "Olá, você me encontrou!")}</p>
           <p className="connect-muted text-sm leading-relaxed">{isPortuguese ? portugueseWelcome : locale === "es" ? spanishWelcome : welcome}</p></div>
         </div>

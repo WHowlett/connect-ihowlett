@@ -935,7 +935,7 @@ export default function Home() {
   const appearance = locale === "en" ? "Appearance" : locale === "es" ? "Apariencia" : "Aparência";
   const [shareMessage, setShareMessage] = useState("");
   const [recruiterMode, setRecruiterMode] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark" | "system">("dark");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
   const [systemDark, setSystemDark] = useState(false);
   useEffect(() => { const media = window.matchMedia("(prefers-color-scheme: dark)"); const sync = () => setSystemDark(media.matches); sync(); media.addEventListener("change", sync); return () => media.removeEventListener("change", sync); }, []);
   useEffect(() => {
@@ -1024,7 +1024,6 @@ export default function Home() {
 
   return (
     <main data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell connect-redesign bg-slate-950 text-white">
-      <div className="site-backdrop" aria-hidden="true" />
       <div className="connect-page-shell relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
         <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode}>
           <label className="connect-icon-control" title={appearance}>
