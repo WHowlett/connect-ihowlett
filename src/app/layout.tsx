@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://connect.ihowlett.com";
-const ogImageUrl = `${siteUrl}/share-card?v=1`;
+const ogImageUrl = `${siteUrl}/share-card?v=2`;
 const isPublicProduction = process.env.VERCEL_ENV === "production";
 const title = "Wayne Howlett | Connect AI & Professional Profile";
-const description = "Meet Wayne Howlett, explore his IT support, cybersecurity and software experience, chat with Connect AI, explore iHowlett Core, choose a résumé, and get in touch.";
+const description = "Meet Wayne Howlett, explore iHowlett Core and systems architecture, chat with Connect AI, and choose an IT Support or Cybersecurity résumé.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
         secureUrl: ogImageUrl,
         width: 1200,
         height: 630,
-        alt: "Wayne Howlett support and cybersecurity professional profile",
+        alt: "Connect with Wayne Howlett — iCore, role-specific résumés and Connect AI",
         type: "image/png",
       },
     ],
