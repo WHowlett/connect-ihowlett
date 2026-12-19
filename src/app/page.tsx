@@ -47,7 +47,7 @@ const emailAddress = "wayne@ihowlett.com";
 const textDisplay = "(983) 217-6195";
 const smsHref = "sms:+19832176195";
 const shareTitle = "Wayne Howlett | Connect AI & Professional Profile";
-const shareText = "Meet Wayne Howlett, explore his IT support, cybersecurity and software experience, chat with Connect AI, explore iHowlett Core, choose a résumé, and get in touch.";
+const shareText = "Meet Wayne Howlett: IT, cybersecurity, software, applied AI integration and accessible multilingual web experiences. Chat with Connect AI, explore iCore and choose a résumé.";
 
 type IconType = LucideIcon;
 
@@ -180,6 +180,20 @@ const capabilitySummary: Capability[] = [
 
 const recruiterCapabilities: Capability[] = [
   {
+    title: "AI Integration & Automation",
+    description:
+      "Applied generative AI integration through Connect AI: OpenAI API, context-aware prompts, streamed responses, public portfolio grounding, input validation, and reviewed AI-assisted engineering workflows.",
+    icon: Code2,
+    tags: ["OpenAI API", "LLM Integration", "Prompt Engineering", "AI Safety"],
+  },
+  {
+    title: "Accessible & Multilingual Web Design",
+    description:
+      "Implemented browser-language detection and English, Brazilian Portuguese, and Spanish language selection, plus keyboard-friendly interfaces, text sizing, contrast, focus visibility, and reduced-motion preferences.",
+    icon: Globe,
+    tags: ["Internationalization", "Accessibility", "Inclusive UX", "Responsive Design"],
+  },
+  {
     title: "IT Support & Troubleshooting",
     description:
       "Support workflows, end-user troubleshooting, remote support, hardware/software issues, Microsoft 365, and clear handoffs.",
@@ -233,6 +247,13 @@ const roleFamilies = [
 ];
 
 const proofItems: ProofItem[] = [
+  {
+    title: "Connect AI — Applied AI & inclusive design",
+    description: "This independent professional assistant uses the OpenAI API, curated public knowledge and portfolio sources, streamed replies, multilingual chat, and accessibility-first interface controls. Explore the public implementation.",
+    href: "https://github.com/WHowlett/connect-ihowlett",
+    icon: Code2,
+    linkLabel: "View Connect AI source",
+  },
   {
     title: "iHowlett Core — Security-first infrastructure",
     description: "Independent operational platform: hardened Linux, YubiKey-backed access, Tailscale, Cloudflare Zero Trust, Docker, PostgreSQL, backend API, dashboard, monitoring, audit and encrypted backups. Core complete through Phase 19; expansion in progress.",
@@ -319,6 +340,7 @@ const currentFocusItems = [
   "Security operations, SIEM monitoring, and incident response",
   "Networking/infrastructure, segmentation, and endpoint controls",
   "Cloud, API, and application security",
+  "Applied AI integration, output validation, and accessible multilingual web experiences",
 ];
 
 function ScrollReveal({ children, className = "" }: { children: ReactNode; className?: string }) {
@@ -645,8 +667,9 @@ function Hero() {
           </div>
         </div>
         <p className="mt-6 text-2xl font-semibold tracking-tight text-white"><Localized en={"Beyond the résumé."} pt={"Além do currículo."} es={"Más allá del currículum."} /></p>
-        <p className="mt-3 text-sm leading-6 text-slate-300"><Localized en={"IT support, cybersecurity, software development, networking and cloud infrastructure."} pt={"Suporte de TI, cibersegurança, desenvolvimento de software, redes e infraestrutura em nuvem."} es={"Soporte de TI, ciberseguridad, desarrollo de software, redes e infraestructura en la nube."} /></p>
+        <p className="mt-3 text-sm leading-6 text-slate-300"><Localized en={"IT support, cybersecurity, software development, applied AI integration, networking and cloud infrastructure."} pt={"Suporte de TI, cibersegurança, desenvolvimento de software, integração de IA aplicada, redes e infraestrutura em nuvem."} es={"Soporte de TI, ciberseguridad, desarrollo de software, integración de IA aplicada, redes e infraestructura en la nube."} /></p>
 
+        <p className="mt-3 text-sm leading-6 text-slate-300"><Localized en="This site demonstrates applied AI, multilingual experiences, and accessibility-first interface design." pt="Este site demonstra IA aplicada, experiências multilíngues e design de interfaces com foco em acessibilidade." es="Este sitio demuestra IA aplicada, experiencias multilingües y diseño de interfaces centrado en la accesibilidad." /></p>
         <div className="mt-5"><FeaturedCore /></div>
         <div id="communication-accessibility" className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> <Localized en={"Communication accessibility"} pt={"Acessibilidade na comunicação"} es={"Accesibilidad en la comunicación"} /></h2>
@@ -761,6 +784,7 @@ function RecruiterSnapshot() {
     "Professional technology experience in IT support, full-stack development, client support, requirements gathering, Scrum projects, and technical mentoring/support.",
     "iHowlett Core: operational hardened Linux infrastructure, private identity-aware access, containerized API, database, dashboard, monitoring and encrypted backups. Separate Wazuh detection and monitoring labs.",
     "Comfortable across support, networking, systems, security operations, cloud/API/application security, and software development contexts.",
+    "Demonstrated applied AI integration with Connect AI, multilingual interface and chat design, and accessibility-focused web controls.",
   ];
 
   return (
@@ -998,7 +1022,7 @@ function RecruiterView({
         <ScrollReveal>
           <section aria-labelledby="capability-groups">
             <SectionHeading id="capability-groups" eyebrow="Capability groups" title="Recruiter-ready summary">
-              A broader technology profile across support, security operations, networking, systems, cloud, API/application security, and development.
+              A broader technology profile across support, security operations, networking, systems, cloud, API/application security, software development, applied AI, and accessible multilingual design.
             </SectionHeading>
             <CapabilityCards items={recruiterCapabilities} />
           </section>

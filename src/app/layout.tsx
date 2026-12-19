@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://connect.ihowlett.com";
-const ogImageUrl = `${siteUrl}/share-card?v=2`;
+const ogImageUrl = `${siteUrl}/share-card?v=3`;
 const isPublicProduction = process.env.VERCEL_ENV === "production";
 const title = "Wayne Howlett | Connect AI & Professional Profile";
-const description = "Meet Wayne Howlett, explore iHowlett Core and systems architecture, chat with Connect AI, and choose an IT Support or Cybersecurity résumé.";
+const description = "Meet Wayne Howlett: IT, cybersecurity, software, applied AI integration and accessible multilingual web design. Explore iCore, chat and choose a résumé.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -36,6 +36,10 @@ export const metadata: Metadata = {
     "API security",
     "iHowlett Core",
     "systems architecture",
+    "applied AI integration",
+    "OpenAI API",
+    "web accessibility",
+    "internationalization",
   ],
   authors: [{ name: "Wayne Howlett", url: "https://www.ihowlett.com" }],
   creator: "Wayne Howlett",
@@ -57,7 +61,7 @@ export const metadata: Metadata = {
         secureUrl: ogImageUrl,
         width: 1200,
         height: 630,
-        alt: "Connect with Wayne Howlett — iCore, role-specific résumés and Connect AI",
+        alt: "Connect with Wayne Howlett — applied AI, accessible multilingual web design, iCore and résumés",
         type: "image/png",
       },
     ],

@@ -13,8 +13,8 @@ export async function GET() {
         <div style={{ color: "#087d80", fontSize: 25, letterSpacing: 3, fontWeight: 700 }}>CONNECT.IHOWLETT.COM</div>
         <div style={{ fontSize: 64, lineHeight: 1.1, fontWeight: 700 }}>Connect with Wayne</div>
         <div style={{ fontSize: 33, fontWeight: 600, color: "#176b83" }}>Meet Connect AI</div>
-        <div style={{ fontSize: 25, lineHeight: 1.4 }}>Explore iHowlett Core, systems architecture and Wayne’s technical experience.</div>
-        <div style={{ color: "#0d766e", fontSize: 23, fontWeight: 600 }}>Chat · Choose a résumé · Explore portfolio · Get in touch</div>
+        <div style={{ fontSize: 25, lineHeight: 1.4 }}>IT · Cybersecurity · Software · Applied AI</div>
+        <div style={{ color: "#0d766e", fontSize: 23, fontWeight: 600 }}>Accessible, multilingual web experiences</div>
       </div>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", background: "#fff", borderRadius: 28, width: 420, height: 330 }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
