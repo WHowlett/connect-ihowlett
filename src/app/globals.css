@@ -451,3 +451,159 @@ html[data-a11y-motion="true"] .connect-voice-orb *,html[data-a11y-motion="true"]
 [data-theme="light"] .a11y-settings > .a11y-trigger { background:transparent; }
 @media(max-width:760px){.connect-settings{width:auto;justify-content:flex-end;margin-left:auto;} .connect-header > div.flex.min-w-0{flex:1 1 150px;} .connect-header{gap:.5rem;} }
 @media(max-width:360px){.connect-settings{width:100%;} }
+
+
+/* Connect: a focused professional introduction and conversational workspace. */
+.connect-redesign {
+  --connect-bg: #07111d;
+  --connect-text: #edf4f5;
+  --connect-muted: #abbcc9;
+  --connect-panel: #101e2d;
+  --connect-soft: #142636;
+  --connect-line: #304354;
+  --connect-accent: #72e5d2;
+  --connect-fill: #83e9d8;
+  --connect-ink: #09232b;
+  color: var(--connect-text);
+  background: var(--connect-bg);
+}
+.connect-redesign[data-theme="light"] {
+  --connect-bg: #f1f6f7;
+  --connect-text: #102a37;
+  --connect-muted: #465e6c;
+  --connect-panel: #fff;
+  --connect-soft: #eef5f6;
+  --connect-line: #bfcfd4;
+  --connect-accent: #086c66;
+  --connect-fill: #08756e;
+  --connect-ink: #fff;
+  color: var(--connect-text);
+  background: var(--connect-bg);
+}
+.connect-redesign .site-backdrop {
+  background: radial-gradient(ellipse at 76% 4%, #12364a 0%, transparent 49%), var(--connect-bg);
+}
+.connect-redesign[data-theme="light"] .site-backdrop {
+  background: radial-gradient(ellipse at 77% 4%, #d6eaeb 0%, transparent 48%), var(--connect-bg);
+}
+.connect-redesign .site-backdrop::before {
+  inset: 0;
+  opacity: .06;
+  background-image: linear-gradient(to right, var(--connect-muted) 1px, transparent 1px), linear-gradient(to bottom, var(--connect-muted) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(to bottom, black, transparent 75%);
+  animation: none;
+}
+.connect-redesign .site-backdrop::after { display: none; }
+.connect-redesign .connect-page-shell { max-width: 1280px; }
+.connect-redesign .connect-header { border-bottom-color: var(--connect-line); }
+.connect-redesign .connect-nav > div { background: var(--connect-panel); border-color: var(--connect-line); }
+.connect-redesign .connect-nav button[aria-pressed="true"] { color: var(--connect-ink); background: var(--connect-fill); box-shadow: none; }
+.connect-redesign .connect-nav button[aria-pressed="false"] { color: var(--connect-muted); }
+.connect-redesign .connect-nav button[aria-pressed="false"]:hover { color: var(--connect-text); background: var(--connect-soft); }
+.connect-redesign .connect-muted { color: var(--connect-muted); }
+.connect-redesign .connect-accent, .connect-redesign .connect-availability { color: var(--connect-accent); }
+.connect-redesign :is(a,button,summary,select):focus-visible { outline: 3px solid var(--connect-accent); outline-offset: 3px; }
+.connect-stage { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding-top: 1rem; }
+.connect-intro { padding-block: .5rem; }
+.connect-identity { display: flex; align-items: center; gap: 1rem; }
+.connect-portrait { width: 72px; height: 72px; border: 1px solid var(--connect-line); border-radius: 18px; }
+.connect-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--connect-accent); flex-shrink: 0; }
+.connect-intro-title { font-size: clamp(2.65rem, 4.3vw, 4.35rem); font-weight: 700; line-height: 1.055; letter-spacing: -.048em; margin-top: 1.4rem; overflow-wrap: break-word; }
+.connect-title-accent { display: block; color: var(--connect-accent); }
+.connect-intro-copy { font-size: 1.03rem; color: var(--connect-muted); line-height: 1.75; margin-top: 1rem; max-width: 40rem; }
+.connect-intro-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.3rem; }
+.connect-button { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 48px; border: 1px solid transparent; padding: .7rem 1rem; font-size: .875rem; font-weight: 600; border-radius: .65rem; transition: background-color .2s, border-color .2s; text-align: center; }
+.connect-button-primary { background: var(--connect-fill); color: var(--connect-ink); }
+.connect-button-primary:hover { filter: brightness(.93); }
+.connect-button-secondary { background: var(--connect-panel); color: var(--connect-text); border-color: var(--connect-line); }
+.connect-button-secondary:hover { border-color: var(--connect-accent); }
+.connect-communication { border-top: 1px solid var(--connect-line); margin-top: 1.45rem; padding-top: 1.15rem; }
+.connect-contact-action { display: flex; align-items: center; min-height: 48px; min-width: 0; gap: .75rem; padding: .6rem .8rem; border: 1px solid var(--connect-line); border-radius: .6rem; background: var(--connect-panel); font-size: .875rem; transition: border-color .2s; }
+.connect-contact-action:hover { border-color: var(--connect-accent); }
+.connect-contact-action > svg:last-child { color: var(--connect-muted); }
+.connect-feature-row { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.18fr); gap: 1rem; align-items: stretch; }
+.connect-feature-project, .connect-resume-surface { background: var(--connect-panel); border: 1px solid var(--connect-line); border-radius: .9rem; padding: clamp(1rem, 2vw, 1.5rem); }
+.connect-feature-project { display: flex; gap: .9rem; align-items: flex-start; transition: border-color .2s; }
+.connect-feature-project:hover { border-color: var(--connect-accent); }
+.connect-feature-icon { width: 43px; height: 43px; flex: 0 0 43px; display: grid; place-items: center; border-radius: .65rem; background: var(--connect-soft); color: var(--connect-accent); border: 1px solid var(--connect-line); }
+.connect-small-label { font-size: .73rem; font-weight: 600; color: var(--connect-muted); }
+.connect-inline-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--connect-accent); }
+.connect-inline-link:hover { text-decoration: underline; }
+.connect-resume-link { display: flex; align-items: center; gap: .65rem; background: var(--connect-soft); padding: .85rem .75rem; border-radius: .65rem; border: 1px solid var(--connect-line); min-height: 70px; font-size: .85rem; transition: border-color .2s; overflow-wrap: anywhere; }
+.connect-resume-link:hover { border-color: var(--connect-accent); }
+.connect-professional-links { display: grid; gap: .9rem; border-top: 1px solid var(--connect-line); padding-block: 1.5rem .5rem; }
+.connect-redesign .connect-nav-link { background: var(--connect-panel); border-color: var(--connect-line); min-height: 44px; border-radius: .6rem; }
+.connect-redesign .connect-nav-link:hover { border-color: var(--connect-accent); }
+
+.connect-redesign .connect-chat-panel { background: var(--connect-panel); border-color: var(--connect-line); border-radius: 1.1rem; box-shadow: 0 20px 48px -24px #0007; backdrop-filter: none; }
+.connect-redesign .connect-chat-panel:hover { border-color: var(--connect-line); box-shadow: 0 20px 48px -24px #0007; }
+.connect-chat-header { padding: .9rem 1.3rem; border-bottom: 1px solid var(--connect-line); }
+.connect-chat-header h2 { font-size: 1.15rem; font-weight: 650; }
+.connect-redesign .connect-chat-header p { color: var(--connect-muted); }
+.connect-chat-actions button { font-size: .82rem; color: var(--connect-accent); }
+.connect-chat-actions button:first-child { color: var(--connect-muted); }
+.connect-chat-conversation { padding: clamp(.9rem, 2.5vw, 1.5rem); }
+.connect-welcome { animation: none; }
+.connect-welcome-empty { display: grid; grid-template-columns: auto minmax(0,1fr); align-items: center; gap: 1.15rem; padding: .9rem 0 1.25rem; }
+.connect-welcome-title { font-size: clamp(1.3rem, 2vw, 1.6rem); font-weight: 700; letter-spacing: -.025em; margin-bottom: .45rem; color: var(--connect-text); }
+.connect-welcome-history { border: 1px solid var(--connect-line); background: var(--connect-soft); padding: .85rem; border-radius: .75rem; max-width: 95%; }
+.connect-welcome-history .connect-welcome-title { font-size: 1rem; }
+.connect-redesign .connect-orb-stage { width: clamp(102px, 11vw, 142px); height: auto; aspect-ratio: 1; flex: none; perspective: 600px; background: radial-gradient(circle, #1e718433, transparent 73%) !important; }
+.connect-redesign .connect-orb-stage::before { filter: blur(10px); }
+.connect-redesign .connect-orb-stage div { box-shadow: 0 0 7px #36e6df77; }
+.connect-redesign .connect-orb-stage div::after { width: 5px; height: 5px; box-shadow: 0 0 8px 2px #3bdce6; }
+.connect-redesign .connect-orb-stage span { box-shadow: inset -6px -10px 24px #10264caa, inset 2px 3px 10px #d4ffff55, 0 0 22px #22d3ee88, 0 0 36px #2563eb33; }
+.connect-redesign .connect-quick-action { display: flex; align-items: center; justify-content: space-between; gap: .65rem; background: var(--connect-soft); color: var(--connect-text); border-color: var(--connect-line); border-radius: .65rem; line-height: 1.35; }
+.connect-redesign .connect-quick-action:hover { background: var(--connect-panel); border-color: var(--connect-accent); transform: none; }
+.connect-prompt-arrow { color: var(--connect-accent); flex-shrink: 0; }
+.connect-composer { padding: 1rem 1.2rem 1.15rem; border-top: 1px solid var(--connect-line); }
+.connect-composer-input { background: var(--connect-bg); border-color: var(--connect-line); }
+.connect-composer-input:focus-within { border-color: var(--connect-accent); box-shadow: 0 0 0 2px var(--connect-accent); }
+.connect-redesign .connect-composer-input input { color: var(--connect-text); }
+.connect-redesign .connect-composer-input input::placeholder { color: var(--connect-muted); }
+.connect-redesign .connect-composer-input button { background: var(--connect-fill); color: var(--connect-ink); }
+.connect-redesign .connect-composer-input button:disabled { opacity: .55; }
+.connect-redesign .connect-composer p { color: var(--connect-muted); }
+.connect-redesign .connect-chat-expanded { grid-column: 1 / -1; }
+.connect-recruiter-intro { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; padding-top: .8rem; }
+.connect-recruiter-title { font-weight: 700; font-size: clamp(2.1rem, 3.6vw, 3.45rem); letter-spacing: -.045em; line-height: 1.1; margin-top: 1.4rem; overflow-wrap: break-word; }
+.connect-recruiter-communication { border-top: 1px solid var(--connect-line); padding-top: 1rem; }
+.connect-recruiter-ai { background: var(--connect-panel); border: 1px solid var(--connect-line); border-radius: .9rem; padding: .9rem 1.15rem; }
+.connect-recruiter-ai summary { min-height: 44px; padding: .6rem .1rem; }
+.connect-recruiter-ai summary span { vertical-align: middle; }
+.connect-redesign .surface-card { background: var(--connect-panel); border-color: var(--connect-line); backdrop-filter: none; box-shadow: none; }
+.connect-redesign .surface-card::before { display: none; }
+.connect-redesign .surface-card:hover { border-color: var(--connect-accent); }
+.connect-redesign .scroll-reveal { opacity: 1; transform: none; transition: none; will-change: auto; }
+.connect-redesign footer { border-top-color: var(--connect-line); }
+@media (max-width: 950px) {
+  .connect-stage, .connect-feature-row, .connect-recruiter-intro { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .connect-intro-title { max-width: 40rem; }
+  .connect-intro { padding-top: .25rem; }
+  .connect-intro-actions { margin-top: 1.1rem; }
+  .connect-welcome-empty { gap: 1.25rem; grid-template-columns: auto minmax(0,1fr); }
+}
+@media (max-width: 480px) {
+  .connect-redesign .connect-page-shell { gap: 1rem; }
+  .connect-stage { padding-top: .25rem; }
+  .connect-intro-title { font-size: clamp(2.35rem, 9.5vw, 3.15rem); margin-top: 1.1rem; }
+  .connect-intro-copy { font-size: .95rem; line-height: 1.65; }
+  .connect-intro-actions { display: grid; grid-template-columns: minmax(0,1fr); }
+  .connect-welcome-empty { grid-template-columns: 78px minmax(0,1fr); gap: .85rem; padding: .35rem 0 .7rem; }
+  .connect-redesign .connect-orb-stage { width: 78px; }
+  .connect-chat-header { padding: .8rem .9rem; }
+  .connect-chat-header h2 { font-size: 1.02rem; }
+  .connect-chat-actions { gap: .6rem; }
+  .connect-composer { padding: .9rem; }
+  .connect-feature-project { gap: .7rem; }
+  .connect-portrait { width: 64px; height: 64px; }
+}
+@media (max-width: 355px) { .connect-welcome-empty { grid-template-columns: minmax(0,1fr); } .connect-redesign .connect-orb-stage { justify-self: center; } }
+html[data-a11y-size="extra"] .connect-stage, html[data-a11y-size="extra"] .connect-feature-row, html[data-a11y-size="extra"] .connect-recruiter-intro { grid-template-columns: minmax(0,1fr); }
+html[data-a11y-contrast="true"] .connect-redesign[data-theme="dark"] {
+  --connect-bg: #000; --connect-text: #fff; --connect-muted: #fff; --connect-panel: #101010; --connect-soft: #151515; --connect-line: #fff; --connect-accent: #9dffef; --connect-fill: #a1ffea; --connect-ink: #000;
+}
+html[data-a11y-contrast="true"] .connect-redesign[data-theme="light"] {
+  --connect-bg: #fff; --connect-text: #000; --connect-muted: #000; --connect-panel: #fff; --connect-soft: #eee; --connect-line: #000; --connect-accent: #00544a; --connect-fill: #00544a; --connect-ink: #fff;
+}

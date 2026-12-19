@@ -15,8 +15,6 @@ import {
   Cloud,
   Code2,
   Download,
-  ExternalLink,
-  FileText,
   GitBranch,
   Globe,
   GraduationCap,
@@ -51,15 +49,6 @@ const shareText = "Meet Wayne Howlett: IT, cybersecurity, software, applied AI i
 
 type IconType = LucideIcon;
 
-type LinkItem = {
-  title: string;
-  description: string;
-  href: string;
-  icon: IconType;
-  tracking: string;
-  primary?: boolean;
-};
-
 type SocialLink = {
   title: string;
   description: string;
@@ -90,46 +79,6 @@ type ExperienceItem = {
   technology?: boolean;
 };
 
-const identityAreas = [
-  "Technical Support",
-  "Networking",
-  "Security Monitoring",
-  "Cloud & Systems",
-];
-
-const primaryLinks: LinkItem[] = [
-  {
-    title: "Main Portfolio",
-    description:
-      "Technical projects, cybersecurity, networking, development, cloud, and architecture work.",
-    href: portfolioUrl,
-    icon: Globe,
-    primary: true,
-    tracking: "portfolio",
-  },
-  {
-    title: "View Résumés",
-    description: "Choose the current Cybersecurity & SOC or IT Support & Systems résumé.",
-    href: resumeUrl,
-    icon: FileText,
-    tracking: "resume",
-  },
-  {
-    title: "Projects",
-    description: "Hands-on security, networking, cloud, and development work.",
-    href: projectsUrl,
-    icon: BriefcaseBusiness,
-    tracking: "projects",
-  },
-  {
-    title: "Contact",
-    description: "Email, text, or chat preferred for professional contact.",
-    href: contactUrl,
-    icon: Mail,
-    tracking: "contact",
-  },
-];
-
 const socialLinks: SocialLink[] = [
   {
     title: "LinkedIn",
@@ -144,37 +93,6 @@ const socialLinks: SocialLink[] = [
     href: "https://github.com/WHowlett",
     icon: GitBranch,
     tracking: "github",
-  },
-];
-
-const capabilitySummary: Capability[] = [
-  {
-    title: "IT Support",
-    description:
-      "Technical support, end-user support, hardware/software troubleshooting, remote troubleshooting, and Microsoft 365.",
-    icon: Wrench,
-    tags: ["Troubleshooting", "End-user support", "Microsoft 365"],
-  },
-  {
-    title: "Networking & Systems",
-    description:
-      "Windows, Linux, TCP/IP, DNS, DHCP, subnetting, routing, VLANs, firewalls, ACLs, and virtualized environments.",
-    icon: Network,
-    tags: ["Windows/Linux", "TCP/IP", "Firewalls"],
-  },
-  {
-    title: "Security Operations",
-    description:
-      "Wazuh, Splunk, SIEM monitoring, incident response, log analysis, endpoint monitoring, and vulnerability assessment.",
-    icon: ShieldCheck,
-    tags: ["SIEM", "Incident response", "Log analysis"],
-  },
-  {
-    title: "Cloud & Development",
-    description:
-      "Cloud security, API/application security, Next.js, React, TypeScript, Python, Docker, and Git/GitHub.",
-    icon: Cloud,
-    tags: ["Cloud security", "APIs", "Next.js"],
   },
 ];
 
@@ -403,55 +321,6 @@ function ExternalLinkIcon() {
   return <ArrowUpRight className="h-4 w-4 shrink-0 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />;
 }
 
-function PrimaryActions() {
-  return (
-    <ScrollReveal>
-      <section aria-labelledby="primary-actions">
-        <SectionHeading id="primary-actions" eyebrow="Fast path" title="Choose the next step">
-          Resume, portfolio, projects, and written contact are kept one tap away for QR sharing and recruiter review.
-        </SectionHeading>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {primaryLinks.map((link) => {
-            const Icon = link.icon;
-
-            return (
-              <a
-                key={link.title}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-link={link.tracking}
-                className={`group light-sweep tap-lift flex min-h-0 min-w-0 items-start justify-between gap-3 rounded-lg border p-3 text-left shadow-lg shadow-black/15 transition min-[390px]:gap-4 min-[390px]:p-4 sm:min-h-32 ${
-                  link.primary
-                    ? "border-cyan-200/80 bg-cyan-200 text-slate-950 hover:bg-cyan-100"
-                    : "border-white/10 bg-slate-900/76 text-white hover:border-cyan-300/70 hover:bg-slate-900"
-                }`}
-              >
-                <span className="flex min-w-0 gap-3">
-                  <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${
-                      link.primary ? "bg-slate-950/10" : "bg-cyan-300/10"
-                    }`}
-                  >
-                    <Icon className={`h-5 w-5 ${link.primary ? "text-slate-950" : "text-cyan-200"}`} aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block break-words font-semibold">{link.title}</span>
-                    <span className={`mt-1 block text-sm leading-5 ${link.primary ? "text-slate-800" : "text-slate-300"}`}>
-                      {link.description}
-                    </span>
-                  </span>
-                </span>
-                <ExternalLinkIcon />
-              </a>
-            );
-          })}
-        </div>
-      </section>
-    </ScrollReveal>
-  );
-}
-
 function CapabilityCards({ items }: { items: Capability[] }) {
   return (
     <div className="grid gap-3 md:grid-cols-2">
@@ -535,43 +404,6 @@ function ContactPreference({ compact = false }: { compact?: boolean }) {
   );
 }
 
-function SocialLinks() {
-  return (
-    <ScrollReveal>
-      <section aria-labelledby="social-links">
-        <SectionHeading id="social-links" eyebrow="Profiles" title="LinkedIn and GitHub" />
-        <div className="profile-link-grid grid gap-3">
-          {socialLinks.map((social) => {
-            const Icon = social.icon;
-
-            return (
-              <a
-                key={social.title}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-link={social.tracking}
-                className="group tap-lift light-sweep flex min-h-20 min-w-0 items-center justify-between gap-3 rounded-lg border border-cyan-200/35 bg-slate-900/82 p-3 text-white shadow-lg shadow-black/15 transition hover:border-cyan-200 min-[390px]:min-h-24 min-[390px]:p-4"
-              >
-                <span className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-cyan-300/12 text-cyan-200">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block whitespace-nowrap font-semibold">{social.title}</span>
-                    <span className="mt-1 block text-xs leading-5 text-slate-400">{social.description}</span>
-                  </span>
-                </span>
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
-            );
-          })}
-        </div>
-      </section>
-    </ScrollReveal>
-  );
-}
-
 function ShareAndSave({
   onShare,
   shareMessage,
@@ -618,20 +450,18 @@ function ShareAndSave({
 
 function FeaturedCore() {
   return (
-    <a href={icoreUrl} data-link="icore" className="surface-card group block min-w-0 rounded-xl border border-teal-300/35 bg-slate-900/70 p-3.5 transition hover:border-teal-300 sm:p-4">
-      <div className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-teal-300/15 text-teal-300"><ShieldCheck className="size-5" aria-hidden="true" /></span>
-        <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold text-teal-300"><Localized en="Featured project" pt="Projeto em destaque" es="Proyecto destacado" /></p>
-          <h2 className="mt-1 text-lg font-semibold text-white">iHowlett Core (iCore)</h2>
-          <p className="mt-1 text-sm leading-5 text-slate-300"><Localized en="Operational security-first infrastructure, private access, API, database and dashboard." pt="Infraestrutura operacional com segurança desde a concepção, acesso privado, API, banco de dados e painel." es="Infraestructura operativa con seguridad desde el diseño, acceso privado, API, base de datos y panel." /></p>
-          <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-emerald-300">
-            <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
-            <Localized en="19/27 phases complete · Expansion in progress" pt="19/27 fases concluídas · Expansão em andamento" es="19/27 fases completadas · Expansión en curso" />
-          </div>
+    <a href={icoreUrl} data-link="icore" className="connect-feature-project group">
+      <span className="connect-feature-icon"><ShieldCheck className="size-6" aria-hidden="true" /></span>
+      <div className="min-w-0 flex-1">
+        <p className="connect-small-label"><Localized en="Featured project" pt="Projeto em destaque" es="Proyecto destacado" /></p>
+        <h2 className="mt-1 text-xl font-semibold">iHowlett Core</h2>
+        <p className="mt-2 connect-muted text-sm leading-relaxed"><Localized en="Security-first infrastructure with private access, monitoring, API, database and dashboard. An ongoing independent engineering project." pt="Infraestrutura com segurança desde a concepção, acesso privado, monitoramento, API, banco de dados e painel. Um projeto independente de engenharia em andamento." es="Infraestructura centrada en la seguridad con acceso privado, monitorización, API, base de datos y panel. Un proyecto independiente de ingeniería en curso." /></p>
+        <div className="mt-4 flex flex-wrap items-center gap-2 text-sm font-medium connect-accent">
+          <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+          <Localized en="19/27 phases complete · Expansion in progress" pt="19/27 fases concluídas · Expansão em andamento" es="19/27 fases completadas · Expansión en curso" />
         </div>
-        <ExternalLinkIcon />
       </div>
+      <ArrowUpRight className="size-5 shrink-0 connect-accent transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
     </a>
   );
 }
@@ -639,13 +469,16 @@ function FeaturedCore() {
 function ResumeChoices() {
   return (
     <section aria-label="Professional résumés" className="min-w-0">
-      <h2 className="mb-2 text-sm font-semibold text-white"><Localized en="Choose a résumé" pt="Escolha um currículo" es="Elige un currículum" /></h2>
-      <div className="grid gap-2 min-[390px]:grid-cols-2">
-        <a href={cybersecurityResumeUrl} target="_blank" rel="noopener noreferrer" data-link="resume-cybersecurity" className="flex min-h-12 min-w-0 items-center gap-2 rounded-xl bg-teal-300 px-3 py-3 text-sm font-bold text-slate-950 hover:bg-teal-200">
-          <FileText className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><Localized en="Cybersecurity & SOC" pt="Cibersegurança e SOC" es="Ciberseguridad y SOC" /><span className="block text-xs font-medium">PDF</span></span><ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-lg font-semibold"><Localized en="Choose your résumé" pt="Escolha o currículo" es="Elige el currículum" /></h2>
+        <a href={resumeUrl} className="connect-inline-link text-sm"><Localized en="Full résumé page" pt="Página de currículos" es="Página de currículums" /><ArrowUpRight className="size-3.5" aria-hidden="true" /></a>
+      </div>
+      <div className="grid gap-2 sm:grid-cols-2">
+        <a href={cybersecurityResumeUrl} target="_blank" rel="noopener noreferrer" data-link="resume-cybersecurity" className="connect-resume-link group">
+          <ShieldCheck className="size-5 shrink-0 connect-accent" aria-hidden="true" /><span className="min-w-0 flex-1"><span className="font-semibold"><Localized en="Cybersecurity & SOC" pt="Cibersegurança e SOC" es="Ciberseguridad y SOC" /></span><span className="block text-xs connect-muted"><Localized en="View PDF" pt="Ver PDF" es="Ver PDF" /></span></span><ArrowUpRight className="size-4 shrink-0 connect-accent" aria-hidden="true" />
         </a>
-        <a href={itResumeUrl} target="_blank" rel="noopener noreferrer" data-link="resume-it" className="flex min-h-12 min-w-0 items-center gap-2 rounded-xl border border-teal-300/55 bg-teal-300/8 px-3 py-3 text-sm font-semibold text-teal-100 hover:border-teal-300">
-          <FileText className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><Localized en="IT Support & Systems" pt="Suporte de TI e sistemas" es="Soporte de TI y sistemas" /><span className="block text-xs font-medium">PDF</span></span><ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+        <a href={itResumeUrl} target="_blank" rel="noopener noreferrer" data-link="resume-it" className="connect-resume-link group">
+          <Server className="size-5 shrink-0 connect-accent" aria-hidden="true" /><span className="min-w-0 flex-1"><span className="font-semibold"><Localized en="IT Support & Systems" pt="Suporte de TI e sistemas" es="Soporte de TI y sistemas" /></span><span className="block text-xs connect-muted"><Localized en="View PDF" pt="Ver PDF" es="Ver PDF" /></span></span><ArrowUpRight className="size-4 shrink-0 connect-accent" aria-hidden="true" />
         </a>
       </div>
     </section>
@@ -654,39 +487,45 @@ function ResumeChoices() {
 
 function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
-      <div className="surface-hero min-w-0 rounded-2xl border border-white/10 bg-[#0d1524]/95 p-5 shadow-2xl sm:p-7">
-        <div className="flex items-center gap-4">
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-teal-300/30">
-            <Image src="/profiletemp.jpeg" alt="Portrait of Wayne Howlett" fill priority sizes="96px" className="object-cover"/>
+    <>
+      <section aria-labelledby="hero-title" className="connect-stage">
+        <div className="connect-intro min-w-0">
+          <div className="connect-identity">
+            <div className="connect-portrait relative shrink-0 overflow-hidden">
+              <Image src="/profiletemp.jpeg" alt="Portrait of Wayne Howlett" fill priority sizes="72px" className="object-cover"/>
+            </div>
+            <div className="min-w-0">
+              <p className="font-semibold text-lg">Wayne Howlett</p>
+              <p className="connect-muted text-sm"><Localized en="IT · Security · Software" pt="TI · Segurança · Software" es="TI · Seguridad · Software" /></p>
+              <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium connect-availability"><span aria-hidden="true" className="connect-status-dot" /><Localized en="Open to technical opportunities" pt="Aberto a oportunidades em tecnologia" es="Abierto a oportunidades tecnológicas" /></p>
+            </div>
           </div>
-          <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-widest text-teal-300">iHowlett / Connect</p>
-            <h1 id="hero-title" className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">Wayne Howlett</h1>
-            <p className="mt-2 text-xs font-medium text-emerald-300"><Localized en={"● Open to technical opportunities"} pt={"● Aberto a oportunidades na área de tecnologia"} es={"● Abierto a oportunidades tecnológicas"} /></p>
+          <h1 id="hero-title" className="connect-intro-title">
+            <Localized en="Technology connects." pt="A tecnologia conecta." es="La tecnología conecta." /> <span className="connect-title-accent"><Localized en="So do I." pt="Eu também." es="Yo también." /></span>
+          </h1>
+          <p className="connect-intro-copy">
+            <Localized en="I enjoy understanding how things fit together and why they fail. My background spans IT, cybersecurity, networking, software, cloud infrastructure and applied AI—with people and accessibility at the center." pt="Gosto de entender como as coisas se conectam e por que falham. Minha trajetória abrange TI, cibersegurança, redes, software, infraestrutura em nuvem e IA aplicada, com foco nas pessoas e na acessibilidade." es="Me gusta entender cómo encajan las cosas y por qué fallan. Mi trayectoria abarca TI, ciberseguridad, redes, software, infraestructura en la nube e IA aplicada, con las personas y la accesibilidad en el centro." />
+          </p>
+          <div className="connect-intro-actions">
+            <a href={portfolioUrl} className="connect-button connect-button-primary"><Globe className="size-4 shrink-0" aria-hidden="true"/><Localized en="Explore my portfolio" pt="Explore meu portfólio" es="Explora mi portafolio" /><ArrowUpRight className="size-4 shrink-0" aria-hidden="true" /></a>
+            <a href={`${portfolioUrl}/hiring`} className="connect-button connect-button-secondary"><BriefcaseBusiness className="size-4 shrink-0" aria-hidden="true" /><Localized en="Hiring paths" pt="Áreas de contratação" es="Áreas de contratación" /></a>
+          </div>
+          <div id="communication-accessibility" className="connect-communication">
+            <h2 className="flex items-center gap-2 text-sm font-semibold"><MessageSquare className="size-4 connect-accent" aria-hidden="true" /><Localized en="Let's stay in touch" pt="Vamos manter contato" es="Sigamos en contacto" /></h2>
+            <div className="mt-3 grid gap-2">
+              <a href={`mailto:${emailAddress}`} className="connect-contact-action"><Mail className="size-5 shrink-0 connect-accent" aria-hidden="true"/><span className="min-w-0"><span className="block text-xs connect-muted"><Localized en="Email Wayne" pt="Enviar e-mail ao Wayne" es="Enviar correo a Wayne" /></span><span className="block font-medium break-all">{emailAddress}</span></span><ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true" /></a>
+              <a href={smsHref} className="connect-contact-action"><Smartphone className="size-5 shrink-0 connect-accent" aria-hidden="true"/><span className="min-w-0"><span className="block text-xs connect-muted"><Localized en="Text Wayne" pt="Enviar SMS ao Wayne" es="Enviar SMS a Wayne" /></span><span className="block font-medium">{textDisplay}</span></span><ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true" /></a>
+            </div>
+            <p className="mt-3 text-xs leading-relaxed connect-muted"><Localized en="English-speaking · Hard of hearing. Written communication strongly preferred; calls are possible but not recommended. Please arrange interview accommodations in advance." pt="Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência." es="Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación." /></p>
           </div>
         </div>
-        <p className="mt-6 text-2xl font-semibold tracking-tight text-white"><Localized en={"Beyond the résumé."} pt={"Além do currículo."} es={"Más allá del currículum."} /></p>
-        <p className="mt-3 text-sm leading-6 text-slate-300"><Localized en={"IT support, cybersecurity, software development, applied AI integration, networking and cloud infrastructure."} pt={"Suporte de TI, cibersegurança, desenvolvimento de software, integração de IA aplicada, redes e infraestrutura em nuvem."} es={"Soporte de TI, ciberseguridad, desarrollo de software, integración de IA aplicada, redes e infraestructura en la nube."} /></p>
-
-        <p className="mt-3 text-sm leading-6 text-slate-300"><Localized en="This site demonstrates applied AI, multilingual experiences, and accessibility-first interface design." pt="Este site demonstra IA aplicada, experiências multilíngues e design de interfaces com foco em acessibilidade." es="Este sitio demuestra IA aplicada, experiencias multilingües y diseño de interfaces centrado en la accesibilidad." /></p>
-        <div className="mt-5"><FeaturedCore /></div>
-        <div id="communication-accessibility" className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> <Localized en={"Communication accessibility"} pt={"Acessibilidade na comunicação"} es={"Accesibilidad en la comunicación"} /></h2>
-          <p className="mt-2 text-sm leading-6 text-slate-200"><Localized en={"English-speaking · Hard of hearing. Written communication strongly preferred; calls are possible but not recommended. Please arrange interview accommodations in advance."} pt={"Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência."} es={"Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación."} /></p>
-          <div className="mt-4 grid gap-2">
-            <a href={`mailto:${emailAddress}`} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Mail className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span className="min-w-0"><span className="block font-semibold"><Localized en={"Email Wayne"} pt={"Enviar e-mail ao Wayne"} es={"Enviar correo a Wayne"} /></span><span className="block break-all text-xs text-slate-300">{emailAddress}</span></span></a>
-            <a href={smsHref} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Smartphone className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span><span className="block font-semibold"><Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} /></span><span className="block text-xs text-slate-300">{textDisplay}</span></span></a>
-          </div>
-        </div>
-        <div className="mt-4"><ResumeChoices /></div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <a href={portfolioUrl} className="connect-link justify-center"><Localized en="Portfolio" pt="Portfólio" es="Portafolio" /><ArrowUpRight className="size-4" aria-hidden="true" /></a>
-          <a href={architectureUrl} className="connect-link justify-center"><Localized en="How I think" pt="Como eu penso" es="Cómo pienso" /><ArrowUpRight className="size-4" aria-hidden="true" /></a>
-        </div>
+        <ConnectChat />
+      </section>
+      <div className="connect-feature-row">
+        <FeaturedCore />
+        <div className="connect-resume-surface" id="resumes"><ResumeChoices /></div>
       </div>
-      <ConnectChat />
-    </section>
+    </>
   );
 }
 
@@ -745,7 +584,7 @@ function SiteHeader({
         </div>
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-white">Wayne Howlett</p>
-          <p className="break-words text-xs text-slate-400"><Localized en={"Support & Cybersecurity Professional"} pt={"Profissional de suporte e cibersegurança"} es={"Profesional de soporte y ciberseguridad"} /></p>
+          <p className="break-words text-xs connect-muted"><Localized en="Personal network · Connect" pt="Rede profissional · Connect" es="Red profesional · Connect" /></p>
         </div>
       </div>
       <div className="connect-nav"><ViewSwitcher recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode} /></div>
@@ -755,28 +594,60 @@ function SiteHeader({
 }
 
 function StandardView({onShare,shareMessage}:{onShare:()=>void;shareMessage:string}) {
- return <section className="connect-links" aria-label="Explore professional links">
-   <div><h2 className="text-lg font-semibold"><Localized en={"More ways to connect"} pt={"Mais formas de entrar em contato"} es={"Más formas de conectar"} /></h2><p className="text-sm text-slate-400"><Localized en={"Explore my work or save this page for later."} pt={"Explore meu trabalho ou salve esta página para depois."} es={"Explora mi trabajo o guarda esta página para más tarde."} /></p></div>
-   <div className="flex flex-wrap gap-2">
-    {[{title:"Portfolio",href:portfolioUrl},{title:"Projects",href:projectsUrl},...socialLinks].map(link=><a key={link.title} href={link.href} className="connect-link">{link.title === "Portfolio" ? <Localized en={"Portfolio"} pt={"Portfólio"} es={"Portafolio"} /> : link.title === "Projects" ? <Localized en={"Projects"} pt={"Projetos"} es={"Proyectos"} /> : link.title}<span aria-hidden="true">↗</span></a>)}
-    <a className="connect-link" href={icoreUrl}>iCore <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
-    <a className="connect-link" href={architectureUrl}><Localized en="Architecture" pt="Arquitetura" es="Arquitectura" /><ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
-    <button type="button" className="connect-link" onClick={onShare}><Localized en={"Share link"} pt={"Compartilhar link"} es={"Compartir enlace"} /> <Share2 className="h-4 w-4" aria-hidden="true"/></button>
-    <a className="connect-link" href={resumeUrl}><Localized en={"Résumés"} pt={"Currículos"} es={"Currículums"} /> <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
-   </div>
-   <p role="status" className="text-sm text-slate-400">{shareMessage}</p>
- </section>;
+  const links = [
+    { en:"Skills", pt:"Competências", es:"Habilidades", href:`${portfolioUrl}/skills`, icon:Wrench },
+    { en:"Projects", pt:"Projetos", es:"Proyectos", href:projectsUrl, icon:BriefcaseBusiness },
+    { en:"Architecture", pt:"Arquitetura", es:"Arquitectura", href:architectureUrl, icon:Network },
+    { en:"Contact", pt:"Contato", es:"Contacto", href:contactUrl, icon:Mail },
+    ...socialLinks.map(link => ({en:link.title,pt:link.title,es:link.title,href:link.href,icon:link.icon})),
+  ];
+  return (
+    <section className="connect-professional-links" aria-labelledby="professional-links-title">
+      <div>
+        <h2 id="professional-links-title" className="text-lg font-semibold"><Localized en="Explore & connect" pt="Explore e conecte-se" es="Explora y conecta" /></h2>
+        <p className="mt-1 connect-muted text-sm"><Localized en="Go deeper into my work or connect on a professional platform." pt="Explore meu trabalho em detalhes ou conecte-se em uma plataforma profissional." es="Profundiza en mi trabajo o conecta en una plataforma profesional." /></p>
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {links.map(link => {
+          const Icon = link.icon;
+          return <a key={link.en} href={link.href} className="connect-link connect-nav-link"><Icon className="size-4 connect-accent" aria-hidden="true" /><Localized en={link.en} pt={link.pt} es={link.es} /><ArrowUpRight className="size-3.5" aria-hidden="true" /></a>;
+        })}
+        <button type="button" className="connect-link connect-nav-link" onClick={onShare}><Share2 className="size-4 connect-accent" aria-hidden="true" /><Localized en="Share link" pt="Compartilhar link" es="Compartir enlace" /></button>
+      </div>
+      {shareMessage && <p role="status" className="text-sm connect-muted">{shareMessage}</p>}
+    </section>
+  );
 }
 
 function RecruiterIntro() {
- return <section className="surface-card rounded-2xl border border-white/10 bg-slate-900/80 p-6 sm:p-9">
- <p className="text-sm font-semibold text-teal-300"><Localized en={"Hiring & professional opportunities"} pt={"Recrutamento e oportunidades profissionais"} es={"Contratación y oportunidades profesionales"} /></p>
- <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Wayne Howlett</h1>
- <p className="mt-3 max-w-2xl text-slate-300"><Localized en={"Explore technical capabilities, professional experience, education and hands-on project evidence."} pt={"Explore competências técnicas, experiência profissional, formação e evidências de projetos práticos."} es={"Explora capacidades técnicas, experiencia profesional, formación y evidencias de proyectos prácticos."} /></p>
- <div className="mt-5 max-w-xl"><ResumeChoices /></div>
- <div className="mt-4 flex flex-wrap gap-3"><a className="connect-link" href={architectureUrl}><Localized en="How I think" pt="Como eu penso" es="Cómo pienso" /><ArrowUpRight className="size-4" aria-hidden="true" /></a><a className="connect-link" href={`mailto:${emailAddress}`}><Localized en={"Email for hiring inquiries"} pt={"E-mail para recrutamento"} es={"Correo para consultas de contratación"} /></a><a className="connect-link" href={smsHref}><Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} /></a></div>
- <p id="communication-accessibility" className="mt-4 max-w-2xl text-sm text-slate-300"><Localized en={"English-speaking · Hard of hearing. Written communication preferred; phone calls are possible but not recommended. Please arrange interview accommodations in advance."} pt={"Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência."} es={"Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación."} /></p>
- </section>;
+  return (
+    <section className="connect-recruiter-intro" aria-labelledby="recruiter-title">
+      <div className="min-w-0">
+        <div className="connect-identity">
+          <div className="connect-portrait relative shrink-0 overflow-hidden"><Image src="/profiletemp.jpeg" alt="Portrait of Wayne Howlett" fill sizes="72px" className="object-cover"/></div>
+          <div className="min-w-0"><p className="connect-small-label"><Localized en="For recruiters" pt="Para recrutadores" es="Para reclutadores" /></p><p className="font-semibold text-xl">Wayne Howlett</p><p className="text-sm connect-availability"><Localized en="Open to technical opportunities" pt="Aberto a oportunidades em tecnologia" es="Abierto a oportunidades tecnológicas" /></p></div>
+        </div>
+        <h1 id="recruiter-title" className="connect-recruiter-title"><Localized en="See how I fit your team." pt="Veja como posso contribuir com sua equipe." es="Descubre cómo puedo contribuir a tu equipo." /></h1>
+        <p className="mt-3 max-w-2xl connect-muted leading-relaxed"><Localized en="Explore my technical capabilities, previous professional technology work, education and hands-on project evidence. Choose a role to see how I reason, troubleshoot, and validate decisions in that field." pt="Explore minhas competências técnicas, experiência profissional anterior em tecnologia, formação e evidências de projetos práticos. Escolha uma função para ver como raciocino, resolvo problemas e valido decisões nessa área." es="Explora mis capacidades técnicas, experiencia profesional previa en tecnología, formación y evidencias de proyectos prácticos. Elige un puesto para ver cómo razono, resuelvo problemas y valido decisiones en ese campo." /></p>
+        <div className="mt-5 flex flex-wrap gap-2">
+          <a className="connect-button connect-button-primary" href={`${portfolioUrl}/hiring`}><BriefcaseBusiness className="size-4" aria-hidden="true" /><Localized en="Explore hiring paths" pt="Explore as áreas de contratação" es="Explora las áreas de contratación" /><ArrowUpRight className="size-4" aria-hidden="true" /></a>
+          <a className="connect-button connect-button-secondary" href={`${portfolioUrl}/skills`}><Wrench className="size-4" aria-hidden="true" /><Localized en="Search skills" pt="Pesquisar competências" es="Buscar habilidades" /></a>
+          <a className="connect-button connect-button-secondary" href={architectureUrl}><Network className="size-4" aria-hidden="true" /><Localized en="How I think" pt="Como eu penso" es="Cómo pienso" /></a>
+        </div>
+      </div>
+      <div className="connect-resume-surface grid content-start gap-4">
+        <ResumeChoices />
+        <div id="communication-accessibility" className="connect-recruiter-communication">
+          <h2 className="text-sm font-semibold"><Localized en="Direct contact" pt="Contato direto" es="Contacto directo" /></h2>
+          <div className="mt-2 grid gap-2">
+            <a href={`mailto:${emailAddress}`} className="connect-contact-action"><Mail className="size-4 shrink-0 connect-accent" aria-hidden="true" /><span className="min-w-0 break-all">{emailAddress}</span><ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true"/></a>
+            <a href={smsHref} className="connect-contact-action"><Smartphone className="size-4 shrink-0 connect-accent" aria-hidden="true" /><span>{textDisplay}</span><ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true"/></a>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed connect-muted"><Localized en="English-speaking · Hard of hearing. Written communication preferred; phone calls are possible but not recommended. Please arrange interview accommodations in advance." pt="Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência." es="Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación." /></p>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function RecruiterSnapshot() {
@@ -1064,9 +935,18 @@ export default function Home() {
   const appearance = locale === "en" ? "Appearance" : locale === "es" ? "Apariencia" : "Aparência";
   const [shareMessage, setShareMessage] = useState("");
   const [recruiterMode, setRecruiterMode] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("dark");
   const [systemDark, setSystemDark] = useState(false);
   useEffect(() => { const media = window.matchMedia("(prefers-color-scheme: dark)"); const sync = () => setSystemDark(media.matches); sync(); media.addEventListener("change", sync); return () => media.removeEventListener("change", sync); }, []);
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => {
+      try {
+        const stored = window.localStorage.getItem("connect-appearance");
+        if (stored === "dark" || stored === "light" || stored === "system") setTheme(stored);
+      } catch { /* Keep the default appearance when storage is unavailable. */ }
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   const shareTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1143,20 +1023,20 @@ export default function Home() {
   };
 
   return (
-    <main data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell bg-slate-950 text-white">
+    <main data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell connect-redesign bg-slate-950 text-white">
       <div className="site-backdrop" aria-hidden="true" />
-      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] min-[390px]:px-4 sm:px-6 lg:px-8">
+      <div className="connect-page-shell relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
         <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode}>
           <label className="connect-icon-control" title={appearance}>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-            <select aria-label={appearance} value={theme} onChange={e=>setTheme(e.target.value as typeof theme)}><option value="light">{locale === "en" ? "Light" : "Claro"}</option><option value="dark">{locale === "en" ? "Dark" : locale === "es" ? "Oscuro" : "Escuro"}</option><option value="system">{locale === "en" ? "System" : "Sistema"}</option></select>
+            <select aria-label={appearance} value={theme} onChange={e=>{ const next = e.target.value as typeof theme; setTheme(next); try { window.localStorage.setItem("connect-appearance", next); } catch { /* Appearance still updates for this session. */ } }}><option value="light">{locale === "en" ? "Light" : "Claro"}</option><option value="dark">{locale === "en" ? "Dark" : locale === "es" ? "Oscuro" : "Escuro"}</option><option value="system">{locale === "en" ? "System" : "Sistema"}</option></select>
           </label>
           <LanguageSelector />
           <AccessibilitySettings />
         </SiteHeader>
         <div id="content" className="grid gap-6" tabIndex={-1}>
           {!recruiterMode && <div className="grid gap-6"><Hero /><StandardView onShare={handleShare} shareMessage={shareMessage} /></div>}
-          {recruiterMode && <><RecruiterIntro /><RecruiterView onShare={handleShare} shareMessage={shareMessage}/><details className="connect-links"><summary className="cursor-pointer font-semibold"><Localized en={"Ask Connect AI about Wayne"} pt={"Pergunte ao Connect AI sobre Wayne"} es={"Pregunta a Connect AI sobre Wayne"} /></summary><div className="mt-4"><ConnectChat /></div></details></>}
+          {recruiterMode && <><RecruiterIntro /><details className="connect-recruiter-ai"><summary className="cursor-pointer font-semibold"><span className="inline-flex items-center gap-2"><MessageSquare className="size-5 connect-accent" aria-hidden="true" /><Localized en="Ask Connect AI about a role or job description" pt="Pergunte ao Connect AI sobre uma vaga ou descrição de trabalho" es="Pregunta a Connect AI sobre un puesto o una oferta de empleo" /></span></summary><div className="mt-4"><ConnectChat /></div></details><RecruiterView onShare={handleShare} shareMessage={shareMessage}/></>}
           <Footer />
         </div>
       </div>

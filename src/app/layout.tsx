@@ -17,7 +17,7 @@ const siteUrl = "https://connect.ihowlett.com";
 const ogImageUrl = `${siteUrl}/share-card?v=3`;
 const isPublicProduction = process.env.VERCEL_ENV === "production";
 const title = "Wayne Howlett | Connect AI & Professional Profile";
-const description = "Meet Wayne Howlett: IT, cybersecurity, software, applied AI integration and accessible multilingual web design. Explore iCore, chat and choose a résumé.";
+const description = "Meet Wayne Howlett, explore his technical work and hiring paths, or chat with Connect AI. Résumés, multilingual access and written contact in one place.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: "#07111d",
 };
 
 export default function RootLayout({
