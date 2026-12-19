@@ -36,14 +36,18 @@ import {
 
 const siteUrl = "https://connect.ihowlett.com";
 const portfolioUrl = "https://www.ihowlett.com";
-const resumeUrl = "/doc/wayne-howlett-resume.pdf";
+const resumeUrl = `${portfolioUrl}/resume`;
+const cybersecurityResumeUrl = `${portfolioUrl}/docs/wayne-howlett-cybersecurity-soc.pdf`;
+const itResumeUrl = `${portfolioUrl}/docs/wayne-howlett-it-support-systems.pdf`;
+const icoreUrl = `${portfolioUrl}/projects/ihowlett-core`;
+const architectureUrl = `${portfolioUrl}/architecture`;
 const projectsUrl = "https://www.ihowlett.com/projects";
 const contactUrl = "https://www.ihowlett.com/contact";
 const emailAddress = "wayne@ihowlett.com";
 const textDisplay = "(983) 217-6195";
 const smsHref = "sms:+19832176195";
 const shareTitle = "Wayne Howlett | Connect AI & Professional Profile";
-const shareText = "Meet Wayne Howlett, explore his IT support, cybersecurity and software experience, chat with Connect AI, view his résumé, and get in touch.";
+const shareText = "Meet Wayne Howlett, explore his IT support, cybersecurity and software experience, chat with Connect AI, explore iHowlett Core, choose a résumé, and get in touch.";
 
 type IconType = LucideIcon;
 
@@ -104,8 +108,8 @@ const primaryLinks: LinkItem[] = [
     tracking: "portfolio",
   },
   {
-    title: "View Resume",
-    description: "Open the current technical support and cybersecurity PDF.",
+    title: "View Résumés",
+    description: "Choose the current Cybersecurity & SOC or IT Support & Systems résumé.",
     href: resumeUrl,
     icon: FileText,
     tracking: "resume",
@@ -230,12 +234,19 @@ const roleFamilies = [
 
 const proofItems: ProofItem[] = [
   {
-    title: "Security Monitoring & Cloud Infrastructure",
+    title: "iHowlett Core — Security-first infrastructure",
+    description: "Independent operational platform: hardened Linux, YubiKey-backed access, Tailscale, Cloudflare Zero Trust, Docker, PostgreSQL, backend API, dashboard, monitoring, audit and encrypted backups. Core complete through Phase 19; expansion in progress.",
+    href: icoreUrl,
+    icon: ShieldCheck,
+    linkLabel: "View case study and evidence",
+  },
+  {
+    title: "Wazuh detection & security monitoring labs",
     description:
-      "Cloud-connected Linux, Docker, Wazuh, NextDNS, secure networking, centralized monitoring, distributed endpoints, alert/log analysis, segmentation, and endpoint controls.",
-    href: projectsUrl,
+      "Separate hands-on security monitoring projects covering Linux, Docker, Wazuh, NextDNS, secure networking, centralized monitoring, distributed endpoints, alert/log analysis, segmentation, and endpoint controls. iCore’s dedicated Wazuh integration is planned.",
+    href: `${portfolioUrl}/projects/wazuh-ssh-brute-force-detection`,
     icon: MonitorCheck,
-    linkLabel: "View projects",
+    linkLabel: "View Wazuh lab",
   },
   {
     title: "iHowlett.com - Web, API & Cloud",
@@ -303,7 +314,8 @@ const educationItems = [
 ];
 
 const currentFocusItems = [
-  "CompTIA CySA+ - in progress / exam upcoming",
+  "CompTIA CySA+ — in progress, not earned",
+  "iHowlett Core — operational core; expansion and validation roadmap",
   "Security operations, SIEM monitoring, and incident response",
   "Networking/infrastructure, segmentation, and endpoint controls",
   "Cloud, API, and application security",
@@ -581,6 +593,43 @@ function ShareAndSave({
   );
 }
 
+
+function FeaturedCore() {
+  return (
+    <a href={icoreUrl} data-link="icore" className="surface-card group block min-w-0 rounded-xl border border-teal-300/35 bg-slate-900/70 p-3.5 transition hover:border-teal-300 sm:p-4">
+      <div className="flex items-start gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-teal-300/15 text-teal-300"><ShieldCheck className="size-5" aria-hidden="true" /></span>
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-semibold text-teal-300"><Localized en="Featured project" pt="Projeto em destaque" es="Proyecto destacado" /></p>
+          <h2 className="mt-1 text-lg font-semibold text-white">iHowlett Core (iCore)</h2>
+          <p className="mt-1 text-sm leading-5 text-slate-300"><Localized en="Operational security-first infrastructure, private access, API, database and dashboard." pt="Infraestrutura operacional com segurança desde a concepção, acesso privado, API, banco de dados e painel." es="Infraestructura operativa con seguridad desde el diseño, acceso privado, API, base de datos y panel." /></p>
+          <div className="mt-3 flex items-center gap-2 text-xs font-semibold text-emerald-300">
+            <CheckCircle2 className="size-4 shrink-0" aria-hidden="true" />
+            <Localized en="19/27 phases complete · Expansion in progress" pt="19/27 fases concluídas · Expansão em andamento" es="19/27 fases completadas · Expansión en curso" />
+          </div>
+        </div>
+        <ExternalLinkIcon />
+      </div>
+    </a>
+  );
+}
+
+function ResumeChoices() {
+  return (
+    <section aria-label="Professional résumés" className="min-w-0">
+      <h2 className="mb-2 text-sm font-semibold text-white"><Localized en="Choose a résumé" pt="Escolha um currículo" es="Elige un currículum" /></h2>
+      <div className="grid gap-2 min-[390px]:grid-cols-2">
+        <a href={cybersecurityResumeUrl} target="_blank" rel="noopener noreferrer" data-link="resume-cybersecurity" className="flex min-h-12 min-w-0 items-center gap-2 rounded-xl bg-teal-300 px-3 py-3 text-sm font-bold text-slate-950 hover:bg-teal-200">
+          <FileText className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><Localized en="Cybersecurity & SOC" pt="Cibersegurança e SOC" es="Ciberseguridad y SOC" /><span className="block text-xs font-medium">PDF</span></span><ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+        </a>
+        <a href={itResumeUrl} target="_blank" rel="noopener noreferrer" data-link="resume-it" className="flex min-h-12 min-w-0 items-center gap-2 rounded-xl border border-teal-300/55 bg-teal-300/8 px-3 py-3 text-sm font-semibold text-teal-100 hover:border-teal-300">
+          <FileText className="size-4 shrink-0" aria-hidden="true" /><span className="min-w-0 flex-1"><Localized en="IT Support & Systems" pt="Suporte de TI e sistemas" es="Soporte de TI y sistemas" /><span className="block text-xs font-medium">PDF</span></span><ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+}
+
 function Hero() {
   return (
     <section aria-labelledby="hero-title" className="grid items-start gap-5 lg:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
@@ -598,6 +647,7 @@ function Hero() {
         <p className="mt-6 text-2xl font-semibold tracking-tight text-white"><Localized en={"Beyond the résumé."} pt={"Além do currículo."} es={"Más allá del currículum."} /></p>
         <p className="mt-3 text-sm leading-6 text-slate-300"><Localized en={"IT support, cybersecurity, software development, networking and cloud infrastructure."} pt={"Suporte de TI, cibersegurança, desenvolvimento de software, redes e infraestrutura em nuvem."} es={"Soporte de TI, ciberseguridad, desarrollo de software, redes e infraestructura en la nube."} /></p>
 
+        <div className="mt-5"><FeaturedCore /></div>
         <div id="communication-accessibility" className="mt-6 rounded-xl border border-sky-300/25 bg-sky-400/8 p-4">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-sky-200"><MessageSquare className="h-5 w-5" aria-hidden="true"/> <Localized en={"Communication accessibility"} pt={"Acessibilidade na comunicação"} es={"Accesibilidad en la comunicación"} /></h2>
           <p className="mt-2 text-sm leading-6 text-slate-200"><Localized en={"English-speaking · Hard of hearing. Written communication strongly preferred; calls are possible but not recommended. Please arrange interview accommodations in advance."} pt={"Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência."} es={"Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación."} /></p>
@@ -606,9 +656,10 @@ function Hero() {
             <a href={smsHref} className="flex min-h-12 items-center gap-3 rounded-lg border border-white/15 bg-slate-950/50 p-3 text-sm hover:border-teal-300"><Smartphone className="h-5 w-5 shrink-0 text-teal-300" aria-hidden="true"/><span><span className="block font-semibold"><Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} /></span><span className="block text-xs text-slate-300">{textDisplay}</span></span></a>
           </div>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <a href={resumeUrl} className="flex min-h-12 items-center justify-center rounded-xl bg-teal-300 p-3 text-sm font-bold text-slate-950 hover:bg-teal-200"><Localized en={"View résumé ↗"} pt={"Ver currículo ↗"} es={"Ver currículum ↗"} /></a>
-          <a href={portfolioUrl} className="flex min-h-12 items-center justify-center rounded-xl border border-white/15 p-3 text-sm font-semibold hover:border-teal-300"><Localized en={"Portfolio ↗"} pt={"Portfólio ↗"} es={"Portafolio ↗"} /></a>
+        <div className="mt-4"><ResumeChoices /></div>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          <a href={portfolioUrl} className="connect-link justify-center"><Localized en="Portfolio" pt="Portfólio" es="Portafolio" /><ArrowUpRight className="size-4" aria-hidden="true" /></a>
+          <a href={architectureUrl} className="connect-link justify-center"><Localized en="How I think" pt="Como eu penso" es="Cómo pienso" /><ArrowUpRight className="size-4" aria-hidden="true" /></a>
         </div>
       </div>
       <ConnectChat />
@@ -685,8 +736,10 @@ function StandardView({onShare,shareMessage}:{onShare:()=>void;shareMessage:stri
    <div><h2 className="text-lg font-semibold"><Localized en={"More ways to connect"} pt={"Mais formas de entrar em contato"} es={"Más formas de conectar"} /></h2><p className="text-sm text-slate-400"><Localized en={"Explore my work or save this page for later."} pt={"Explore meu trabalho ou salve esta página para depois."} es={"Explora mi trabajo o guarda esta página para más tarde."} /></p></div>
    <div className="flex flex-wrap gap-2">
     {[{title:"Portfolio",href:portfolioUrl},{title:"Projects",href:projectsUrl},...socialLinks].map(link=><a key={link.title} href={link.href} className="connect-link">{link.title === "Portfolio" ? <Localized en={"Portfolio"} pt={"Portfólio"} es={"Portafolio"} /> : link.title === "Projects" ? <Localized en={"Projects"} pt={"Projetos"} es={"Proyectos"} /> : link.title}<span aria-hidden="true">↗</span></a>)}
+    <a className="connect-link" href={icoreUrl}>iCore <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+    <a className="connect-link" href={architectureUrl}><Localized en="Architecture" pt="Arquitetura" es="Arquitectura" /><ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
     <button type="button" className="connect-link" onClick={onShare}><Localized en={"Share link"} pt={"Compartilhar link"} es={"Compartir enlace"} /> <Share2 className="h-4 w-4" aria-hidden="true"/></button>
-    <a className="connect-link" href={resumeUrl}><Localized en={"Résumé"} pt={"Currículo"} es={"Currículum"} /> <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
+    <a className="connect-link" href={resumeUrl}><Localized en={"Résumés"} pt={"Currículos"} es={"Currículums"} /> <ArrowUpRight className="h-4 w-4" aria-hidden="true"/></a>
    </div>
    <p role="status" className="text-sm text-slate-400">{shareMessage}</p>
  </section>;
@@ -697,7 +750,8 @@ function RecruiterIntro() {
  <p className="text-sm font-semibold text-teal-300"><Localized en={"Hiring & professional opportunities"} pt={"Recrutamento e oportunidades profissionais"} es={"Contratación y oportunidades profesionales"} /></p>
  <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">Wayne Howlett</h1>
  <p className="mt-3 max-w-2xl text-slate-300"><Localized en={"Explore technical capabilities, professional experience, education and hands-on project evidence."} pt={"Explore competências técnicas, experiência profissional, formação e evidências de projetos práticos."} es={"Explora capacidades técnicas, experiencia profesional, formación y evidencias de proyectos prácticos."} /></p>
- <div className="mt-5 flex flex-wrap gap-3"><a className="connect-link bg-teal-300 font-bold text-slate-950" href={resumeUrl}><Localized en={"View résumé ↗"} pt={"Ver currículo ↗"} es={"Ver currículum ↗"} /></a><a className="connect-link" href={`mailto:${emailAddress}`}><Localized en={"Email for hiring inquiries"} pt={"E-mail para recrutamento"} es={"Correo para consultas de contratación"} /></a><a className="connect-link" href={smsHref}><Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} /></a></div>
+ <div className="mt-5 max-w-xl"><ResumeChoices /></div>
+ <div className="mt-4 flex flex-wrap gap-3"><a className="connect-link" href={architectureUrl}><Localized en="How I think" pt="Como eu penso" es="Cómo pienso" /><ArrowUpRight className="size-4" aria-hidden="true" /></a><a className="connect-link" href={`mailto:${emailAddress}`}><Localized en={"Email for hiring inquiries"} pt={"E-mail para recrutamento"} es={"Correo para consultas de contratación"} /></a><a className="connect-link" href={smsHref}><Localized en={"Text Wayne"} pt={"Enviar SMS ao Wayne"} es={"Enviar SMS a Wayne"} /></a></div>
  <p id="communication-accessibility" className="mt-4 max-w-2xl text-sm text-slate-300"><Localized en={"English-speaking · Hard of hearing. Written communication preferred; phone calls are possible but not recommended. Please arrange interview accommodations in advance."} pt={"Falo inglês e tenho deficiência auditiva. Prefiro comunicação por escrito; chamadas são possíveis, mas não recomendadas. Combine adaptações para entrevistas com antecedência."} es={"Hablo inglés y tengo discapacidad auditiva. Prefiero la comunicación escrita; las llamadas son posibles, pero no recomendadas. Acuerda las adaptaciones para entrevistas con antelación."} /></p>
  </section>;
 }
@@ -705,7 +759,7 @@ function RecruiterIntro() {
 function RecruiterSnapshot() {
   const signals = [
     "Professional technology experience in IT support, full-stack development, client support, requirements gathering, Scrum projects, and technical mentoring/support.",
-    "Current hands-on security environment using Linux servers, Docker, Wazuh, NextDNS, secure networking, centralized monitoring, and distributed endpoints.",
+    "iHowlett Core: operational hardened Linux infrastructure, private identity-aware access, containerized API, database, dashboard, monitoring and encrypted backups. Separate Wazuh detection and monitoring labs.",
     "Comfortable across support, networking, systems, security operations, cloud/API/application security, and software development contexts.",
   ];
 
@@ -765,7 +819,7 @@ function ProofSection() {
     <ScrollReveal>
       <section aria-labelledby="selected-proof">
         <SectionHeading id="selected-proof" eyebrow="Selected proof" title="Evidence across support, systems, security, cloud, and development">
-          Recruiter View points to current work without pretending one Wazuh project is the whole story.
+          Review a working independent infrastructure platform, hands-on security labs, software projects and prior professional technology experience.
         </SectionHeading>
         <div className="grid gap-3 md:grid-cols-2">
           {proofItems.map((item) => {
@@ -902,7 +956,7 @@ function FastRecruiterPath() {
             data-link="recruiter-resume"
             className="tap-lift light-sweep inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-cyan-200 px-4 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-950/30 transition hover:bg-cyan-100"
           >
-            <Localized en={"View Resume"} pt={"Ver currículo"} es={"Ver currículum"} />
+            <Localized en={"View Résumés"} pt={"Ver currículos"} es={"Ver currículums"} />
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
@@ -939,6 +993,7 @@ function RecruiterView({
   return (
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1.18fr)_minmax(0,0.82fr)]">
       <div className="grid gap-6">
+        <FeaturedCore />
         <RecruiterSnapshot />
         <ScrollReveal>
           <section aria-labelledby="capability-groups">

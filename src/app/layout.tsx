@@ -17,7 +17,7 @@ const siteUrl = "https://connect.ihowlett.com";
 const ogImageUrl = `${siteUrl}/share-card?v=1`;
 const isPublicProduction = process.env.VERCEL_ENV === "production";
 const title = "Wayne Howlett | Connect AI & Professional Profile";
-const description = "Meet Wayne Howlett, explore his IT support, cybersecurity and software experience, chat with Connect AI, view his résumé, and get in touch.";
+const description = "Meet Wayne Howlett, explore his IT support, cybersecurity and software experience, chat with Connect AI, explore iHowlett Core, choose a résumé, and get in touch.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     "cloud systems",
     "IT support",
     "API security",
+    "iHowlett Core",
+    "systems architecture",
   ],
   authors: [{ name: "Wayne Howlett", url: "https://www.ihowlett.com" }],
   creator: "Wayne Howlett",
