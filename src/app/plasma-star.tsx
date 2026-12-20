@@ -105,7 +105,8 @@ function attachPlasmaStar(canvas: HTMLCanvasElement, isActive: () => boolean, co
       const rotation = time * .035, cs = Math.cos(rotation), sn = Math.sin(rotation);
       const drift = time * .07;
       for (const [idx, u, v, z] of coords) {
-        let x = u * cs + z * sn, y = v, zz = z * cs - u * sn;
+        let x = u * cs + z * sn, y = v;
+        const zz = z * cs - u * sn;
         let activity = 0;
         // Local magnetic vortices twist the surface into nonuniform plasma filaments.
         for (const region of regions) {

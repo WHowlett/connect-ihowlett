@@ -26,6 +26,7 @@ export function LocaleProvider({children}:{children:ReactNode}) {
     return ()=>{cancelAnimationFrame(frame);window.removeEventListener("languagechange",sync);window.removeEventListener("focus",sync);};
   },[]);
   const locale=choice==="auto"?normalize(browserLanguage):choice;
+  useEffect(()=>{document.documentElement.lang=locale;},[locale]);
   return <Context.Provider value={{locale,choice,browserLanguage,setChoice:v=>{save(v);updateChoice(v);}}}>{children}</Context.Provider>;
 }
 export function useLocale(){return useContext(Context);}

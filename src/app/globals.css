@@ -622,3 +622,13 @@ html[data-a11y-contrast="true"] .connect-observatory { border:2px solid var(--co
 @media(prefers-reduced-motion:reduce) { .connect-voyage-camera { transform:none; will-change:auto; } }
 html[data-a11y-motion=true] .connect-voyage-camera { transform:none; will-change:auto; }
 html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background:#06101caa; }
+
+/* The initials are intentionally decorative until the approved photo is ready. */
+.connect-portrait-placeholder { overflow: hidden; container-type: inline-size; }
+.connect-portrait-placeholder .connect-portrait-monogram {
+  font-size: clamp(1.5rem, 37cqi, 3.8rem);
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+.connect-redesign .connect-welcome-empty { padding: .5rem 0 1rem; }
+.connect-chat-conversation { min-width: 0; overflow-wrap: anywhere; }
