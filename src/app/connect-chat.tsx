@@ -14,7 +14,7 @@ const prompts = [
   ["How Wayne thinks", "How does Wayne approach architecture, troubleshooting, security and AI?"],
   ["Get in touch", "How can I contact Wayne?"],
 ];
-const welcome = "I was hiding in the code, but you found me! I'm Connect AI, Wayne's professional assistant. Let's get to know one another. Curious about his work, looking to hire, or just stopping by? I'm happy to help.";
+const welcome = "I'm Connect AI, Wayne's professional assistant. Curious about his work, looking to hire, or just stopping by? I'm happy to help.";
 
 const portuguesePrompts = [
   ["Conheça Wayne", "Conte-me sobre a trajetória profissional de Wayne."],
@@ -24,9 +24,9 @@ const portuguesePrompts = [
   ["Como Wayne pensa", "Como Wayne aborda arquitetura, solução de problemas, segurança e IA?"],
   ["Entre em contato", "Como posso entrar em contato com Wayne?"],
 ];
-const portugueseWelcome = "Eu estava escondido no código, mas você me encontrou! Sou o Connect AI, assistente profissional de Wayne. Vamos nos conhecer? Quer saber mais sobre o trabalho dele, está contratando ou só passando por aqui? Estou aqui para ajudar.";
+const portugueseWelcome = "Sou o Connect AI, assistente profissional de Wayne. Quer saber mais sobre o trabalho dele, está contratando ou só passando por aqui? Estou aqui para ajudar.";
 const spanishPrompts = [["Conoce a Wayne","Cuéntame sobre la trayectoria profesional de Wayne."],["Reclutamiento y contratación","¿Qué funciones y cualificaciones tiene Wayne?"],["Analizar una oferta de empleo","¿Cómo puedo comparar una oferta con las habilidades y la experiencia documentadas de Wayne?"],["Explora iCore","¿Qué es iHowlett Core y qué ha construido Wayne hasta ahora?"],["Cómo piensa Wayne","¿Cómo aborda Wayne la arquitectura, la resolución de problemas, la seguridad y la IA?"],["Ponte en contacto","¿Cómo puedo contactar con Wayne?"]];
-const spanishWelcome = "¡Estaba escondido en el código, pero me encontraste! Soy Connect AI, el asistente profesional de Wayne. ¿Quieres conocer su trabajo, contratarlo o simplemente saludar? Estoy aquí para ayudarte.";
+const spanishWelcome = "Soy Connect AI, el asistente profesional de Wayne. ¿Quieres conocer su trabajo, contratarlo o simplemente saludar? Estoy aquí para ayudarte.";
 const spanish: Record<string,string> = {"Too many requests. Please try again shortly.":"Demasiadas solicitudes. Inténtalo de nuevo en breve.","Connect AI could not complete the response. Please retry or use the contact links.":"Connect AI no pudo completar la respuesta. Inténtalo de nuevo o usa los enlaces de contacto.","Response copied.":"Respuesta copiada.","Copy unavailable. Select the response text to copy it manually.":"No se pudo copiar. Selecciona el texto para copiarlo manualmente.","Professional AI assistant":"Asistente profesional de IA","Chat language":"Idioma del chat","Auto (device)":"Automático (dispositivo)","New chat":"Nueva conversación","Compact":"Reducir","Expand":"Ampliar","Conversation":"Conversación","Hey, you found me!":"¡Hola, me encontraste!","You: ":"Tú: ","Portfolio sources consulted":"Fuentes del portafolio consultadas","Copy response":"Copiar respuesta","Feedback marked in this session only.":"Valoración guardada solo en esta sesión.","Helpful":"Útil","Not helpful":"No fue útil","Connect AI is writing…":"Connect AI está escribiendo…","Connect AI is thinking…":"Connect AI está pensando…","Jump to latest ↓":"Ir al último mensaje ↓","Ask Connect AI a question":"Haz una pregunta a Connect AI","Ask about Wayne…":"Pregunta sobre Wayne…","Send":"Enviar","Conversation limit reached. Start a new chat to continue.":"Límite de conversación alcanzado. Inicia una nueva conversación para continuar.","AI may make mistakes. Please avoid sharing sensitive information.":"La IA puede cometer errores. Evita compartir información confidencial."};
 function sourceTitle(url:string) { const path = new URL(url).pathname.replace(/\/$/,""); if(!path)return "iHowlett portfolio"; if(path.endsWith("/projects/ihowlett-core"))return "iHowlett Core (iCore)"; if(path==="/architecture")return "Engineering mindset & architecture"; if(path==="/resume")return "Role-specific résumés"; const slug=path.split("/").pop() || ""; return slug.split("-").map(w=>(({wazuh:"Wazuh",ssh:"SSH",api:"API",hss:"HSS"} as Record<string,string>)[w] || w.charAt(0).toUpperCase()+w.slice(1))).join(" "); }
 function LinkedText({ text }: { text: string }) {
@@ -55,23 +55,22 @@ export default function ConnectChat({ immersive = false }: { immersive?: boolean
   const [notice, setNotice] = useState("");
   const [atBottom, setAtBottom] = useState(true);
   const [feedback, setFeedback] = useState<Record<number, "helpful" | "unhelpful">>({});
-  function jumpToLatest() { follow.current = true; if(log.current) log.current.scrollTop = log.current.scrollHeight; setAtBottom(true); }
-  const follow = useRef(true);
+  function jumpToLatest() { if(log.current) log.current.scrollTop = log.current.scrollHeight; setAtBottom(true); }
   const [error, setError] = useState("");
   const log = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
   useEffect(() => {
     const el = log.current;
     if (!el) return;
-    if (!messages.length && !pending) { el.scrollTop = 0; follow.current = true; return; }
-    if (follow.current) el.scrollTop = el.scrollHeight;
-  }, [messages, pending, error, draft, expanded]);
+    if (!messages.length && !pending) { el.scrollTop = 0; return; }
+    if (atBottom) el.scrollTop = el.scrollHeight;
+  }, [messages, pending, error, draft, expanded, atBottom]);
   async function send(value: string) {
     const text = value.trim();
     if (!text || busy.current || messages.length >= 20) return;
     busy.current = true;
     const next: Message[] = [...messages, { role: "user", text }];
-    follow.current = true; setMessages(next); setInput(""); setPending(true); setError(""); setDraft(""); setNotice("");
+    setAtBottom(true); setMessages(next); setInput(""); setPending(true); setError(""); setDraft(""); setNotice("");
     try {
       const response = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: next.map(({role,text})=>({role,text})), language: languageChoice === "auto" ? (navigator.languages?.[0] || navigator.language || "en") : languageChoice, languageExplicit: languageChoice !== "auto" }) });
       if (response.status === 429) throw new Error("Rate limit");
@@ -119,11 +118,11 @@ export default function ConnectChat({ immersive = false }: { immersive?: boolean
           <div><h2 id="connect-ai-heading" className="font-semibold text-white">Connect AI</h2><p className="text-xs text-slate-400">{tr("Professional AI assistant", "Assistente profissional de IA")}</p></div>
         </div>
         <div className="connect-chat-actions flex flex-wrap items-center gap-3 text-sm">
-          <button type="button" disabled={pending} onClick={() => {setMessages([]);setError("");setInput("");setNotice("");setFeedback({});setAtBottom(true);follow.current=true;}} className="min-h-11 text-slate-300 hover:text-white disabled:opacity-50">{tr("New chat", "Nova conversa")}</button>
+          <button type="button" disabled={pending} onClick={() => {setMessages([]);setError("");setInput("");setNotice("");setFeedback({});setAtBottom(true);}} className="min-h-11 text-slate-300 hover:text-white disabled:opacity-50">{tr("New chat", "Nova conversa")}</button>
           <button type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className="min-h-11 text-teal-200">{expanded ? tr("Compact", "Reduzir") : tr("Expand", "Expandir")}</button>
         </div>
       </header>
-      <div ref={log} role="log" aria-label={tr("Conversation", "Conversa")} aria-live="polite" onScroll={()=>{const el=log.current;if(el && (messages.length || pending)){follow.current=el.scrollHeight-el.scrollTop-el.clientHeight<100;setAtBottom(follow.current);}}} className={`connect-chat-conversation flex flex-col gap-3 overflow-y-auto sm:gap-4 ${!messages.length && !pending ? "h-auto" : expanded ? "h-[65dvh] min-h-[280px]" : "h-[clamp(340px,55dvh,520px)] sm:h-[430px]"}`}>
+      <div ref={log} role="log" aria-label={tr("Conversation", "Conversa")} aria-live="polite" onScroll={()=>{const el=log.current;if(el && (messages.length || pending)){setAtBottom(el.scrollHeight-el.scrollTop-el.clientHeight<100);}}} className={`connect-chat-conversation flex flex-col gap-3 overflow-y-auto sm:gap-4 ${!messages.length && !pending ? "h-auto" : expanded ? "h-[65dvh] min-h-[280px]" : "h-[clamp(340px,55dvh,520px)] sm:h-[430px]"}`}>
         <div className={`connect-welcome ${emptyConversation ? "connect-welcome-empty" : "connect-welcome-history"}`}>
           {emptyConversation && !immersive && (
             <div className="connect-observatory" aria-hidden="true">

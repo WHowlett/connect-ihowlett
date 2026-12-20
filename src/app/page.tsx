@@ -217,21 +217,14 @@ const proofItems: ProofItem[] = [
 
 const experienceItems: ExperienceItem[] = [
   {
-    role: "IT & Full Stack Development",
-    organization: "Battl Victory Records",
-    dates: "May 2022 to November 2022",
-    technology: true,
+    role: "Professional Driver",
+    organization: "Fresh Freight",
+    dates: "August 2023 to Present",
   },
   {
     role: "Full Stack Developer / Scrum Master",
     organization: "Play It Forward Music Foundation",
     dates: "January 2023 to June 2023",
-    technology: true,
-  },
-  {
-    role: "Junior Software Developer / Scrum Master",
-    organization: "SRJC Multicultural Museum",
-    dates: "January 2022 to May 2022",
     technology: true,
   },
   {
@@ -241,9 +234,16 @@ const experienceItems: ExperienceItem[] = [
     technology: true,
   },
   {
-    role: "Professional Driver",
-    organization: "Fresh Freight",
-    dates: "August 2023 to Present",
+    role: "IT & Full Stack Development",
+    organization: "Battl Victory Records",
+    dates: "May 2022 to November 2022",
+    technology: true,
+  },
+  {
+    role: "Junior Software Developer / Scrum Master",
+    organization: "SRJC Multicultural Museum",
+    dates: "January 2022 to May 2022",
+    technology: true,
   },
 ];
 
@@ -255,7 +255,7 @@ const educationItems = [
 ];
 
 const currentFocusItems = [
-  "CompTIA CySA+ — in progress, not earned",
+  "CompTIA CySA+ — in progress",
   "iHowlett Core — operational core; expansion and validation roadmap",
   "Security operations, SIEM monitoring, and incident response",
   "Networking/infrastructure, segmentation, and endpoint controls",
@@ -306,8 +306,8 @@ function SectionHeading({
   children,
 }: {
   id?: string;
-  eyebrow: string;
-  title: string;
+  eyebrow: ReactNode;
+  title: ReactNode;
   children?: ReactNode;
 }) {
   return (
@@ -795,8 +795,8 @@ function ExperienceSignal() {
   return (
     <ScrollReveal>
       <section aria-labelledby="experience-signal" className="rounded-lg border border-white/10 bg-slate-900/70 p-5 shadow-lg shadow-black/15 sm:p-6">
-        <SectionHeading id="experience-signal" eyebrow="Experience signal" title="Professional technology work is part of the story">
-          These entries keep prior professional technical experience visible without turning the Connect page into a full resume.
+        <SectionHeading id="experience-signal" eyebrow={<Localized en={"Experience"} pt={"Experiência"} es={"Experiencia"} />} title={<Localized en={"Professional experience"} pt={"Experiência profissional"} es={"Experiencia profesional"} />}>
+          <Localized en={"My work history spans technology, client support and professional driving."} pt={"Minha experiência profissional inclui tecnologia, suporte a clientes e condução profissional."} es={"Mi trayectoria profesional abarca tecnología, soporte al cliente y conducción profesional."} />
         </SectionHeading>
         <div className="grid gap-3">
           {experienceItems.map((item) => (
@@ -860,7 +860,7 @@ function Education() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300"><Localized en={"Education"} pt={"Formação"} es={"Formación"} /></p>
             <h2 id="education" className="mt-2 text-lg font-semibold text-white">
-              <Localized en={"Current verified education"} pt={"Formação verificada atual"} es={"Formación verificada actual"} />
+              <Localized en={"Academic background"} pt={"Formação acadêmica"} es={"Formación académica"} />
             </h2>
           </div>
         </div>
@@ -977,6 +977,24 @@ export default function Home() {
   const appearance = locale === "en" ? "Appearance" : locale === "es" ? "Apariencia" : "Aparência";
   const [shareMessage, setShareMessage] = useState("");
   const [recruiterMode, setRecruiterMode] = useState(false);
+  // Read the URL only on the client to keep the default server render stable.
+  useEffect(() => {
+    const syncView = () => setRecruiterMode(new URLSearchParams(window.location.search).get("view") === "recruiter");
+    const frame = window.requestAnimationFrame(syncView);
+    window.addEventListener("popstate", syncView);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("popstate", syncView);
+    };
+  }, []);
+  const changeView = (value: boolean) => {
+    setRecruiterMode(value);
+    const url = new URL(window.location.href);
+    if (value) url.searchParams.set("view", "recruiter");
+    else url.searchParams.delete("view");
+    url.hash = "";
+    window.history.replaceState(null, "", url);
+  };
   const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
   const [systemDark, setSystemDark] = useState(false);
   useEffect(() => { const media = window.matchMedia("(prefers-color-scheme: dark)"); const sync = () => setSystemDark(media.matches); sync(); media.addEventListener("change", sync); return () => media.removeEventListener("change", sync); }, []);
@@ -1065,9 +1083,9 @@ export default function Home() {
   };
 
   return (
-    <main data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell connect-redesign bg-slate-950 text-white">
+    <div data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell connect-redesign bg-slate-950 text-white">
       <div className="connect-page-shell relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
-        <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={setRecruiterMode}>
+        <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={changeView}>
           <label className="connect-icon-control" title={appearance}>
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
             <select aria-label={appearance} value={theme} onChange={e=>{ const next = e.target.value as typeof theme; setTheme(next); try { window.localStorage.setItem("connect-appearance", next); } catch { /* Appearance still updates for this session. */ } }}><option value="light">{locale === "en" ? "Light" : "Claro"}</option><option value="dark">{locale === "en" ? "Dark" : locale === "es" ? "Oscuro" : "Escuro"}</option><option value="system">{locale === "en" ? "System" : "Sistema"}</option></select>
@@ -1075,12 +1093,12 @@ export default function Home() {
           <LanguageSelector />
           <AccessibilitySettings />
         </SiteHeader>
-        <div id="content" className="grid gap-6" tabIndex={-1}>
+        <main id="content" className="grid gap-6" tabIndex={-1}>
           {!recruiterMode && <Hero><StandardView onShare={handleShare} shareMessage={shareMessage} /></Hero>}
           {recruiterMode && <><RecruiterIntro /><details className="connect-recruiter-ai"><summary className="cursor-pointer font-semibold"><span className="inline-flex items-center gap-2"><MessageSquare className="size-5 connect-accent" aria-hidden="true" /><Localized en="Ask Connect AI about a role or job description" pt="Pergunte ao Connect AI sobre uma vaga ou descrição de trabalho" es="Pregunta a Connect AI sobre un puesto o una oferta de empleo" /></span></summary><div className="mt-4"><ConnectChat /></div></details><RecruiterView onShare={handleShare} shareMessage={shareMessage}/></>}
-          <Footer />
-        </div>
+        </main>
+        <Footer />
       </div>
-    </main>
+    </div>
   );
 }
