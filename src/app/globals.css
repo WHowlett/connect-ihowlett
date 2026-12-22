@@ -632,3 +632,114 @@ html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background:#0610
 }
 .connect-redesign .connect-welcome-empty { padding: .5rem 0 1rem; }
 .connect-chat-conversation { min-width: 0; overflow-wrap: anywhere; }
+
+/* December 2026 shared iHowlett identity: charcoal, mint, white and silver.
+   The observatory remains an illustration, not a competing brand palette. */
+.connect-redesign {
+  --connect-bg: #12171c;
+  --connect-text: #ffffff;
+  --connect-muted: #b4bec8;
+  --connect-panel: #1b242b;
+  --connect-soft: #233039;
+  --connect-line: #46515b;
+  --connect-accent: #3ddc9c;
+  --connect-fill: #3ddc9c;
+  --connect-ink: #12171c;
+  --color-cyan-100: #d5f9e9;
+  --color-cyan-200: #3ddc9c;
+  --color-cyan-300: #3ddc9c;
+  --color-cyan-950: #123328;
+  --color-teal-100: #d5f9e9;
+  --color-teal-200: #3ddc9c;
+  --color-teal-300: #3ddc9c;
+  --color-teal-400: #3ddc9c;
+  --color-teal-950: #123328;
+  --color-slate-100: #ffffff;
+  --color-slate-200: #e5e9ed;
+  --color-slate-300: #c7d0d8;
+  --color-slate-400: #b4bec8;
+  --color-slate-500: #b4bec8;
+  --color-slate-900: #1b242b;
+  --color-slate-950: #12171c;
+}
+.connect-redesign[data-theme="light"] {
+  --connect-bg: #f6f8f7;
+  --connect-text: #12171c;
+  --connect-muted: #47545e;
+  --connect-panel: #ffffff;
+  --connect-soft: #edf5f1;
+  --connect-line: #c9d5cf;
+  --connect-accent: #0a7f58;
+  --connect-fill: #076347;
+  --connect-ink: #ffffff;
+}
+.connect-redesign[data-theme="light"] :is(.text-cyan-100,.text-cyan-200,.text-cyan-300,.text-teal-100,.text-teal-200,.text-teal-300) { color: var(--connect-accent); }
+.connect-redesign[data-theme="light"] :is([class*="bg-cyan-200/"],[class*="bg-cyan-300/"],[class*="bg-teal-400/"],[class*="bg-white/5"]) { background-color: var(--connect-soft); }
+.connect-redesign[data-theme="light"] :is(.bg-cyan-100,.bg-cyan-200,.bg-teal-300) { background-color: var(--connect-fill); color: var(--connect-ink); }
+.connect-redesign[data-theme="light"] :is(.bg-cyan-100,.bg-cyan-200,.bg-teal-300) * { color: inherit; }
+.connect-redesign[data-theme="light"] :is([class*="border-cyan-200/"],[class*="border-teal-300/"]) { border-color: var(--connect-line); }
+.connect-redesign .connect-header {
+  background: #12171c;
+  color: #ffffff;
+  border-bottom: 1px solid #46515b;
+}
+.connect-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  background: #12171c;
+  z-index: -1;
+}
+.connect-brand-mark { width: 48px; height: auto; }
+.connect-header .connect-brand :is(.text-white,.connect-muted) { color: #ffffff; }
+.connect-header .connect-brand .connect-muted { color: #b4bec8; }
+.connect-redesign .connect-header .connect-nav > div { background: #1b242b; border-color: #46515b; }
+.connect-redesign .connect-header .connect-nav button[aria-pressed="true"] { background: #3ddc9c; color: #12171c; }
+.connect-redesign .connect-header .connect-nav button[aria-pressed="false"] { color: #b4bec8; }
+.connect-redesign .connect-header .connect-nav button[aria-pressed="false"]:hover { background: #233039; color: #fff; }
+.connect-redesign .connect-header :is(a,button,select):focus-visible, .connect-redesign .connect-header .connect-icon-control:focus-within { outline-color: #3ddc9c; }
+.connect-redesign .connect-header .a11y-options { background: var(--connect-panel); color: var(--connect-text); border-color: var(--connect-line); }
+.connect-redesign .connect-header .connect-locale-menu { background: var(--connect-panel); color: var(--connect-text); border-color: var(--connect-line); }
+.connect-footer-mark { width: 36px; height: auto; margin-top: .2rem; }
+.connect-mark-light, [data-theme="light"] .connect-mark-dark { display: none; }
+[data-theme="light"] .connect-mark-light { display: block; }
+.connect-redesign .connect-professional-portrait { background: #253139; }
+.connect-portrait-placeholder { background: linear-gradient(155deg,#273b35,#12171c); color: #3ddc9c; }
+.connect-portrait-placeholder .connect-portrait-monogram { text-shadow: none; }
+.connect-redesign .connect-portrait-featured { border-color: #65746e; }
+.plasma-star { background: radial-gradient(circle closest-side,#e1fff0 0%,#3ddc9c 24%,#146d4e 49%,#3ddc9c55 51%,transparent 57%); }
+.connect-voyage { background: #12171c; }
+.connect-voyage-camera { filter: saturate(.68) hue-rotate(-45deg); }
+.connect-voyage-backdrop::after {
+  background: linear-gradient(180deg,#12171c99,transparent 22%,transparent 48%,#12171cbd 77%,#12171cef),
+    linear-gradient(90deg,#12171caa,transparent 53%);
+}
+.connect-voyage-entry { color: #ffffff; }
+.connect-voyage-star { filter: drop-shadow(0 0 18px #3ddc9c55); }
+.connect-entry-name { color: #ffffff; }
+.connect-entry-role { color: #d7e0e3; }
+.connect-entry-profile-link { color: #3ddc9c; }
+.connect-entry-copy h1 .connect-entry-tagline-accent, .connect-entry-copy h1 .connect-entry-tagline-accent span { color: #3ddc9c; }
+.connect-entry-copy p { color: #e5e9ed; }
+.connect-entry-primary { background: #3ddc9c; color: #12171c; }
+.connect-entry-primary:hover { background: #a5efcc; }
+.connect-entry-route a { border-color: #3ddc9c80; color: #e5e9ed; }
+.connect-entry-route a:hover { border-color: #3ddc9c; color: #ffffff; }
+.connect-voyage-entry :is(a,button):focus-visible { outline-color: #3ddc9c; }
+.connect-voyage-deck :is(a,button):focus-visible, .connect-voyage-links :is(a,button):focus-visible { outline-color: var(--connect-accent); }
+.connect-observatory { border-color: #46515b; }
+.connect-redesign .connect-observatory .connect-orb-stage { filter: drop-shadow(0 0 12px #3ddc9c60); }
+.connect-ai-mark { background: conic-gradient(from 40deg,#076347,#3ddc9c,#b4bec8,#076347); }
+.connect-redesign .a11y-row input { accent-color: var(--connect-accent); }
+.connect-redesign .connect-icon-control:focus-within { outline-color: var(--connect-accent); }
+html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background: #12171cd9; }
+@media (max-width: 640px) {
+  .connect-voyage-backdrop::after { background: linear-gradient(180deg,#12171caa 0%,transparent 27%,transparent 42%,#12171ccc 63%,#12171cf5); }
+  .connect-entry-copy h1 { font-size: clamp(2.25rem,9vw,3.7rem); }
+}
+@media (max-width: 480px) {
+  .connect-brand-mark { width: 42px; }
+}
+@media (forced-colors: active) {
+  .connect-header, .connect-voyage-entry { forced-color-adjust: auto; }
+}

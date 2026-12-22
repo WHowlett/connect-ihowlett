@@ -519,7 +519,7 @@ function Hero({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="connect-entry-copy">
-          <h1 id="voyage-title"><Localized en="Technology connects." pt="A tecnologia conecta." es="La tecnología conecta." /> <span><Localized en="So do I." pt="Eu também." es="Yo también." /></span></h1>
+          <h1 id="voyage-title"><Localized en="Built right." pt="Feito do jeito certo." es="Bien construido." /> <span className="connect-entry-tagline-accent"><Localized en="Secure by design." pt="Seguro desde a concepção." es="Seguro desde el diseño." /></span></h1>
           <p><Localized en="Meet Connect AI, my professional assistant. Explore my work, experience and how I think." pt="Conheça o Connect AI, meu assistente profissional. Explore meu trabalho, experiência e como penso." es="Conoce a Connect AI, mi asistente profesional. Explora mi trabajo, experiencia y cómo pienso." /></p>
           <a href="#connect-conversation" className="connect-entry-primary"><MessageSquare className="size-5" aria-hidden="true" /><Localized en="Meet Connect AI" pt="Conheça o Connect AI" es="Conoce a Connect AI" /> →</a>
         </div>
@@ -620,10 +620,8 @@ function SiteHeader({
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cyan-200 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-950">
         <Localized en={"Skip to content"} pt={"Pular para o conteúdo"} es={"Saltar al contenido"} />
       </a>
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="relative h-10 w-16 shrink-0">
-          <Image src="/wh-logo.png" alt="" fill sizes="64px" className="object-contain" />
-        </div>
+      <div className="connect-brand flex min-w-0 items-center gap-3">
+        <Image src="/assets/brand/wh-mark-dark.png" alt="" width={280} height={229} unoptimized className="connect-brand-mark shrink-0" />
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-white">Wayne Howlett</p>
           <p className="break-words text-xs connect-muted"><Localized en="Personal network · Connect" pt="Rede profissional · Connect" es="Red profesional · Connect" /></p>
@@ -961,9 +959,13 @@ function Footer() {
     <ScrollReveal>
       <footer className="border-t border-white/10 py-6 text-sm text-slate-400">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
+          <div className="flex min-w-0 items-start gap-3">
+            <Image src="/assets/brand/wh-mark-dark.png" alt="" width={280} height={229} unoptimized className="connect-footer-mark connect-mark-dark shrink-0" />
+            <Image src="/assets/brand/wh-mark-light.png" alt="" width={280} height={229} unoptimized className="connect-footer-mark connect-mark-light shrink-0" />
+            <div className="min-w-0">
             <p className="break-words font-semibold text-slate-200">Wayne Howlett</p>
             <p className="mt-1 break-words"><Localized en={"Support & Cybersecurity Professional | Technical Support | Networking | Security Monitoring | Cloud & Systems"} pt={"Profissional de suporte e cibersegurança | Suporte técnico | Redes | Monitoramento de segurança | Nuvem e sistemas"} es={"Profesional de soporte y ciberseguridad | Soporte técnico | Redes | Monitorización de seguridad | Nube y sistemas"} /></p>
+            </div>
           </div>
           <p className="text-xs text-slate-500">&copy; 2026 Wayne Howlett</p>
         </div>

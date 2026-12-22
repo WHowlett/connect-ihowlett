@@ -47,14 +47,14 @@ function attachPlasmaStar(canvas: HTMLCanvasElement, isActive: () => boolean, co
     function electron(o: Orbit) {
       const [x, y] = orbitPoint(o.a, o.b, o.tilt, o.theta);
       const glow = ctx.createRadialGradient(x, y, 0, x, y, 10);
-      glow.addColorStop(0, "#e8fbff");
-      glow.addColorStop(.3, "#36bff9d9");
-      glow.addColorStop(1, "#36bff900");
+      glow.addColorStop(0, "#e8fff5");
+      glow.addColorStop(.3, "#3ddc9cd9");
+      glow.addColorStop(1, "#3ddc9c00");
       ctx.fillStyle = glow;
       ctx.beginPath(); ctx.arc(x, y, 10, 0, tau); ctx.fill();
-      ctx.fillStyle = "#168fe0";
+      ctx.fillStyle = "#1eaa78";
       ctx.beginPath(); ctx.arc(x, y, 3.7, 0, tau); ctx.fill();
-      ctx.fillStyle = "#e6fbff";
+      ctx.fillStyle = "#e6fff4";
       ctx.beginPath(); ctx.arc(x - .8, y - 1, 1.4, 0, tau); ctx.fill();
     }
     // True continuous noise on a projected sphere: no tile, image seam or square wave.
@@ -96,7 +96,7 @@ function attachPlasmaStar(canvas: HTMLCanvasElement, isActive: () => boolean, co
       {x:-.33,y:.45,angle:1.5,phase:4.1},
       {x:.34,y:.49,angle:-1.4,phase:5.2}
     ];
-    const palette: readonly (readonly [number, number, number])[] = [[5,18,53],[10,40,106],[12,88,183],[24,157,221],[112,228,251],[231,255,252]];
+    const palette: readonly (readonly [number, number, number])[] = [[7,25,20],[10,62,43],[17,112,76],[35,183,122],[122,242,184],[231,255,244]];
     let textureTime = -100;
     function updateTexture(time: number, voice: number) {
       // The slow moving turbulence is refreshed separately from the smooth orbit animation.
@@ -138,7 +138,7 @@ function attachPlasmaStar(canvas: HTMLCanvasElement, isActive: () => boolean, co
         const intensity = clamp(.09 + .48*hot + .14*n + .16*ridge + .07*grain + .18*limb + activity*(.5+.35*ridge) + voice*.06*ridge);
         const position = intensity * (palette.length-1);
         const k = Math.min(palette.length-2, Math.floor(position)), f = position-k;
-        const a = palette[k] ?? [5,18,53], b = palette[k+1] ?? [231,255,252];
+        const a = palette[k] ?? [7,25,20], b = palette[k+1] ?? [231,255,244];
         pixels.data[idx] = mix(a[0] ?? 5,b[0] ?? 231,f);
         pixels.data[idx+1] = mix(a[1] ?? 18,b[1] ?? 255,f);
         pixels.data[idx+2] = mix(a[2] ?? 53,b[2] ?? 252,f);
@@ -171,9 +171,9 @@ function attachPlasmaStar(canvas: HTMLCanvasElement, isActive: () => boolean, co
       ctx.globalAlpha = life;
       const bx = r*Math.cos(base), by = r*Math.sin(base);
       const bloom = ctx.createRadialGradient(bx, by, 0, bx, by, 14+height*.75);
-      bloom.addColorStop(0, "#b3eaffae");
-      bloom.addColorStop(.32, "#53bdff64");
-      bloom.addColorStop(1, "#138fff00");
+      bloom.addColorStop(0, "#b3f9d9ae");
+      bloom.addColorStop(.32, "#53dba164");
+      bloom.addColorStop(1, "#13b97d00");
       ctx.fillStyle = bloom; ctx.beginPath(); ctx.arc(bx, by, 14+height*.75, 0, tau); ctx.fill();
       for (let strand = 0; strand < 8; strand++) {
         ctx.beginPath();
@@ -184,10 +184,10 @@ function attachPlasmaStar(canvas: HTMLCanvasElement, isActive: () => boolean, co
           const x = radius * Math.cos(a), y = radius * Math.sin(a);
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = strand === 2 ? "#c9f3ffdc" : strand % 2 ? "#5ec9ff94" : "#258ae57d";
+        ctx.strokeStyle = strand === 2 ? "#c9ffe5dc" : strand % 2 ? "#5edb9f94" : "#258e657d";
         ctx.lineWidth = strand === 2 ? 1.65 : .7;
         ctx.shadowBlur = 9;
-        ctx.shadowColor = "#269aff";
+        ctx.shadowColor = "#26c88b";
         ctx.stroke();
       }
       ctx.shadowBlur = 0;
@@ -200,14 +200,14 @@ function attachPlasmaStar(canvas: HTMLCanvasElement, isActive: () => boolean, co
         const pulse = .7 + .3*Math.sin(time*.6+region.phase);
         ctx.save(); ctx.translate(x,y); ctx.rotate(region.angle);
         const spot = ctx.createRadialGradient(0,0,0,0,0,18);
-        spot.addColorStop(0, "#b9edff9c"); spot.addColorStop(.34,"#61bdff54"); spot.addColorStop(1,"#398dff00");
+        spot.addColorStop(0, "#b9f9db9c"); spot.addColorStop(.34,"#61dda854"); spot.addColorStop(1,"#39b98700");
         ctx.fillStyle = spot; ctx.beginPath();ctx.arc(0,0,18,0,tau);ctx.fill();
         for (let i=0;i<7;i++) {
           const half=7+i*2.1, height=(7+i*3.65)*pulse*(1+voice*.22);
           ctx.beginPath();ctx.moveTo(-half*.7,2+i*.5);
           ctx.bezierCurveTo(-half-2,-height*.85,half*.54,-height*1.7,half*.74,2+i*.4);
-          ctx.strokeStyle=i===2?"#b4edff94":"#62ceff4b";
-          ctx.lineWidth=i===2?1.15:.65;ctx.shadowColor="#3cc8ff";ctx.shadowBlur=5;ctx.stroke();
+          ctx.strokeStyle=i===2?"#b4f9d994":"#62e2ad4b";
+          ctx.lineWidth=i===2?1.15:.65;ctx.shadowColor="#3ddc9c";ctx.shadowBlur=5;ctx.stroke();
         }
         ctx.restore();
       }
@@ -238,31 +238,31 @@ function attachPlasmaStar(canvas: HTMLCanvasElement, isActive: () => boolean, co
         tilt: base + yaw, theta: (time * (.68 + i * .11) + i * 2.1 + .75) % tau
       }));
       const aura = ctx.createRadialGradient(0, 0, r * .55, 0, 0, r + 40);
-      aura.addColorStop(0, "#2397ee56");
-      aura.addColorStop(.66, "#61c5f924");
-      aura.addColorStop(1, "#61c5f900");
+      aura.addColorStop(0, "#23b87d56");
+      aura.addColorStop(.66, "#61dca624");
+      aura.addColorStop(1, "#61dca600");
       ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(0, 0, r + 40, 0, tau); ctx.fill();
       orbits.forEach(o => {
-        drawArc(o, pi, tau, "#498dc18a", 1.15);
+        drawArc(o, pi, tau, "#498f728a", 1.15);
         if (Math.sin(o.theta) < 0) electron(o);
       });
       ctx.save();
       ctx.beginPath(); ctx.arc(0, 0, r, 0, tau); ctx.clip();
       updateTexture(time,voice);
-      ctx.fillStyle = "#102d7e"; ctx.fillRect(-r,-r,r*2,r*2);
+      ctx.fillStyle = "#103b2d"; ctx.fillRect(-r,-r,r*2,r*2);
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(texture,-r,-r,r*2,r*2);
       surfaceLoops(r,time,voice);
       const rim = ctx.createRadialGradient(0,0,r*.73,0,0,r);
-      rim.addColorStop(0,"#4cc6ff00");rim.addColorStop(.68,"#2b9ee817");rim.addColorStop(.93,"#71d8ff40");rim.addColorStop(1,"#91e4ff9c");
+      rim.addColorStop(0,"#4cdda000");rim.addColorStop(.68,"#2bc38917");rim.addColorStop(.93,"#71ebba40");rim.addColorStop(1,"#91f3c59c");
       ctx.fillStyle=rim;ctx.beginPath();ctx.arc(0,0,r,0,tau);ctx.fill();
       ctx.restore();
       ctx.beginPath(); ctx.arc(0, 0, r, 0, tau);
-      ctx.strokeStyle = "#79d5ff8e"; ctx.lineWidth = 1.15; ctx.shadowColor="#61c9ff";ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
+      ctx.strokeStyle = "#79e8b48e"; ctx.lineWidth = 1.15; ctx.shadowColor="#61dfa6";ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;
       flares.forEach(e => drawFlare(r,e,time,voice));
       orbits.forEach(o => {
-        drawArc(o, 0, pi, "#2f98d6a8", 1.25);
+        drawArc(o, 0, pi, "#2fb782a8", 1.25);
         if (Math.sin(o.theta) >= 0) electron(o);
       });
       ctx.restore();
