@@ -23,13 +23,16 @@ import {
   Link2,
   Mail,
   MessageSquare,
+  Monitor,
   MonitorCheck,
+  Moon,
   Network,
   Search,
   Server,
   Share2,
   ShieldCheck,
   Smartphone,
+  Sun,
   UserRoundCheck,
   Wrench,
 } from "lucide-react";
@@ -621,7 +624,8 @@ function SiteHeader({
         <Localized en={"Skip to content"} pt={"Pular para o conteúdo"} es={"Saltar al contenido"} />
       </a>
       <div className="connect-brand flex min-w-0 items-center gap-3">
-        <Image src="/assets/brand/wh-mark-dark.png" alt="" width={280} height={229} unoptimized className="connect-brand-mark shrink-0" />
+        <Image src="/assets/brand/wh-mark-dark.png" alt="" width={280} height={229} unoptimized className="connect-brand-mark connect-mark-dark shrink-0" />
+        <Image src="/assets/brand/wh-mark-light.png" alt="" width={280} height={229} unoptimized className="connect-brand-mark connect-mark-light shrink-0" />
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-white">Wayne Howlett</p>
           <p className="break-words text-xs connect-muted"><Localized en="Personal network · Connect" pt="Rede profissional · Connect" es="Red profesional · Connect" /></p>
@@ -997,7 +1001,7 @@ export default function Home() {
     url.hash = "";
     window.history.replaceState(null, "", url);
   };
-  const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("system");
   const [systemDark, setSystemDark] = useState(false);
   useEffect(() => { const media = window.matchMedia("(prefers-color-scheme: dark)"); const sync = () => setSystemDark(media.matches); sync(); media.addEventListener("change", sync); return () => media.removeEventListener("change", sync); }, []);
   useEffect(() => {
@@ -1009,6 +1013,10 @@ export default function Home() {
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
+  const resolvedTheme = theme === "system" ? (systemDark ? "dark" : "light") : theme;
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolvedTheme === "dark" ? "#12171c" : "#f6f8f7");
+  }, [resolvedTheme]);
   const shareTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1085,11 +1093,11 @@ export default function Home() {
   };
 
   return (
-    <div data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell connect-redesign bg-slate-950 text-white">
+    <div data-theme={resolvedTheme} className="site-shell connect-redesign bg-slate-950 text-white">
       <div className="connect-page-shell relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
         <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={changeView}>
-          <label className="connect-icon-control" title={appearance}>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <label className="connect-appearance-control" title={appearance}>
+            {theme === "system" ? <Monitor size={18} aria-hidden="true" /> : resolvedTheme === "dark" ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
             <select aria-label={appearance} value={theme} onChange={e=>{ const next = e.target.value as typeof theme; setTheme(next); try { window.localStorage.setItem("connect-appearance", next); } catch { /* Appearance still updates for this session. */ } }}><option value="light">{locale === "en" ? "Light" : "Claro"}</option><option value="dark">{locale === "en" ? "Dark" : locale === "es" ? "Oscuro" : "Escuro"}</option><option value="system">{locale === "en" ? "System" : "Sistema"}</option></select>
           </label>
           <LanguageSelector />

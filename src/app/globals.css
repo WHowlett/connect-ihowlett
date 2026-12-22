@@ -679,25 +679,25 @@ html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background:#0610
 .connect-redesign[data-theme="light"] :is(.bg-cyan-100,.bg-cyan-200,.bg-teal-300) * { color: inherit; }
 .connect-redesign[data-theme="light"] :is([class*="border-cyan-200/"],[class*="border-teal-300/"]) { border-color: var(--connect-line); }
 .connect-redesign .connect-header {
-  background: #12171c;
-  color: #ffffff;
-  border-bottom: 1px solid #46515b;
+  background: var(--connect-bg);
+  color: var(--connect-text);
+  border-bottom: 1px solid var(--connect-line);
 }
 .connect-header::before {
   content: "";
   position: absolute;
   inset: 0 calc(50% - 50vw);
-  background: #12171c;
+  background: var(--connect-bg);
   z-index: -1;
 }
 .connect-brand-mark { width: 48px; height: auto; }
-.connect-header .connect-brand :is(.text-white,.connect-muted) { color: #ffffff; }
-.connect-header .connect-brand .connect-muted { color: #b4bec8; }
-.connect-redesign .connect-header .connect-nav > div { background: #1b242b; border-color: #46515b; }
-.connect-redesign .connect-header .connect-nav button[aria-pressed="true"] { background: #3ddc9c; color: #12171c; }
-.connect-redesign .connect-header .connect-nav button[aria-pressed="false"] { color: #b4bec8; }
-.connect-redesign .connect-header .connect-nav button[aria-pressed="false"]:hover { background: #233039; color: #fff; }
-.connect-redesign .connect-header :is(a,button,select):focus-visible, .connect-redesign .connect-header .connect-icon-control:focus-within { outline-color: #3ddc9c; }
+.connect-header .connect-brand .text-white { color: var(--connect-text); }
+.connect-header .connect-brand .connect-muted { color: var(--connect-muted); }
+.connect-redesign .connect-header .connect-nav > div { background: var(--connect-panel); border-color: var(--connect-line); }
+.connect-redesign .connect-header .connect-nav button[aria-pressed="true"] { background: var(--connect-fill); color: var(--connect-ink); }
+.connect-redesign .connect-header .connect-nav button[aria-pressed="false"] { color: var(--connect-muted); }
+.connect-redesign .connect-header .connect-nav button[aria-pressed="false"]:hover { background: var(--connect-soft); color: var(--connect-text); }
+.connect-redesign .connect-header :is(a,button,select):focus-visible, .connect-redesign .connect-header .connect-icon-control:focus-within { outline-color: var(--connect-accent); }
 .connect-redesign .connect-header .a11y-options { background: var(--connect-panel); color: var(--connect-text); border-color: var(--connect-line); }
 .connect-redesign .connect-header .connect-locale-menu { background: var(--connect-panel); color: var(--connect-text); border-color: var(--connect-line); }
 .connect-footer-mark { width: 36px; height: auto; margin-top: .2rem; }
@@ -742,4 +742,92 @@ html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background: #121
 }
 @media (forced-colors: active) {
   .connect-header, .connect-voyage-entry { forced-color-adjust: auto; }
+}
+
+/* Appearance is a complete visual mode, not just a change to the cards.
+   Keep the observatory art in both modes, with a bright, frosted treatment in Light. */
+html:has(.connect-redesign[data-theme="light"]) {
+  color-scheme: light;
+  background: #f6f8f7;
+}
+html:has(.connect-redesign[data-theme="dark"]) {
+  color-scheme: dark;
+  background: #12171c;
+}
+.connect-appearance-control {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: .4rem;
+  min-height: 44px;
+  padding-inline: .65rem .25rem;
+  border: 1px solid var(--connect-line);
+  border-radius: .65rem;
+  background: var(--connect-panel);
+  color: var(--connect-text);
+}
+.connect-appearance-control select {
+  min-height: 42px;
+  padding: .2rem .25rem;
+  cursor: pointer;
+  font-size: .875rem;
+  font-weight: 550;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+.connect-appearance-control select option { background: var(--connect-panel); color: var(--connect-text); }
+.connect-appearance-control:focus-within { outline: 3px solid var(--connect-accent); outline-offset: 2px; }
+.connect-appearance-control select:focus-visible { outline: none; }
+.connect-entry-copy h1 > span:not(.connect-entry-tagline-accent) { color: inherit; }
+.connect-redesign[data-theme="light"] .connect-voyage { background: #f6f8f7; }
+.connect-redesign[data-theme="light"] .connect-voyage-camera {
+  filter: saturate(.55) brightness(1.25);
+  opacity: .27;
+}
+.connect-redesign[data-theme="light"] .connect-voyage-backdrop::after {
+  background: linear-gradient(180deg,#f6f8f799 0%,#f6f8f710 36%,#f6f8f738 56%,#f6f8f7df 79%,#f6f8f7 100%),
+    linear-gradient(90deg,#f6f8f7ad 0%,transparent 65%);
+}
+.connect-redesign[data-theme="light"] .connect-voyage-entry { color: var(--connect-text); }
+.connect-redesign[data-theme="light"] .connect-entry-identity { text-shadow: none; }
+.connect-redesign[data-theme="light"] .connect-entry-name { color: var(--connect-text); }
+.connect-redesign[data-theme="light"] .connect-entry-role { color: var(--connect-muted); }
+.connect-redesign[data-theme="light"] .connect-entry-profile-link { color: var(--connect-fill); }
+.connect-redesign[data-theme="light"] .connect-entry-copy h1 { text-shadow: none; }
+.connect-redesign[data-theme="light"] .connect-entry-copy h1 :is(.connect-entry-tagline-accent,.connect-entry-tagline-accent span) { color: var(--connect-accent); }
+.connect-redesign[data-theme="light"] .connect-entry-copy p { color: var(--connect-muted); text-shadow: none; }
+.connect-redesign[data-theme="light"] .connect-entry-primary { background: var(--connect-fill); color: var(--connect-ink); }
+.connect-redesign[data-theme="light"] .connect-entry-primary:hover { background: #06543d; }
+.connect-redesign[data-theme="light"] .connect-entry-route a { border-color: var(--connect-line); color: var(--connect-text); }
+.connect-redesign[data-theme="light"] .connect-entry-route a:hover { border-color: var(--connect-accent); color: var(--connect-accent); }
+.connect-redesign[data-theme="light"] .connect-voyage-entry :is(a,button):focus-visible { outline-color: var(--connect-accent); }
+.connect-redesign[data-theme="light"] .connect-voyage-star { filter: saturate(1.23) brightness(.92) drop-shadow(0 0 16px #0a7f5855); }
+.connect-redesign[data-theme="light"] .connect-professional-portrait { background: #e4eee8; border-color: var(--connect-line); }
+.connect-redesign[data-theme="light"] .connect-portrait-placeholder { background: linear-gradient(145deg,#e1f5e9,#cce6da); color: #076347; }
+.connect-redesign[data-theme="light"] .connect-portrait-featured { box-shadow: 0 6px 24px #12171c19; }
+.connect-redesign[data-theme="light"] .connect-observatory {
+  background: linear-gradient(#e9f3edb8,#f6f8f7cc), url("/journey/connect-observatory.webp") center/cover no-repeat;
+  border-color: var(--connect-line);
+}
+.connect-redesign[data-theme="light"] .connect-observatory .connect-orb-stage { filter: saturate(1.23) brightness(.92) drop-shadow(0 0 10px #0a7f5855); }
+html[data-a11y-contrast="true"] .connect-redesign[data-theme="light"] .connect-voyage-backdrop::after { background: #fff; }
+html[data-a11y-contrast="true"] .connect-redesign[data-theme="dark"] .connect-voyage-backdrop::after { background: #12171c; }
+@media (max-width: 640px) {
+  .connect-redesign[data-theme="light"] .connect-voyage-backdrop::after {
+    background: linear-gradient(180deg,#f6f8f7a6 0%,#f6f8f720 26%,#f6f8f738 43%,#f6f8f7dc 65%,#f6f8f7 100%);
+  }
+}
+@media (max-width: 420px) {
+  .connect-header .connect-settings { flex: 1 1 100%; margin-left: 0; justify-content: flex-start; }
+  .connect-header .connect-brand { flex-basis: 100%; }
+}
+/* Keep the luminous star away from the headline at wider screen sizes. */
+@media (min-width: 641px) {
+  .connect-entry-star { left: 65%; top: 34%; }
+  .connect-entry-copy { width: min(46rem, calc(100% - 2.6rem), 66vw); }
+}
+@media (min-width: 951px) {
+  .connect-entry-star { left: 68%; top: 39%; }
+  .connect-entry-copy { width: min(46rem, 58vw); }
 }
