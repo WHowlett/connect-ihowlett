@@ -707,7 +707,7 @@ html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background:#0610
 .connect-portrait-placeholder { background: linear-gradient(155deg,#273b35,#12171c); color: #3ddc9c; }
 .connect-portrait-placeholder .connect-portrait-monogram { text-shadow: none; }
 .connect-redesign .connect-portrait-featured { border-color: #65746e; }
-.plasma-star { background: radial-gradient(circle closest-side,#e1fff0 0%,#3ddc9c 24%,#146d4e 49%,#3ddc9c55 51%,transparent 57%); }
+.plasma-star { background: radial-gradient(circle closest-side,#fffff9 0%,#dcfff2 30%,#a7edda 48%,#bafbe388 52%,#9aefdb29 64%,transparent 76%); }
 .connect-voyage { background: #12171c; }
 .connect-voyage-camera { filter: saturate(.68) hue-rotate(-45deg); }
 .connect-voyage-backdrop::after {
@@ -715,7 +715,7 @@ html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background:#0610
     linear-gradient(90deg,#12171caa,transparent 53%);
 }
 .connect-voyage-entry { color: #ffffff; }
-.connect-voyage-star { filter: drop-shadow(0 0 18px #3ddc9c55); }
+.connect-voyage-star { filter: drop-shadow(0 0 20px #a9f5e16b); }
 .connect-entry-name { color: #ffffff; }
 .connect-entry-role { color: #d7e0e3; }
 .connect-entry-profile-link { color: #3ddc9c; }
@@ -728,7 +728,7 @@ html[data-a11y-contrast=true] .connect-voyage-backdrop::after { background:#0610
 .connect-voyage-entry :is(a,button):focus-visible { outline-color: #3ddc9c; }
 .connect-voyage-deck :is(a,button):focus-visible, .connect-voyage-links :is(a,button):focus-visible { outline-color: var(--connect-accent); }
 .connect-observatory { border-color: #46515b; }
-.connect-redesign .connect-observatory .connect-orb-stage { filter: drop-shadow(0 0 12px #3ddc9c60); }
+.connect-redesign .connect-observatory .connect-orb-stage { filter: drop-shadow(0 0 14px #a9f5e16b); }
 .connect-ai-mark { background: conic-gradient(from 40deg,#076347,#3ddc9c,#b4bec8,#076347); }
 .connect-redesign .a11y-row input { accent-color: var(--connect-accent); }
 .connect-redesign .connect-icon-control:focus-within { outline-color: var(--connect-accent); }
