@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://connect.ihowlett.com";
-const ogImageUrl = `${siteUrl}/share-card?v=3`;
+const ogImageUrl = `${siteUrl}/share-card?v=4`;
 const isPublicProduction = process.env.VERCEL_ENV === "production";
 const title = "Wayne Howlett | Connect AI & Professional Profile";
 const description = "Meet Wayne Howlett, explore his technical work and hiring paths, or chat with Connect AI. Résumés, multilingual access and written contact in one place.";
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Wayne Howlett", url: "https://www.ihowlett.com" }],
   creator: "Wayne Howlett",
   icons: {
-    icon: "/wh-logo.png",
-    shortcut: "/wh-logo.png",
-    apple: "/wh-logo.png",
+    icon: "/assets/brand/wh-app-icon.png",
+    shortcut: "/assets/brand/wh-app-icon.png",
+    apple: "/assets/brand/wh-app-icon.png",
   },
   openGraph: {
     type: "website",
@@ -75,7 +75,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f8fbfa",
+  themeColor: "#f6f8f7",
 };
 
 export default function RootLayout({

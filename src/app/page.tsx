@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ProfessionalPortrait } from "./professional-portrait";
 import ConnectChat from "./connect-chat";
-import { PlasmaStar } from "./plasma-star";
+import { PlasmaStar, ShootingStars } from "./plasma-star";
 import { Localized, LanguageSelector, useLocale } from "./locale";
 import AccessibilitySettings from "./accessibility-settings";
 import { ReactNode, useEffect, useRef, useState } from "react";
@@ -23,13 +23,16 @@ import {
   Link2,
   Mail,
   MessageSquare,
+  Monitor,
   MonitorCheck,
+  Moon,
   Network,
   Search,
   Server,
   Share2,
   ShieldCheck,
   Smartphone,
+  Sun,
   UserRoundCheck,
   Wrench,
 } from "lucide-react";
@@ -509,6 +512,7 @@ function Hero({ children }: { children: ReactNode }) {
     <div className="connect-voyage" ref={voyage}>
       <div className="connect-voyage-backdrop" aria-hidden="true"><div className="connect-voyage-camera" /></div>
       <section className="connect-voyage-entry" aria-labelledby="voyage-title">
+        <ShootingStars />
         <div className="connect-entry-star" aria-hidden="true"><PlasmaStar className="connect-voyage-star" /></div>
         <div className="connect-entry-identity">
           <ProfessionalPortrait featured />
@@ -519,7 +523,7 @@ function Hero({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div className="connect-entry-copy">
-          <h1 id="voyage-title"><Localized en="Technology connects." pt="A tecnologia conecta." es="La tecnología conecta." /> <span><Localized en="So do I." pt="Eu também." es="Yo también." /></span></h1>
+          <h1 id="voyage-title"><Localized en="Built right." pt="Feito do jeito certo." es="Bien construido." /> <span className="connect-entry-tagline-accent"><Localized en="Secure by design." pt="Seguro desde a concepção." es="Seguro desde el diseño." /></span></h1>
           <p><Localized en="Meet Connect AI, my professional assistant. Explore my work, experience and how I think." pt="Conheça o Connect AI, meu assistente profissional. Explore meu trabalho, experiência e como penso." es="Conoce a Connect AI, mi asistente profesional. Explora mi trabajo, experiencia y cómo pienso." /></p>
           <a href="#connect-conversation" className="connect-entry-primary"><MessageSquare className="size-5" aria-hidden="true" /><Localized en="Meet Connect AI" pt="Conheça o Connect AI" es="Conoce a Connect AI" /> →</a>
         </div>
@@ -620,10 +624,9 @@ function SiteHeader({
       <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-cyan-200 focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-slate-950">
         <Localized en={"Skip to content"} pt={"Pular para o conteúdo"} es={"Saltar al contenido"} />
       </a>
-      <div className="flex min-w-0 items-center gap-3">
-        <div className="relative h-10 w-16 shrink-0">
-          <Image src="/wh-logo.png" alt="" fill sizes="64px" className="object-contain" />
-        </div>
+      <div className="connect-brand flex min-w-0 items-center gap-3">
+        <Image src="/assets/brand/wh-mark-dark.png" alt="" width={280} height={229} unoptimized className="connect-brand-mark connect-mark-dark shrink-0" />
+        <Image src="/assets/brand/wh-mark-light.png" alt="" width={280} height={229} unoptimized className="connect-brand-mark connect-mark-light shrink-0" />
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-white">Wayne Howlett</p>
           <p className="break-words text-xs connect-muted"><Localized en="Personal network · Connect" pt="Rede profissional · Connect" es="Red profesional · Connect" /></p>
@@ -961,9 +964,13 @@ function Footer() {
     <ScrollReveal>
       <footer className="border-t border-white/10 py-6 text-sm text-slate-400">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="min-w-0">
+          <div className="flex min-w-0 items-start gap-3">
+            <Image src="/assets/brand/wh-mark-dark.png" alt="" width={280} height={229} unoptimized className="connect-footer-mark connect-mark-dark shrink-0" />
+            <Image src="/assets/brand/wh-mark-light.png" alt="" width={280} height={229} unoptimized className="connect-footer-mark connect-mark-light shrink-0" />
+            <div className="min-w-0">
             <p className="break-words font-semibold text-slate-200">Wayne Howlett</p>
             <p className="mt-1 break-words"><Localized en={"Support & Cybersecurity Professional | Technical Support | Networking | Security Monitoring | Cloud & Systems"} pt={"Profissional de suporte e cibersegurança | Suporte técnico | Redes | Monitoramento de segurança | Nuvem e sistemas"} es={"Profesional de soporte y ciberseguridad | Soporte técnico | Redes | Monitorización de seguridad | Nube y sistemas"} /></p>
+            </div>
           </div>
           <p className="text-xs text-slate-500">&copy; 2026 Wayne Howlett</p>
         </div>
@@ -995,7 +1002,7 @@ export default function Home() {
     url.hash = "";
     window.history.replaceState(null, "", url);
   };
-  const [theme, setTheme] = useState<"light" | "dark" | "system">("light");
+  const [theme, setTheme] = useState<"light" | "dark" | "system">("system");
   const [systemDark, setSystemDark] = useState(false);
   useEffect(() => { const media = window.matchMedia("(prefers-color-scheme: dark)"); const sync = () => setSystemDark(media.matches); sync(); media.addEventListener("change", sync); return () => media.removeEventListener("change", sync); }, []);
   useEffect(() => {
@@ -1007,6 +1014,10 @@ export default function Home() {
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);
+  const resolvedTheme = theme === "system" ? (systemDark ? "dark" : "light") : theme;
+  useEffect(() => {
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolvedTheme === "dark" ? "#12171c" : "#f6f8f7");
+  }, [resolvedTheme]);
   const shareTimer = useRef<number | null>(null);
 
   useEffect(() => {
@@ -1083,11 +1094,11 @@ export default function Home() {
   };
 
   return (
-    <div data-theme={theme === "system" ? (systemDark ? "dark" : "light") : theme} className="site-shell connect-redesign bg-slate-950 text-white">
+    <div data-theme={resolvedTheme} className="site-shell connect-redesign bg-slate-950 text-white">
       <div className="connect-page-shell relative mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
         <SiteHeader recruiterMode={recruiterMode} setRecruiterMode={changeView}>
-          <label className="connect-icon-control" title={appearance}>
-            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <label className="connect-appearance-control" title={appearance}>
+            {theme === "system" ? <Monitor size={18} aria-hidden="true" /> : resolvedTheme === "dark" ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
             <select aria-label={appearance} value={theme} onChange={e=>{ const next = e.target.value as typeof theme; setTheme(next); try { window.localStorage.setItem("connect-appearance", next); } catch { /* Appearance still updates for this session. */ } }}><option value="light">{locale === "en" ? "Light" : "Claro"}</option><option value="dark">{locale === "en" ? "Dark" : locale === "es" ? "Oscuro" : "Escuro"}</option><option value="system">{locale === "en" ? "System" : "Sistema"}</option></select>
           </label>
           <LanguageSelector />
