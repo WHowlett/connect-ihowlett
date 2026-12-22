@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import type { FormEvent } from "react";
 import { useLocale } from "./locale";
-import { PlasmaStar } from "./plasma-star";
+import { PlasmaStar, ShootingStars } from "./plasma-star";
 
 type Message = { role: "user" | "assistant"; text: string; sources?: string[] };
 const prompts = [
@@ -126,6 +126,7 @@ export default function ConnectChat({ immersive = false }: { immersive?: boolean
         <div className={`connect-welcome ${emptyConversation ? "connect-welcome-empty" : "connect-welcome-history"}`}>
           {emptyConversation && !immersive && (
             <div className="connect-observatory" aria-hidden="true">
+              <ShootingStars />
               <PlasmaStar className="connect-orb-stage" />
             </div>
           )}

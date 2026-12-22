@@ -6,6 +6,11 @@ type Orbit = { a: number; b: number; tilt: number; theta: number };
 type Flare = { angle: number; born: number; life: number; height: number; width: number; lean: number; phase: number };
 type PlasmaStarProps = { className?: string; active?: boolean; compact?: boolean };
 
+/** Decorative, CSS-only star trails behind the observatory's main AI star. */
+export function ShootingStars() {
+  return <div className="connect-shooting-stars" aria-hidden="true"><span /><span /><span /></div>;
+}
+
 /** Animated Connect identity. Both sites use this same renderer. */
 export function PlasmaStar({ className = "", active = false, compact = false }: PlasmaStarProps) {
   const canvas = useRef<HTMLCanvasElement>(null);

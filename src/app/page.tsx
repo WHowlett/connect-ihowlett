@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { ProfessionalPortrait } from "./professional-portrait";
 import ConnectChat from "./connect-chat";
-import { PlasmaStar } from "./plasma-star";
+import { PlasmaStar, ShootingStars } from "./plasma-star";
 import { Localized, LanguageSelector, useLocale } from "./locale";
 import AccessibilitySettings from "./accessibility-settings";
 import { ReactNode, useEffect, useRef, useState } from "react";
@@ -512,6 +512,7 @@ function Hero({ children }: { children: ReactNode }) {
     <div className="connect-voyage" ref={voyage}>
       <div className="connect-voyage-backdrop" aria-hidden="true"><div className="connect-voyage-camera" /></div>
       <section className="connect-voyage-entry" aria-labelledby="voyage-title">
+        <ShootingStars />
         <div className="connect-entry-star" aria-hidden="true"><PlasmaStar className="connect-voyage-star" /></div>
         <div className="connect-entry-identity">
           <ProfessionalPortrait featured />
