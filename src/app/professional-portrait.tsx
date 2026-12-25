@@ -1,7 +1,7 @@
 import Image from "next/image";
 
-// Update this path after Wayne approves a professional photograph.
-const portrait: string | null = null;
+// Approved professional portrait shared by every headshot instance.
+const portrait: string | null = "/wayne-howlett-headshot.webp";
 
 export function ProfessionalPortrait({ featured = false }: { featured?: boolean }) {
   return (
